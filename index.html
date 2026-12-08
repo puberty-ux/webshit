@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9ece0">
+  <title>VowCraft — Wedding Invitation</title>
+  <meta name="description" content="An interactive digital wedding invitation, crafted with VowCraft.">
+  <meta property="og:title" content="You're invited 💌">
+  <meta property="og:description" content="Open your interactive wedding invitation.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f8f7f0' stroke='%23a9853f' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' font-family='Georgia' fill='%232c3628'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body data-theme="botanical">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="brand" aria-hidden="true">
+    <span class="brand-mark">VowCraft</span>
+    <span class="brand-sub">Digital wedding invitations</span>
+  </div>
+
+  <main class="stage">
+    <div class="device" id="device">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+
+      <div class="topbar">
+        <button class="chip" id="langBtn" type="button" aria-label="Change language">EN</button>
+        <button class="chip" id="musicBtn" type="button" aria-pressed="false" aria-label="Ambient music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+
+      <div class="story" id="story">
+        <!-- 1. Couple & blessing -->
+        <section class="page hero" id="s-hero" data-seg>
+          <div class="frame" aria-hidden="true"></div>
+          <div class="hero-art rv" id="heroArt" aria-hidden="true"></div>
+          <p class="kicker rv" style="--d:1" id="blessing"></p>
+          <p class="together rv" style="--d:2" data-i18n="together"></p>
+          <h1 class="names">
+            <span class="name rv" style="--d:3" id="nameA"></span>
+            <span class="parent rv" style="--d:4" id="parentsA"></span>
+            <span class="amp rv" style="--d:5">&amp;</span>
+            <span class="name rv" style="--d:6" id="nameB"></span>
+            <span class="parent rv" style="--d:7" id="parentsB"></span>
+          </h1>
+          <div class="orn rv" style="--d:8" aria-hidden="true"></div>
+          <p class="welcome rv" style="--d:9" id="welcome"></p>
+          <div class="cue rv" style="--d:10" aria-hidden="true"><span data-i18n="scroll"></span><i></i></div>
+        </section>
+
+        <!-- 2. Scratch to reveal -->
+        <section class="page" id="s-date" data-seg>
+          <p class="kicker rv" data-i18n="saveTheDate"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="scratchTitle"></h2>
+          <div class="scratch rv" style="--d:2" id="scratch">
+            <div class="scratch-under">
+              <p class="sc-secret" id="scSecret"></p>
+              <p class="sc-day" id="scDay"></p>
+              <p class="sc-date" id="scDate"></p>
+              <p class="sc-time" id="scTime"></p>
+            </div>
+            <canvas id="scratchCanvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="actions rv" style="--d:3" id="revealRow">
+            <button class="btn ghost" id="revealBtn" type="button" data-i18n="reveal"></button>
+          </div>
+          <div class="actions cal" id="calActions" hidden>
+            <button class="btn" id="icsBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span data-i18n="addToCal"></span>
+            </button>
+            <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener"><span data-i18n="gcal"></span></a>
+            <p class="sc-local" id="scLocal" hidden></p>
+          </div>
+          <p class="sr-only" aria-live="polite" id="scLive"></p>
+        </section>
+
+        <!-- 3. Countdown -->
+        <section class="page" id="s-countdown" data-seg>
+          <p class="kicker rv" data-i18n="countdownKicker"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="countdownTitle"></h2>
+          <div class="cd rv" style="--d:2" id="cd" role="timer">
+            <div class="u"><b id="cdD">00</b><span data-i18n="days"></span></div>
+            <div class="u"><b id="cdH">00</b><span data-i18n="hours"></span></div>
+            <div class="u"><b id="cdM">00</b><span data-i18n="minutes"></span></div>
+            <div class="u"><b id="cdS">00</b><span data-i18n="seconds"></span></div>
+          </div>
+          <p class="cd-done rv" id="cdDone" hidden data-i18n="married"></p>
+          <div class="orn rv" style="--d:3" aria-hidden="true"></div>
+          <p class="cd-sub rv" style="--d:4" id="cdSub"></p>
+        </section>
+
+        <!-- 4. Program -->
+        <section class="page program" id="s-program" data-seg>
+          <p class="kicker rv" data-i18n="programKicker"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="programTitle"></h2>
+          <ol class="timeline rv" style="--d:2" id="timeline"></ol>
+          <p class="muted rv" id="programEmpty" hidden data-i18n="programEmpty"></p>
+        </section>
+
+        <!-- 5. Venue -->
+        <section class="page" id="s-venue" data-seg>
+          <p class="kicker rv" data-i18n="venueKicker"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="venueTitle"></h2>
+          <div class="venue rv" style="--d:2">
+            <h3 class="venue-name" id="venueName"></h3>
+            <p class="venue-addr" id="venueAddress"></p>
+            <div class="map" id="mapWrap">
+              <iframe id="mapFrame" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <a class="btn" id="mapsBtn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 1 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span data-i18n="openMaps"></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. RSVP -->
+        <section class="page rsvp" id="s-rsvp" data-seg>
+          <p class="kicker rv" data-i18n="rsvpKicker"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="rsvpTitle"></h2>
+          <p class="muted rv" style="--d:2" id="rsvpBy"></p>
+          <form class="form rv" style="--d:3" id="rsvpForm" novalidate>
+            <label class="f">
+              <span data-i18n="yourName"></span>
+              <input id="rName" name="name" autocomplete="name" maxlength="80" required>
+            </label>
+            <fieldset class="f">
+              <legend data-i18n="attending"></legend>
+              <div class="seg">
+                <label><input type="radio" name="rAttend" value="yes" checked><span data-i18n="accept"></span></label>
+                <label><input type="radio" name="rAttend" value="no"><span data-i18n="decline"></span></label>
+              </div>
+            </fieldset>
+            <div class="f" id="guestRow">
+              <span id="guestLbl" data-i18n="guests"></span>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+                <input id="rGuests" type="number" inputmode="numeric" min="1" max="20" value="1" aria-labelledby="guestLbl">
+                <button type="button" data-step="1" aria-label="More guests">+</button>
+              </div>
+            </div>
+            <label class="f" id="mealRow">
+              <span data-i18n="meal"></span>
+              <select id="rMeal">
+                <option value="mealStd" data-i18n="mealStd"></option>
+                <option value="mealVeg" data-i18n="mealVeg"></option>
+                <option value="mealKids" data-i18n="mealKids"></option>
+                <option value="mealNone" data-i18n="mealNone"></option>
+              </select>
+            </label>
+            <label class="f">
+              <span data-i18n="note"></span>
+              <textarea id="rNote" rows="3" maxlength="400"></textarea>
+            </label>
+            <button class="btn wide" type="submit" data-i18n="save"></button>
+          </form>
+
+          <div class="rsvp-done" id="rsvpDone" hidden>
+            <p id="rsvpDoneMsg"></p>
+            <div class="send">
+              <a class="btn" id="sendWA" target="_blank" rel="noopener"><span data-i18n="sendWA"></span></a>
+              <a class="btn ghost" id="sendSMS"><span data-i18n="sendSMS"></span></a>
+              <a class="btn ghost" id="sendMail"><span data-i18n="sendEmail"></span></a>
+            </div>
+          </div>
+
+          <details class="saved" id="savedWrap">
+            <summary><span data-i18n="responses"></span> (<span id="savedCount">0</span>)</summary>
+            <p class="muted small" data-i18n="localNote"></p>
+            <ul id="savedList"></ul>
+            <div class="saved-actions">
+              <button class="btn ghost small" type="button" id="csvBtn" data-i18n="exportCsv"></button>
+              <button class="btn ghost small" type="button" id="clearBtn" data-i18n="clear"></button>
+            </div>
+          </details>
+        </section>
+
+        <footer class="page closing">
+          <div class="orn" aria-hidden="true"></div>
+          <p class="together" data-i18n="withLove"></p>
+          <p class="foot-names" id="footNames"></p>
+          <p class="made" data-i18n="madeWith"></p>
+        </footer>
+      </div>
+
+      <!-- Curtain / crest intro -->
+      <div class="intro" id="intro" data-style="curtain">
+        <div class="curtain l" aria-hidden="true"></div>
+        <div class="curtain r" aria-hidden="true"></div>
+        <div class="crest">
+          <div class="seal" id="introSeal" aria-hidden="true"></div>
+          <p class="kicker" data-i18n="invited"></p>
+          <p class="intro-names" id="introNames"></p>
+          <p class="intro-date" id="introDate"></p>
+          <button class="btn open-btn" id="openBtn" type="button" data-i18n="tapOpen"></button>
+        </div>
+      </div>
+
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+      <button class="fab" id="fab" type="button" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span id="fabLabel">Customize</span>
+      </button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <!-- ===================== Builder drawer ===================== -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" dir="ltr" role="dialog" aria-modal="false" aria-labelledby="drawerTitle" aria-hidden="true">
+    <header class="d-head">
+      <div>
+        <p class="d-kicker">VowCraft builder</p>
+        <h2 id="drawerTitle">Make it yours</h2>
+      </div>
+      <div class="d-head-btns">
+        <button class="d-icon peek-btn" type="button" data-act="peek" aria-label="Peek at preview" title="Peek at preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button class="d-icon" type="button" data-act="close" aria-label="Close builder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Builder sections">
+      <button type="button" role="tab" data-tab="design" aria-selected="true">Design</button>
+      <button type="button" role="tab" data-tab="couple">Couple</button>
+      <button type="button" role="tab" data-tab="date">Date</button>
+      <button type="button" role="tab" data-tab="events">Events</button>
+      <button type="button" role="tab" data-tab="venue">Venue</button>
+      <button type="button" role="tab" data-tab="rsvp">RSVP</button>
+      <button type="button" role="tab" data-tab="share">Share</button>
+    </nav>
+
+    <div class="d-body">
+      <!-- Design -->
+      <section class="panel" data-panel="design" role="tabpanel">
+        <h3 class="p-h">Theme</h3>
+        <div class="themes" id="themePicker"></div>
+
+        <h3 class="p-h">Colors</h3>
+        <div class="row2">
+          <label class="fld"><span>Main accent</span><input type="color" data-k="accent"></label>
+          <label class="fld"><span>Second accent</span><input type="color" data-k="accent2"></label>
+        </div>
+        <button class="d-link" type="button" data-act="reset-colors">↺ Use the theme's own colors</button>
+
+        <h3 class="p-h">Language &amp; layout</h3>
+        <label class="fld"><span>Invitation language</span>
+          <select data-k="lang">
+            <option value="en">English</option>
+            <option value="ar">العربية — Arabic</option>
+            <option value="ur">اردو — Urdu</option>
+          </select>
+        </label>
+        <label class="sw"><input type="checkbox" data-k="rtl"><span>Right-to-left layout (for Arabic / Urdu)</span></label>
+
+        <h3 class="p-h">Opening &amp; sound</h3>
+        <label class="fld"><span>Opening animation</span>
+          <select data-k="intro">
+            <option value="curtain">Curtains part</option>
+            <option value="crest">Crest seal opens</option>
+          </select>
+        </label>
+        <label class="sw"><input type="checkbox" data-k="music"><span>Play soft ambient music when opened</span></label>
+        <label class="sw"><input type="checkbox" data-k="showArt"><span>Show the illustration at the top</span></label>
+        <button class="d-btn" type="button" data-act="replay">▶ Replay the opening</button>
+      </section>
+
+      <!-- Couple -->
+      <section class="panel" data-panel="couple" role="tabpanel" hidden>
+        <div class="row2">
+          <label class="fld"><span>First name</span><input data-k="nameA" maxlength="60"></label>
+          <label class="fld"><span>Second name</span><input data-k="nameB" maxlength="60"></label>
+        </div>
+        <label class="fld"><span>Monogram <em>(leave empty for initials)</em></span><input data-k="monogram" maxlength="5" placeholder="Auto"></label>
+        <label class="fld"><span>Blessing line (top)</span><input data-k="blessing" maxlength="140"></label>
+        <label class="fld"><span>Parents' line under first name</span><input data-k="parentsA" maxlength="140"></label>
+        <label class="fld"><span>Parents' line under second name</span><input data-k="parentsB" maxlength="140"></label>
+        <label class="fld"><span>Welcome message</span><textarea data-k="welcome" rows="4" maxlength="600"></textarea></label>
+      </section>
+
+      <!-- Date -->
+      <section class="panel" data-panel="date" role="tabpanel" hidden>
+        <p class="hint">This is the wedding date shown on the scratch card, used by the countdown and in the calendar file.</p>
+        <div class="row2">
+          <label class="fld"><span>Wedding date</span><input type="date" data-k="date"></label>
+          <label class="fld"><span>Start time</span><input type="time" data-k="time"></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>Time zone</span><input data-k="tz" list="tzList" autocomplete="off" spellcheck="false"></label>
+          <label class="fld"><span>Length (hours)</span><input type="number" min="1" max="24" step="1" data-k="duration"></label>
+        </div>
+        <datalist id="tzList"></datalist>
+        <label class="fld"><span>Secret text on the scratch card</span><input data-k="scratchText" maxlength="80"></label>
+      </section>
+
+      <!-- Events -->
+      <section class="panel" data-panel="events" role="tabpanel" hidden>
+        <p class="hint">Tap an event to edit it. Use ↑ ↓ to change the order.</p>
+        <div id="evList" class="ev-list"></div>
+        <button class="d-btn" type="button" data-act="add-event">＋ Add an event</button>
+      </section>
+
+      <!-- Venue -->
+      <section class="panel" data-panel="venue" role="tabpanel" hidden>
+        <label class="fld"><span>Venue name</span><input data-k="venueName" maxlength="120"></label>
+        <label class="fld"><span>Address</span><input data-k="venueAddress" maxlength="200"></label>
+        <div class="row2">
+          <label class="fld"><span>Latitude</span><input type="number" step="any" data-k="lat" inputmode="decimal"></label>
+          <label class="fld"><span>Longitude</span><input type="number" step="any" data-k="lng" inputmode="decimal"></label>
+        </div>
+        <p class="hint">Easiest way: in Google Maps, press and hold on the venue — the two numbers that appear at the top are the latitude and longitude. If you leave them empty, the map searches for the name and address instead.</p>
+        <label class="fld"><span>Map search text <em>(optional)</em></span><input data-k="mapQuery" maxlength="200"></label>
+        <label class="fld"><span>Google Maps link <em>(optional, for the button)</em></span><input type="url" data-k="mapsLink" maxlength="500" placeholder="https://maps.app.goo.gl/…"></label>
+      </section>
+
+      <!-- RSVP -->
+      <section class="panel" data-panel="rsvp" role="tabpanel" hidden>
+        <p class="hint">Guests' replies are saved in their own browser, then sent to you by WhatsApp, SMS or email with one tap.</p>
+        <label class="fld"><span>Your WhatsApp / phone number <em>(with country code)</em></span><input type="tel" data-k="rsvpPhone" maxlength="30" placeholder="+93 70 123 4567"></label>
+        <label class="fld"><span>Your email <em>(optional)</em></span><input type="email" data-k="rsvpEmail" maxlength="120"></label>
+        <label class="fld"><span>Reply by</span><input type="date" data-k="rsvpBy"></label>
+        <label class="sw"><input type="checkbox" data-k="meal"><span>Ask guests for a meal preference</span></label>
+      </section>
+
+      <!-- Share -->
+      <section class="panel" data-panel="share" role="tabpanel" hidden>
+        <p class="hint">Your whole invitation is packed into the link itself — no account or server needed. Edit anything, then copy a fresh link.</p>
+        <div class="row2">
+          <button class="d-btn primary" type="button" data-act="copy-link">Copy share link</button>
+          <button class="d-btn" type="button" data-act="share">Share…</button>
+        </div>
+        <textarea class="link-out" id="linkOut" rows="3" readonly placeholder="Your link will appear here"></textarea>
+        <p class="hint" id="linkInfo"></p>
+        <a class="d-btn" id="openGuest" target="_blank" rel="noopener" hidden>Open as a guest would see it ↗</a>
+
+        <h3 class="p-h">Back up or move your design</h3>
+        <div class="row2">
+          <button class="d-btn" type="button" data-act="export">Download .json</button>
+          <button class="d-btn" type="button" data-act="import">Load .json</button>
+        </div>
+        <button class="d-link danger" type="button" data-act="reset">Reset everything to the sample invitation</button>
+        <p class="hint">Your edits are also saved automatically in this browser.</p>
+      </section>
+    </div>
+  </aside>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
