@@ -166,7 +166,7 @@
       dressKicker: 'Attire', dressTitle: 'Dress code', ladies: 'Ladies', gentlemen: 'Gentlemen', palette: 'Colour palette',
       getDirections: 'Get directions', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', addCal: 'Add to calendar',
       needGuests: 'Please choose between 1 and {max} guests', needAttend: 'Please let us know if you can come',
-      designs: 'Designs', chooseDesign: 'Choose a design', joyfully: 'Joyfully invite you to their wedding', fromTime: 'from {t}', weddingDay: 'Wedding day', celebrationBegins: 'The celebration begins', countdownWord: 'Countdown', cdKicker2: 'To the most special day of our lives', venueKicker2: "Where we'll celebrate our love", programTitle2: 'Order of the day', rsvpTitle2: 'Kindly confirm your presence', tplAtelier: 'Atelier', tplAtelierD: 'Cream cotton paper, ivory seal, watercolour greenery & olive', tplRiad: 'Riad', tplRiadD: 'Blush embossed envelope, gold seal, curtains & palace', tplClassic: 'Classic', tplClassicD: 'Linen envelope, arched photo & four colour themes'
+      designs: 'Designs', chooseDesign: 'Choose a design', joyfully: 'Joyfully invite you to their wedding', fromTime: 'from {t}', weddingDay: 'Wedding day', celebrationBegins: 'The celebration begins', countdownWord: 'Countdown', cdKicker2: 'To the most special day of our lives', venueKicker2: "Where we'll celebrate our love", programTitle2: 'Order of the day', rsvpTitle2: 'Kindly confirm your presence', tplAtelier: 'Atelier', tplAtelierD: 'Cream cotton paper, ivory seal, watercolour greenery & olive', tplRiad: 'Riad', tplRiadD: 'Blush embossed envelope, gold seal, curtains & palace', tplClassic: 'Classic', tplClassicD: 'Linen envelope, arched photo & four colour themes', tapToTurn: 'Tap to turn the card', showMap: 'Show the map', hideMap: 'Hide the map', back: 'Back', next: 'Next', turnTitle: 'Turn the card'
     },
     fr: {
       together: 'Avec leurs familles', scroll: 'Défiler', invited: 'Vous êtes invités', tapOpen: 'Touchez pour ouvrir',
@@ -189,7 +189,7 @@
       dressKicker: 'Tenue', dressTitle: 'Code vestimentaire', ladies: 'Mesdames', gentlemen: 'Messieurs', palette: 'Palette de couleurs',
       getDirections: 'Itinéraire', appleMaps: 'Plans (Apple)', googleMaps: 'Google Maps', addCal: 'Ajouter au calendrier',
       needGuests: 'Choisissez entre 1 et {max} invités', needAttend: 'Merci de nous dire si vous serez présent',
-      designs: 'Modèles', chooseDesign: 'Choisissez un modèle', joyfully: 'Ont la joie de vous inviter à leur mariage', fromTime: 'à partir de {t}', weddingDay: 'Le jour J', celebrationBegins: 'La célébration commence', countdownWord: 'Compte à rebours', cdKicker2: 'Jusqu’au plus beau jour de notre vie', venueKicker2: 'Là où nous célébrerons notre amour', programTitle2: 'Chronologie de l’événement', rsvpTitle2: 'Confirmez votre présence', tplAtelier: 'Atelier', tplAtelierD: 'Papier coton crème, sceau ivoire, verdure à l’aquarelle', tplRiad: 'Riad', tplRiadD: 'Enveloppe gaufrée rose, sceau doré, rideaux et palais', tplClassic: 'Classique', tplClassicD: 'Enveloppe en lin, photo en arche et quatre thèmes'
+      designs: 'Modèles', chooseDesign: 'Choisissez un modèle', joyfully: 'Ont la joie de vous inviter à leur mariage', fromTime: 'à partir de {t}', weddingDay: 'Le jour J', celebrationBegins: 'La célébration commence', countdownWord: 'Compte à rebours', cdKicker2: 'Jusqu’au plus beau jour de notre vie', venueKicker2: 'Là où nous célébrerons notre amour', programTitle2: 'Chronologie de l’événement', rsvpTitle2: 'Confirmez votre présence', tplAtelier: 'Atelier', tplAtelierD: 'Papier coton crème, sceau ivoire, verdure à l’aquarelle', tplRiad: 'Riad', tplRiadD: 'Enveloppe gaufrée rose, sceau doré, rideaux et palais', tplClassic: 'Classique', tplClassicD: 'Enveloppe en lin, photo en arche et quatre thèmes', tapToTurn: 'Touchez pour retourner la carte', showMap: 'Voir la carte', hideMap: 'Masquer la carte', back: 'Retour', next: 'Suivant', turnTitle: 'Retournez la carte'
     },
     ar: {
       together: 'مع عائلتيهما', scroll: 'مرّر', invited: 'أنتم مدعوون', tapOpen: 'اضغط للفتح',
@@ -212,7 +212,7 @@
       dressKicker: 'الأزياء', dressTitle: 'قواعد اللباس', ladies: 'السيدات', gentlemen: 'السادة', palette: 'لوحة الألوان',
       getDirections: 'الاتجاهات', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', addCal: 'أضف إلى التقويم',
       needGuests: 'يرجى اختيار عدد بين 1 و{max}', needAttend: 'يرجى إخبارنا إن كنت ستحضر',
-      designs: 'التصاميم', chooseDesign: 'اختر تصميماً', joyfully: 'يتشرفان بدعوتكم لحضور حفل زفافهما', fromTime: 'ابتداءً من {t}', weddingDay: 'يوم الزفاف', celebrationBegins: 'يبدأ الاحتفال', countdownWord: 'العد التنازلي', cdKicker2: 'حتى أجمل يوم في حياتنا', venueKicker2: 'حيث نحتفل بحبنا', programTitle2: 'برنامج الحفل', rsvpTitle2: 'نرجو تأكيد حضوركم', tplAtelier: 'أتيليه', tplAtelierD: 'ورق قطني كريمي وختم عاجي وخضرة مائية', tplRiad: 'رياض', tplRiadD: 'ظرف وردي منقوش وختم ذهبي وستائر وقصر', tplClassic: 'كلاسيكي', tplClassicD: 'ظرف كتان وصورة مقوسة وأربعة ألوان'
+      designs: 'التصاميم', chooseDesign: 'اختر تصميماً', joyfully: 'يتشرفان بدعوتكم لحضور حفل زفافهما', fromTime: 'ابتداءً من {t}', weddingDay: 'يوم الزفاف', celebrationBegins: 'يبدأ الاحتفال', countdownWord: 'العد التنازلي', cdKicker2: 'حتى أجمل يوم في حياتنا', venueKicker2: 'حيث نحتفل بحبنا', programTitle2: 'برنامج الحفل', rsvpTitle2: 'نرجو تأكيد حضوركم', tplAtelier: 'أتيليه', tplAtelierD: 'ورق قطني كريمي وختم عاجي وخضرة مائية', tplRiad: 'رياض', tplRiadD: 'ظرف وردي منقوش وختم ذهبي وستائر وقصر', tplClassic: 'كلاسيكي', tplClassicD: 'ظرف كتان وصورة مقوسة وأربعة ألوان', tapToTurn: 'اضغط لقلب البطاقة', showMap: 'عرض الخريطة', hideMap: 'إخفاء الخريطة', back: 'رجوع', next: 'التالي', turnTitle: 'اقلب البطاقة'
     },
     ur: {
       together: 'اپنے خاندانوں کے ساتھ', scroll: 'نیچے جائیں', invited: 'آپ مدعو ہیں', tapOpen: 'کھولنے کے لیے دبائیں',
@@ -235,7 +235,7 @@
       dressKicker: 'لباس', dressTitle: 'لباس کا انداز', ladies: 'خواتین', gentlemen: 'حضرات', palette: 'پسندیدہ رنگ',
       getDirections: 'راستہ دیکھیں', appleMaps: 'ایپل میپس', googleMaps: 'گوگل میپس', addCal: 'کیلنڈر میں شامل کریں',
       needGuests: 'براہ کرم 1 سے {max} تک تعداد منتخب کریں', needAttend: 'براہ کرم بتائیں کہ کیا آپ شرکت کریں گے',
-      designs: 'ڈیزائن', chooseDesign: 'ڈیزائن منتخب کریں', joyfully: 'آپ کو اپنی شادی میں خوشی سے مدعو کرتے ہیں', fromTime: '{t} سے', weddingDay: 'شادی کا دن', celebrationBegins: 'جشن کا آغاز', countdownWord: 'الٹی گنتی', cdKicker2: 'ہماری زندگی کے سب سے خاص دن تک', venueKicker2: 'جہاں ہم اپنی محبت کا جشن منائیں گے', programTitle2: 'تقریب کا پروگرام', rsvpTitle2: 'براہ کرم اپنی شرکت کی تصدیق کریں', tplAtelier: 'آتیلیے', tplAtelierD: 'کریمی کاغذ، ہاتھی دانت مہر، آبی رنگ کی ہریالی', tplRiad: 'ریاض', tplRiadD: 'گلابی ابھرا ہوا لفافہ، سنہری مہر، پردے اور محل', tplClassic: 'کلاسک', tplClassicD: 'لینن لفافہ، محراب والی تصویر اور چار تھیم'
+      designs: 'ڈیزائن', chooseDesign: 'ڈیزائن منتخب کریں', joyfully: 'آپ کو اپنی شادی میں خوشی سے مدعو کرتے ہیں', fromTime: '{t} سے', weddingDay: 'شادی کا دن', celebrationBegins: 'جشن کا آغاز', countdownWord: 'الٹی گنتی', cdKicker2: 'ہماری زندگی کے سب سے خاص دن تک', venueKicker2: 'جہاں ہم اپنی محبت کا جشن منائیں گے', programTitle2: 'تقریب کا پروگرام', rsvpTitle2: 'براہ کرم اپنی شرکت کی تصدیق کریں', tplAtelier: 'آتیلیے', tplAtelierD: 'کریمی کاغذ، ہاتھی دانت مہر، آبی رنگ کی ہریالی', tplRiad: 'ریاض', tplRiadD: 'گلابی ابھرا ہوا لفافہ، سنہری مہر، پردے اور محل', tplClassic: 'کلاسک', tplClassicD: 'لینن لفافہ، محراب والی تصویر اور چار تھیم', tapToTurn: 'کارڈ پلٹنے کے لیے دبائیں', showMap: 'نقشہ دکھائیں', hideMap: 'نقشہ چھپائیں', back: 'واپس', next: 'آگے', turnTitle: 'کارڈ پلٹیں'
     }
   };
   function t(key, vars) {
@@ -759,7 +759,11 @@
     // Riad & Atelier hero + invitation letter
     const nA = tx(cfg.nameA), nB = tx(cfg.nameB);
     setText($('#rhNameA'), nA); setText($('#rhNameB'), nB);
-    setText($('#ahNameA'), nA); setText($('#ahNameB'), nB);
+    [['#ahNameA', nA], ['#ahNameB', nB]].forEach(([sel, txt], j) => {
+      const node = $(sel);
+      setText(node, txt);
+      if (txt && !ARABIC_RE.test(txt)) node.replaceChildren(...Array.from(txt).map((ch, i) => el('span', { class: 'ch', style: `--c:${i + j * 6}`, text: ch })));
+    });
     $('#rhDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
     $('#rhTime').textContent = t('fromTime', { t: fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' }) });
     $('#ahDate').textContent = fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric', year: 'numeric' });
@@ -799,6 +803,12 @@
 
   function renderDate() {
     setText($('#scSecret'), cfg.scratchText, true);
+    setText($('#fcSecret'), cfg.scratchText, true);
+    setText($('#fcNames'), coupleNames());
+    $('#fcDay').textContent = fmtWall(cfg.date, cfg.time, { weekday: 'long' });
+    $('#fcDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#fcTime').textContent = fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' });
+    $('#pcMark').textContent = fmtWall(cfg.date, cfg.time, { day: '2-digit', month: 'short', year: 'numeric' });
     $('#scDay').textContent = fmtWall(cfg.date, cfg.time, { weekday: 'long' });
     $('#scDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
     $('#scTime').textContent = fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' });
@@ -943,17 +953,37 @@
     if (done) return;
     const s = Math.floor(diff / 1000);
     const vals = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    const odo = cfg.template === 'atelier';
+    const max = { d: 365, h: 24, m: 60, s: 60 };
     for (const k in vals) {
       if (force || cdPrev[k] !== vals[k]) {
-        const n = cdEls[k];
-        n.textContent = fmtNum(vals[k]);
-        if (!force && !REDUCE) { n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick'); }
+        const n = cdEls[k], txt = fmtNum(vals[k]);
+        if (odo && /^\d+$/.test(txt)) setOdometer(n, txt);
+        else {
+          n.textContent = txt;
+          if (!force && !REDUCE) { n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick'); }
+        }
+        $('#ring' + k.toUpperCase()).style.strokeDashoffset = String(100 - clamp(vals[k] / max[k], 0, 1) * 100);
         cdPrev[k] = vals[k];
       }
     }
     $('#cd').setAttribute('aria-label', `${vals.d} ${t('days')}, ${vals.h} ${t('hours')}, ${vals.m} ${t('minutes')}`);
   }
   setInterval(() => tickCountdown(false), 1000);
+  // Rolling digits: each digit is a strip 0–9 that slides into place
+  function setOdometer(n, txt) {
+    if (!n.classList.contains('odo') || n.childElementCount !== txt.length) {
+      n.classList.add('odo'); n.textContent = '';
+      for (let i = 0; i < txt.length; i++) {
+        const strip = el('span', { class: 'od-strip' });
+        for (let d = 0; d <= 9; d++) strip.append(el('span', { text: String(d) }));
+        n.append(el('span', { class: 'od' }, strip));
+      }
+      n.setAttribute('aria-label', txt);
+    }
+    Array.from(n.children).forEach((c, i) => c.firstChild.style.transform = `translateY(${-Number(txt[i]) * 10}%)`);
+    n.setAttribute('aria-label', txt);
+  }
 
   // ---------------------------------------------------------
   // Confetti & sparkle FX
@@ -978,6 +1008,8 @@
       loop();
     }
     function burst(x, y) {
+      if (cfg.template === 'atelier') return leaves(x, y);
+      if (cfg.template === 'riad') return glitter(x, y);
       const pal = palette(), n = REDUCE ? 36 : 150;
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4, sp = 4 + Math.random() * 9;
@@ -985,6 +1017,27 @@
           w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, shape: Math.random() * 3 | 0, c: pal[i % pal.length], life: 0, max: 120 + Math.random() * 90, flip: Math.random() * 6 });
       }
       for (let i = 0; i < (REDUCE ? 6 : 26); i++) sparkle(x + (Math.random() - 0.5) * W * 0.7, y + (Math.random() - 0.5) * 160, true);
+      loop();
+    }
+    // Atelier: soft falling leaves
+    function leaves(x, y) {
+      const pal = ['#6f7546', '#8a9460', '#a3a97b', '#5d6b3a', '#b9b98c'], n = REDUCE ? 14 : 56;
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2, sp = 2 + Math.random() * 5;
+        parts.push({ leaf: true, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 0.045, drag: 0.975, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.06,
+          w: 6 + Math.random() * 6, h: 3 + Math.random() * 3, ph: Math.random() * 6, c: pal[i % pal.length], life: 0, max: 220 + Math.random() * 120 });
+      }
+      loop();
+    }
+    // Riad: golden glitter rain
+    function glitter(x, y) {
+      const pal = ['#f2d48a', '#c9a046', '#fff1c7', '#a9803f', '#e8c36a'], n = REDUCE ? 30 : 170;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 7;
+        parts.push({ glit: true, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.5, g: 0.07, drag: 0.97, s: 1 + Math.random() * 2.6,
+          tw: Math.random() * 6, c: pal[i % pal.length], life: 0, max: 120 + Math.random() * 100 });
+      }
+      for (let i = 0; i < (REDUCE ? 6 : 30); i++) sparkle(x + (Math.random() - 0.5) * W * 0.8, y + (Math.random() - 0.5) * 200, true);
       loop();
     }
     function drawStar(x, y, r, c) {
@@ -1002,6 +1055,14 @@
         p.life++; p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy;
         ctx.globalAlpha = 1 - Math.max(0, (p.life - p.max * 0.7) / (p.max * 0.3));
         if (p.star) { drawStar(p.x, p.y, p.r * Math.sin(Math.PI * p.life / p.max), p.c); continue; }
+        if (p.glit) { ctx.globalAlpha *= 0.55 + 0.45 * Math.sin(p.life * 0.4 + p.tw); ctx.fillStyle = p.c; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.PI / 4); ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); ctx.restore(); continue; }
+        if (p.leaf) {
+          p.x += Math.sin(p.life * 0.05 + p.ph) * 0.7; p.rot += p.vr + Math.sin(p.life * 0.04 + p.ph) * 0.02;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.moveTo(-p.w, 0); ctx.quadraticCurveTo(0, -p.h * 1.6, p.w, 0); ctx.quadraticCurveTo(0, p.h * 1.6, -p.w, 0); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(-p.w, 0); ctx.lineTo(p.w, 0); ctx.stroke();
+          ctx.restore(); continue;
+        }
         p.rot += p.vr; p.flip += 0.15;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.flip));
         ctx.fillStyle = p.c;
@@ -1193,8 +1254,65 @@
         o.start(t0); o.stop(t0 + len + 0.05);
       });
     }
+    // Plucked string / soft piano voice
+    function pluck(t0, f, opt) {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o.type = opt.type || 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; o2.detune.value = 4;
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(opt.cut || 2400, t0); lp.frequency.exponentialRampToValueAtTime(opt.cutEnd || 500, t0 + opt.len);
+      const g2 = ctx.createGain(); g2.gain.value = opt.h2 == null ? 0.3 : opt.h2;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(opt.peak, t0 + (opt.att || 0.006));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + opt.len);
+      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(master); g.connect(wet);
+      o.start(t0); o2.start(t0); o.stop(t0 + opt.len + 0.05); o2.stop(t0 + opt.len + 0.05);
+    }
+    function drum(t0, low) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(low ? 120 : 260, t0); o.frequency.exponentialRampToValueAtTime(low ? 55 : 140, t0 + 0.18);
+      g.gain.setValueAtTime(low ? 0.16 : 0.05, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (low ? 0.4 : 0.12));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.45);
+    }
+    // Atelier: gentle piano arpeggios in a major key
+    const AT_CH = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 69]];
+    let atStep = 0;
+    function atelierNotes(now) {
+      while (nextChime < now + 1) {
+        const ch = AT_CH[Math.floor(atStep / 8) % AT_CH.length];
+        const pat = [0, 1, 2, 3, 2, 1, 3, 2][atStep % 8];
+        const n = ch[pat] + (atStep % 8 === 6 ? 12 : 0);
+        pluck(nextChime, midi(n), { type: 'sine', peak: 0.05, len: 2.4, cut: 3000, cutEnd: 900, h2: 0.18, att: 0.004 });
+        if (atStep % 8 === 0) pluck(nextChime, midi(ch[0] - 24), { type: 'sine', peak: 0.05, len: 4, cut: 600, cutEnd: 300, h2: 0.1 });
+        atStep++; nextChime += 0.46;
+      }
+    }
+    // Riad: oud-like plucks in the Hijaz mode over a drone, with a soft frame drum
+    const HIJAZ = [50, 51, 54, 55, 57, 58, 60, 62, 63, 66];
+    let rdStep = 0, rdIdx = 4, nextDrone = 0;
+    function riadNotes(now) {
+      while (nextDrone < now + 1) {
+        [38, 45].forEach((n) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = midi(n);
+          g.gain.setValueAtTime(0, nextDrone); g.gain.linearRampToValueAtTime(0.035, nextDrone + 2); g.gain.setValueAtTime(0.035, nextDrone + 6); g.gain.linearRampToValueAtTime(0, nextDrone + 8.2);
+          o.connect(g); g.connect(master); g.connect(wet); o.start(nextDrone); o.stop(nextDrone + 8.3);
+        });
+        nextDrone += 8;
+      }
+      const rhythm = [0.5, 0.25, 0.25, 0.5, 0.5, 0.5, 0.25, 0.25, 1];
+      while (nextChime < now + 1) {
+        const dur = rhythm[rdStep % rhythm.length];
+        if (Math.random() > 0.12) {
+          rdIdx = clamp(rdIdx + [-2, -1, -1, 1, 1, 2, 0][Math.random() * 7 | 0], 0, HIJAZ.length - 1);
+          pluck(nextChime, midi(HIJAZ[rdIdx]), { type: 'sawtooth', peak: 0.032, len: 1.3, cut: 1700, cutEnd: 380, h2: 0.25, att: 0.003 });
+        }
+        if (rdStep % 9 === 0) drum(nextChime, true);
+        if (rdStep % 9 === 4) drum(nextChime, false);
+        rdStep++; nextChime += dur * 0.62;
+      }
+    }
     function schedule() {
       const now = ctx.currentTime;
+      if (cfg.template === 'atelier') { while (nextPad < now + 1) { pad(chordIdx++, nextPad); nextPad += 7.5; } atelierNotes(now); return; }
+      if (cfg.template === 'riad') { riadNotes(now); return; }
       while (nextPad < now + 1) { pad(chordIdx++, nextPad); nextPad += 7.5; }
       while (nextChime < now + 1) { chime(nextChime); nextChime += 1.8 + Math.random() * 3.4; }
     }
@@ -1205,7 +1323,7 @@
       if (on) return;
       on = true;
       const now = ctx.currentTime;
-      nextPad = now + 0.05; nextChime = now + 1.5;
+      nextPad = now + 0.05; nextChime = now + 1.5; nextDrone = now + 0.05;
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(master.gain.value, now);
       master.gain.linearRampToValueAtTime(0.75, now + 2.5);
@@ -1230,7 +1348,14 @@
       start, stop,
       toggle() { on ? stop() : start(); },
       unlock() { if (ctx && on) ctx.resume(); },
-      chimeOnce() { if (ctx && on) { const t0 = ctx.currentTime + 0.05; [81, 86, 90].forEach((n, i) => chime(t0 + i * 0.16, n)); } }
+      chimeOnce() {
+        if (!ctx || !on) return;
+        const t0 = ctx.currentTime + 0.05;
+        if (cfg.template === 'riad') [62, 63, 66, 67, 69].forEach((n, i) => pluck(t0 + i * 0.09, midi(n), { type: 'sawtooth', peak: 0.04, len: 1.2, cut: 2200, cutEnd: 400 }));
+        else if (cfg.template === 'atelier') [72, 76, 79, 84].forEach((n, i) => pluck(t0 + i * 0.12, midi(n), { type: 'sine', peak: 0.05, len: 2.2, cut: 3200, cutEnd: 900, h2: 0.2 }));
+        else [81, 86, 90].forEach((n, i) => chime(t0 + i * 0.16, n));
+      },
+      restyle() { if (ctx && on) { const n = ctx.currentTime + 0.1; nextChime = n; nextPad = n; nextDrone = n; } }
     };
   })();
 
@@ -1252,15 +1377,19 @@
       setTimeout(() => Music.chimeOnce(), 200);
       if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) { /* ignore */ }
     }
-    const tOpen = REDUCE ? 0 : (env ? 1500 : 450);
-    const tHide = REDUCE ? 400 : (env ? 2700 : 1900);
+    const T = { classic: [1500, 2700], atelier: [2050, 3150], riad: [1750, 2950] }[cfg.template];
+    const tOpen = REDUCE ? 0 : (env ? T[0] : 450);
+    const tHide = REDUCE ? 400 : (env ? T[1] : 1900);
+    if (env && !REDUCE && cfg.template === 'riad') setTimeout(() => { const r = device.getBoundingClientRect(); Fx.burst(r.width / 2, r.height * 0.45); }, 650);
     setTimeout(() => document.body.classList.add('opened'), tOpen);
     setTimeout(() => { intro.hidden = true; intro.classList.remove('opening'); }, tHide);
   }
+  function resetScroll() { story.scrollTop = 0; story.scrollLeft = 0; $$('.page', story).forEach((pg) => { pg.scrollTop = 0; }); }
   function replayIntro() {
     opened = false;
     document.body.classList.remove('opened');
-    story.scrollTop = 0;
+    resetScroll();
+    resetFlip();
     intro.classList.remove('opening');
     resetSealDrag();
     intro.hidden = false;
@@ -1312,7 +1441,7 @@
     segs = next;
     $('#progress').replaceChildren(...segs.map(() => el('i')));
     bars = $$('#progress i');
-    requestAnimationFrame(updateProgress);
+    buildSideDots();
   }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('in'); });
@@ -1320,14 +1449,46 @@
   $$('.page', story).forEach((p) => io.observe(p));
 
   let progRaf = 0;
+  const visiblePages = () => $$('.page', story).filter((pg) => !pg.hidden);
+  function bookIndex() { return Math.round(Math.abs(story.scrollLeft) / Math.max(1, story.clientWidth)); }
   function updateProgress() {
     progRaf = 0;
+    if (cfg.template === 'riad') {
+      const pages = visiblePages(), i = clamp(bookIndex(), 0, pages.length - 1), cur = pages[i];
+      const si = segs.indexOf(cur), lastSeg = si >= 0 ? si : segs.length - 1;
+      segs.forEach((sg, k) => bars[k] && bars[k].style.setProperty('--p', k <= lastSeg ? '1' : '0'));
+      $('#bookCount').textContent = `${i + 1} / ${pages.length}`;
+      $('#bookPrev').disabled = i === 0; $('#bookNext').disabled = i === pages.length - 1;
+      return;
+    }
     const probe = story.scrollTop + story.clientHeight * 0.45;
-    segs.forEach((s, i) => {
-      const p = clamp((probe - s.offsetTop) / Math.max(1, s.offsetHeight), 0, 1);
-      bars[i].style.setProperty('--p', p.toFixed(3));
+    let active = 0;
+    segs.forEach((sg, i) => {
+      const p = clamp((probe - sg.offsetTop) / Math.max(1, sg.offsetHeight), 0, 1);
+      if (bars[i]) bars[i].style.setProperty('--p', p.toFixed(3));
+      if (probe >= sg.offsetTop) active = i;
     });
+    if (cfg.template === 'atelier') {
+      $$('#sideDots button').forEach((b, i) => b.setAttribute('aria-current', String(i === active)));
+      const prog = $('#s-program');
+      if (prog && !prog.hidden) {
+        const r = prog.getBoundingClientRect(), sr = story.getBoundingClientRect();
+        $('#tlLine').style.transform = `scaleY(${clamp((sr.bottom - r.top - 120) / Math.max(1, r.height - 80), 0, 1).toFixed(3)})`;
+      }
+    }
   }
+  function buildSideDots() {
+    const nav = $('#sideDots');
+    nav.replaceChildren(...segs.map((sg, i) => el('button', { type: 'button', 'aria-label': `${i + 1}` })));
+    $$('button', nav).forEach((b, i) => b.addEventListener('click', () => segs[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' })));
+    requestAnimationFrame(updateProgress);
+  }
+  function turnPage(dir) {
+    const pages = visiblePages(), i = clamp(bookIndex() + dir, 0, pages.length - 1);
+    pages[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+  }
+  $('#bookPrev').addEventListener('click', () => turnPage(-1));
+  $('#bookNext').addEventListener('click', () => turnPage(1));
   story.addEventListener('scroll', () => { if (!progRaf) progRaf = requestAnimationFrame(updateProgress); }, { passive: true });
 
   // ---------------------------------------------------------
@@ -1378,6 +1539,34 @@
   $('#icsBtn').addEventListener('click', downloadIcs);
   $('#venueIcsBtn').addEventListener('click', downloadIcs);
   $('#revealBtn').addEventListener('click', () => Scratch.reveal());
+  const flip = $('#flipcard');
+  function resetFlip() { flip.classList.remove('flipped'); flip.setAttribute('aria-pressed', 'false'); }
+  function doFlip() {
+    const on = !flip.classList.contains('flipped');
+    flip.classList.toggle('flipped', on); flip.setAttribute('aria-pressed', String(on));
+    if (on) setTimeout(() => Scratch.reveal(), REDUCE ? 0 : 600);
+  }
+  flip.addEventListener('click', doFlip);
+  flip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doFlip(); } });
+
+  // Riad: arched window that opens onto the map
+  $('#mapToggle').addEventListener('click', () => {
+    const v = $('.venue'), open = !v.classList.contains('map-open');
+    v.classList.toggle('map-open', open);
+    $('#mapToggle').setAttribute('aria-expanded', String(open));
+    $('#mapToggle span').textContent = t(open ? 'hideMap' : 'showMap');
+    if (open) renderVenue(true);
+  });
+
+  // Riad: Ladies / Gentlemen tabs — Atelier: swipeable lookbook
+  $$('.dress-tabs [data-dt]').forEach((b) => b.addEventListener('click', () => {
+    $('#dressCards').dataset.show = b.dataset.dt;
+    $$('.dress-tabs [data-dt]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  }));
+  $('#dressCards').addEventListener('scroll', () => {
+    const c = $('#dressCards'), i = Math.round(Math.abs(c.scrollLeft) / Math.max(1, c.clientWidth * 0.8));
+    $$('.lb-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  }, { passive: true });
 
   // ---------------------------------------------------------
   // RSVP (stored locally, sent via WhatsApp / SMS / email)
@@ -1427,8 +1616,29 @@
     inp.value = clamp((parseInt(inp.value, 10) || 1) + Number(b.dataset.step), 1, cfg.maxGuests);
     fieldError(inp, $('#rGuestsErr'), '');
   }));
-  $('#rsvpForm').addEventListener('submit', (e) => {
+  const form = $('#rsvpForm');
+  let wiz = 1;
+  function wizShow(n) {
+    wiz = n; form.dataset.wiz = String(n);
+    $$('#wizDots i').forEach((d, i) => d.classList.toggle('on', i < n));
+    $('#wizBack').disabled = n === 1;
+  }
+  function wizValid(n) {
+    if (n === 1) { const ok = !!$('#rName').value.trim(); fieldError($('#rName'), $('#rNameErr'), ok ? '' : t('needName')); if (!ok) $('#rName').focus(); return ok; }
+    if (n === 2) { const ok = !!$('input[name="rAttend"]:checked'); fieldError(null, $('#rAttendErr'), ok ? '' : t('needAttend')); $('#attendSet').classList.toggle('err', !ok); return ok; }
+    if (n === 3) { const g = Number($('#rGuests').value); const ok = Number.isInteger(g) && g >= 1 && g <= cfg.maxGuests; fieldError($('#rGuests'), $('#rGuestsErr'), ok ? '' : t('needGuests', { max: cfg.maxGuests })); return ok; }
+    return true;
+  }
+  const attendingNo = () => { const s = $('input[name="rAttend"]:checked'); return s && s.value === 'no'; };
+  function wizNext() { if (!wizValid(wiz)) return; let n = wiz + 1; if (n === 3 && attendingNo()) n = 4; wizShow(Math.min(4, n)); const f = $(`[data-wiz="${wiz}"] input, [data-wiz="${wiz}"] textarea`, form); if (f && wiz !== 2) f.focus({ preventScroll: true }); }
+  function wizBack() { let n = wiz - 1; if (n === 3 && attendingNo()) n = 2; wizShow(Math.max(1, n)); }
+  $('#wizNext').addEventListener('click', wizNext);
+  $('#wizBack').addEventListener('click', wizBack);
+  $$('input[name="rAttend"]', form).forEach((r) => r.addEventListener('change', () => { if (cfg.template === 'atelier' && wiz === 2) setTimeout(wizNext, 280); }));
+  wizShow(1);
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (cfg.template === 'atelier' && wiz < 4) { wizNext(); return; }
     const nameEl = $('#rName'), guestsEl = $('#rGuests');
     const name = nameEl.value.trim();
     const sel = $('input[name="rAttend"]:checked');
@@ -1457,6 +1667,10 @@
     if (cfg.rsvpEmail) $('#sendMail').href = `mailto:${encodeURIComponent(cfg.rsvpEmail)}?subject=${encodeURIComponent(t('rsvpHead', { couple: coupleNames() }))}&body=${enc}`;
     $('#rsvpDoneMsg').textContent = t('savedMsg', { name: r.name });
     $('#rsvpDone').hidden = false;
+    if (cfg.template === 'riad') {
+      const st = $('#rsvpStamp'); st.classList.remove('stamp'); void st.offsetWidth; st.classList.add('stamp');
+      setTimeout(() => { form.classList.remove('thud'); void form.offsetWidth; form.classList.add('thud'); if (navigator.vibrate) try { navigator.vibrate(30); } catch (er) { /* ignore */ } }, 380);
+    }
     renderSaved();
     const wr = $('#rsvpDone').getBoundingClientRect();
     const [x, y] = Fx.local(wr.left + wr.width / 2, wr.top);
@@ -1551,7 +1765,9 @@
       artKey = ''; sealKeyPrev = '';
       renderAll(); renderVenue(true); Scratch.repaint();
       if (drawer.classList.contains('open')) populateForm();
-      if (showOpening) replayIntro(); else story.scrollTop = 0;
+      if (showOpening) replayIntro(); else resetScroll();
+      Music.restyle();
+      buildSideDots();
       $$('.page', story).forEach((pg) => pg.classList.remove('in'));
       requestAnimationFrame(() => { $$('.page', story).forEach((pg) => { const b = pg.getBoundingClientRect(), sr = story.getBoundingClientRect(); if (b.top < sr.bottom && b.bottom > sr.top) pg.classList.add('in'); }); });
       wipe.classList.remove('in'); wipe.classList.add('out');
