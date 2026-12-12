@@ -32,7 +32,7 @@
   }
   // All user-provided text goes through textContent (never innerHTML).
   function setText(node, text, hideIfEmpty = false) {
-    const s = text || '';
+    const s = tx(text || '');
     node.textContent = s;
     node.dir = 'auto'; // English text inside an RTL layout (and vice versa) keeps its punctuation right
     node.classList.toggle('is-arabic', ARABIC_RE.test(s));
@@ -46,6 +46,62 @@
     dress: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 3 3-3 4 3-2 4h-2l3 11H6l3-11H7L5 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
   };
+
+  // ---------------------------------------------------------
+  // Designs (templates)
+  // ---------------------------------------------------------
+  const TEMPLATES = {
+    atelier: { thumb: 'assets/tpl/thumb-atelier.webp', seal: 'assets/tpl/seal-ivory.webp',
+      v: { bg: '#e9e5da', paper: '#f7f3ea', paper2: '#f2ede2', ink: '#3b3d2b', muted: '#77765f', accent: '#6f7546', accent2: '#a3a97b', curtain: '#6b7045', curtain2: '#4d5231', foilA: '#d8ceb2', foilB: '#f5f0e3' } },
+    riad: { thumb: 'assets/tpl/thumb-riad.webp', seal: 'assets/tpl/seal-gold.webp',
+      v: { bg: '#ead9cc', paper: '#f7ebe3', paper2: '#f3e4da', ink: '#4a3426', muted: '#86695a', accent: '#a9803f', accent2: '#5f6236', curtain: '#b8906f', curtain2: '#7a5a42', foilA: '#c79d55', foilB: '#f2ddb0' } },
+    classic: { thumb: 'assets/tpl/thumb-classic.webp', seal: '' }
+  };
+  const TEMPLATE_ORDER = ['atelier', 'riad', 'classic'];
+
+  // Sample text shown in the guest's language until the couple writes their own
+  const SAMPLE = {
+    'Ayesha': { fr: 'Ayesha', ar: 'عائشة', ur: 'عائشہ' },
+    'Omar': { fr: 'Omar', ar: 'عمر', ur: 'عمر' },
+    'With the blessings of God & our families': { fr: 'Avec la bénédiction de Dieu et de nos familles', ar: 'بمباركة الله وعائلتينا', ur: 'اللہ اور ہمارے خاندانوں کی دعاؤں کے ساتھ' },
+    'Daughter of Mr. & Mrs. Farid Karimi': { fr: 'Fille de M. et Mme Farid Karimi', ar: 'كريمة السيد والسيدة فريد كريمي', ur: 'دختر جناب و بیگم فرید کریمی' },
+    'Son of Mr. & Mrs. Nasir Rahimi': { fr: 'Fils de M. et Mme Nasir Rahimi', ar: 'نجل السيد والسيدة ناصر رحيمي', ur: 'فرزند جناب و بیگم ناصر رحیمی' },
+    'Request the honour of your presence as we begin our forever — an evening of love, laughter and feasting beneath the garden lights.': {
+      fr: "Ont l'honneur de vous convier au début de leur éternité — une soirée d'amour, de rires et de festin sous les lumières du jardin.",
+      ar: 'يتشرفان بدعوتكم لمشاركتهما بداية العمر — أمسية من الحب والفرح والولائم تحت أضواء الحديقة.',
+      ur: 'آپ کو اپنی نئی زندگی کے آغاز پر مدعو کرتے ہیں — باغ کی روشنیوں تلے محبت، خوشی اور ضیافت کی ایک شام۔' },
+    "We're getting married!": { fr: 'Nous nous marions !', ar: 'سنتزوج!', ur: 'ہماری شادی ہو رہی ہے!' },
+    'Bagh-e Babur': { fr: 'Bagh-e Babur', ar: 'حدائق بابر', ur: 'باغِ بابر' },
+    "Babur's Garden, Kabul, Afghanistan": { fr: 'Jardins de Babur, Kaboul, Afghanistan', ar: 'حدائق بابر، كابول، أفغانستان', ur: 'باغِ بابر، کابل، افغانستان' },
+    'Mehendi Night': { fr: 'Soirée du henné', ar: 'ليلة الحناء', ur: 'مہندی کی رات' },
+    'Karimi family courtyard': { fr: 'Cour de la famille Karimi', ar: 'فناء عائلة كريمي', ur: 'کریمی خاندان کا صحن' },
+    'Henna, music, dholki & sweets.': { fr: 'Henné, musique, dholki et douceurs.', ar: 'حناء وموسيقى ودهولكي وحلويات.', ur: 'مہندی، موسیقی، ڈھولکی اور مٹھائیاں۔' },
+    'Greens & florals': { fr: 'Verts et motifs floraux', ar: 'الأخضر والزهور', ur: 'سبز اور پھول دار' },
+    'Guest Arrival & Welcome Drinks': { fr: 'Accueil des invités et rafraîchissements', ar: 'وصول الضيوف ومشروبات الترحيب', ur: 'مہمانوں کی آمد اور استقبالیہ مشروبات' },
+    'Garden gates': { fr: 'Portes du jardin', ar: 'بوابات الحديقة', ur: 'باغ کے دروازے' },
+    'Fresh juices, rose sherbet and live strings as you arrive.': { fr: 'Jus frais, sorbet à la rose et quatuor à cordes à votre arrivée.', ar: 'عصائر طازجة وشراب الورد وموسيقى حية عند وصولكم.', ur: 'آمد پر تازہ جوس، گلاب کا شربت اور براہِ راست موسیقی۔' },
+    'Nikah Ceremony': { fr: 'Cérémonie du Nikah', ar: 'عقد القران', ur: 'نکاح' },
+    'The Rose Pavilion': { fr: 'Le Pavillon des Roses', ar: 'جناح الورد', ur: 'گلاب پویلین' },
+    'Please be seated by 17:50.': { fr: 'Merci de vous installer avant 17h50.', ar: 'يرجى الجلوس قبل الساعة 17:50.', ur: 'براہ کرم 17:50 تک تشریف رکھیں۔' },
+    'Group Photos': { fr: 'Photos de groupe', ar: 'الصور الجماعية', ur: 'گروپ فوٹو' },
+    'Upper terrace': { fr: 'Terrasse haute', ar: 'الشرفة العلوية', ur: 'بالائی ٹیرس' },
+    'Family first, then friends — golden hour!': { fr: "La famille d'abord, puis les amis — à l'heure dorée !", ar: 'العائلة أولاً ثم الأصدقاء — في الساعة الذهبية!', ur: 'پہلے خاندان، پھر دوست — سنہری گھڑی میں!' },
+    'Cocktail Hour & Dinner': { fr: 'Cocktail et dîner', ar: 'الاستقبال والعشاء', ur: 'استقبالیہ اور عشائیہ' },
+    'Terrace Lawn': { fr: 'Pelouse de la terrasse', ar: 'حديقة الشرفة', ur: 'ٹیرس لان' },
+    'Mocktails, a long-table feast and a few heartfelt speeches.': { fr: 'Cocktails sans alcool, un festin à la grande table et quelques discours émouvants.', ar: 'مشروبات منعشة ومأدبة على طاولة طويلة وكلمات من القلب.', ur: 'مشروبات، لمبی میز پر ضیافت اور چند دلی تقاریر۔' },
+    'Party & Dancing': { fr: 'Fête et danse', ar: 'الحفل والرقص', ur: 'جشن اور رقص' },
+    'Under the lights': { fr: 'Sous les lumières', ar: 'تحت الأضواء', ur: 'روشنیوں تلے' },
+    'Music, dancing and sweets until late.': { fr: "Musique, danse et douceurs jusqu'au bout de la nuit.", ar: 'موسيقى ورقص وحلويات حتى ساعة متأخرة.', ur: 'دیر رات تک موسیقی، رقص اور مٹھائیاں۔' },
+    'Formal · Black tie optional': { fr: 'Tenue de soirée', ar: 'لباس رسمي', ur: 'رسمی لباس' },
+    'Dress to celebrate! Think elegant evening wear in soft, garden-inspired tones.': { fr: 'Habillez-vous pour célébrer ! Une tenue de soirée élégante dans des tons doux inspirés du jardin.', ar: 'تأنقوا للاحتفال! ملابس سهرة أنيقة بألوان هادئة مستوحاة من الحدائق.', ur: 'جشن کے لیے تیار ہوں! باغ سے متاثر نرم رنگوں میں شاندار شام کا لباس۔' },
+    'Floor-length gowns, elegant cocktail dresses or traditional formal wear. Choose comfortable heels — dinner is on the lawn.': { fr: 'Robes longues, robes de cocktail élégantes ou tenue traditionnelle. Préférez des talons confortables — le dîner a lieu sur la pelouse.', ar: 'فساتين طويلة أو فساتين سهرة أنيقة أو أزياء تقليدية رسمية. يُفضل كعب مريح — العشاء على العشب.', ur: 'لمبے گاؤن، خوبصورت کاک ٹیل لباس یا روایتی رسمی لباس۔ آرام دہ ہیل پہنیں — عشائیہ لان پر ہے۔' },
+    'A dark suit or tuxedo with a tie, or a sherwani or other traditional formal attire.': { fr: 'Costume sombre ou smoking avec cravate, ou sherwani et autre tenue traditionnelle.', ar: 'بدلة داكنة أو بدلة سهرة مع ربطة عنق، أو شيرواني أو زي تقليدي رسمي.', ur: 'گہرے رنگ کا سوٹ یا ٹکسیڈو ٹائی کے ساتھ، یا شیروانی یا دیگر روایتی رسمی لباس۔' },
+    'Kindly avoid white and ivory.': { fr: "Merci d'éviter le blanc et l'ivoire.", ar: 'يرجى تجنب اللونين الأبيض والعاجي.', ur: 'براہ کرم سفید اور ہاتھی دانت رنگ سے گریز کریں۔' },
+    'Sage': { fr: 'Sauge', ar: 'أخضر مريمي', ur: 'سیج' }, 'Champagne': { fr: 'Champagne', ar: 'شمبانيا', ur: 'شیمپین' },
+    'Blush': { fr: 'Rose poudré', ar: 'وردي', ur: 'گلابی' }, 'Dusty blue': { fr: 'Bleu poudré', ar: 'أزرق باهت', ur: 'ہلکا نیلا' },
+    'Forest': { fr: 'Vert forêt', ar: 'أخضر غامق', ur: 'گہرا سبز' }
+  };
+  const tx = (s) => (s && cfg.lang !== 'en' && SAMPLE[s] && SAMPLE[s][cfg.lang]) || s;
 
   // ---------------------------------------------------------
   // Themes
@@ -85,7 +141,7 @@
   // Translations (invitation side)
   // ---------------------------------------------------------
   const LANGS = ['en', 'fr', 'ar', 'ur'];
-  const LOCALES = { en: 'en-GB', fr: 'fr-FR', ar: 'ar', ur: 'ur-PK' };
+  const LOCALES = { en: 'en-GB', fr: 'fr-FR', ar: 'ar-u-nu-latn', ur: 'ur-PK-u-nu-latn' };
   const LANG_CHIP = { en: 'EN', fr: 'FR', ar: 'AR', ur: 'UR' };
   const LANG_NAME = { en: 'English', fr: 'Français', ar: 'العربية', ur: 'اردو' };
   const I18N = {
@@ -109,7 +165,8 @@
       sealHint: 'Tap or drag the seal to open', envTo: 'To our dearest guest',
       dressKicker: 'Attire', dressTitle: 'Dress code', ladies: 'Ladies', gentlemen: 'Gentlemen', palette: 'Colour palette',
       getDirections: 'Get directions', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', addCal: 'Add to calendar',
-      needGuests: 'Please choose between 1 and {max} guests', needAttend: 'Please let us know if you can come'
+      needGuests: 'Please choose between 1 and {max} guests', needAttend: 'Please let us know if you can come',
+      designs: 'Designs', chooseDesign: 'Choose a design', joyfully: 'Joyfully invite you to their wedding', fromTime: 'from {t}', weddingDay: 'Wedding day', celebrationBegins: 'The celebration begins', countdownWord: 'Countdown', cdKicker2: 'To the most special day of our lives', venueKicker2: "Where we'll celebrate our love", programTitle2: 'Order of the day', rsvpTitle2: 'Kindly confirm your presence', tplAtelier: 'Atelier', tplAtelierD: 'Cream cotton paper, ivory seal, watercolour greenery & olive', tplRiad: 'Riad', tplRiadD: 'Blush embossed envelope, gold seal, curtains & palace', tplClassic: 'Classic', tplClassicD: 'Linen envelope, arched photo & four colour themes'
     },
     fr: {
       together: 'Avec leurs familles', scroll: 'Défiler', invited: 'Vous êtes invités', tapOpen: 'Touchez pour ouvrir',
@@ -131,7 +188,8 @@
       sealHint: 'Touchez ou faites glisser le sceau pour ouvrir', envTo: 'À notre cher invité',
       dressKicker: 'Tenue', dressTitle: 'Code vestimentaire', ladies: 'Mesdames', gentlemen: 'Messieurs', palette: 'Palette de couleurs',
       getDirections: 'Itinéraire', appleMaps: 'Plans (Apple)', googleMaps: 'Google Maps', addCal: 'Ajouter au calendrier',
-      needGuests: 'Choisissez entre 1 et {max} invités', needAttend: 'Merci de nous dire si vous serez présent'
+      needGuests: 'Choisissez entre 1 et {max} invités', needAttend: 'Merci de nous dire si vous serez présent',
+      designs: 'Modèles', chooseDesign: 'Choisissez un modèle', joyfully: 'Ont la joie de vous inviter à leur mariage', fromTime: 'à partir de {t}', weddingDay: 'Le jour J', celebrationBegins: 'La célébration commence', countdownWord: 'Compte à rebours', cdKicker2: 'Jusqu’au plus beau jour de notre vie', venueKicker2: 'Là où nous célébrerons notre amour', programTitle2: 'Chronologie de l’événement', rsvpTitle2: 'Confirmez votre présence', tplAtelier: 'Atelier', tplAtelierD: 'Papier coton crème, sceau ivoire, verdure à l’aquarelle', tplRiad: 'Riad', tplRiadD: 'Enveloppe gaufrée rose, sceau doré, rideaux et palais', tplClassic: 'Classique', tplClassicD: 'Enveloppe en lin, photo en arche et quatre thèmes'
     },
     ar: {
       together: 'مع عائلتيهما', scroll: 'مرّر', invited: 'أنتم مدعوون', tapOpen: 'اضغط للفتح',
@@ -153,7 +211,8 @@
       sealHint: 'اضغط على الختم أو اسحبه للفتح', envTo: 'إلى ضيفنا العزيز',
       dressKicker: 'الأزياء', dressTitle: 'قواعد اللباس', ladies: 'السيدات', gentlemen: 'السادة', palette: 'لوحة الألوان',
       getDirections: 'الاتجاهات', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', addCal: 'أضف إلى التقويم',
-      needGuests: 'يرجى اختيار عدد بين 1 و{max}', needAttend: 'يرجى إخبارنا إن كنت ستحضر'
+      needGuests: 'يرجى اختيار عدد بين 1 و{max}', needAttend: 'يرجى إخبارنا إن كنت ستحضر',
+      designs: 'التصاميم', chooseDesign: 'اختر تصميماً', joyfully: 'يتشرفان بدعوتكم لحضور حفل زفافهما', fromTime: 'ابتداءً من {t}', weddingDay: 'يوم الزفاف', celebrationBegins: 'يبدأ الاحتفال', countdownWord: 'العد التنازلي', cdKicker2: 'حتى أجمل يوم في حياتنا', venueKicker2: 'حيث نحتفل بحبنا', programTitle2: 'برنامج الحفل', rsvpTitle2: 'نرجو تأكيد حضوركم', tplAtelier: 'أتيليه', tplAtelierD: 'ورق قطني كريمي وختم عاجي وخضرة مائية', tplRiad: 'رياض', tplRiadD: 'ظرف وردي منقوش وختم ذهبي وستائر وقصر', tplClassic: 'كلاسيكي', tplClassicD: 'ظرف كتان وصورة مقوسة وأربعة ألوان'
     },
     ur: {
       together: 'اپنے خاندانوں کے ساتھ', scroll: 'نیچے جائیں', invited: 'آپ مدعو ہیں', tapOpen: 'کھولنے کے لیے دبائیں',
@@ -175,7 +234,8 @@
       sealHint: 'کھولنے کے لیے مہر کو دبائیں یا کھینچیں', envTo: 'ہمارے عزیز مہمان کے نام',
       dressKicker: 'لباس', dressTitle: 'لباس کا انداز', ladies: 'خواتین', gentlemen: 'حضرات', palette: 'پسندیدہ رنگ',
       getDirections: 'راستہ دیکھیں', appleMaps: 'ایپل میپس', googleMaps: 'گوگل میپس', addCal: 'کیلنڈر میں شامل کریں',
-      needGuests: 'براہ کرم 1 سے {max} تک تعداد منتخب کریں', needAttend: 'براہ کرم بتائیں کہ کیا آپ شرکت کریں گے'
+      needGuests: 'براہ کرم 1 سے {max} تک تعداد منتخب کریں', needAttend: 'براہ کرم بتائیں کہ کیا آپ شرکت کریں گے',
+      designs: 'ڈیزائن', chooseDesign: 'ڈیزائن منتخب کریں', joyfully: 'آپ کو اپنی شادی میں خوشی سے مدعو کرتے ہیں', fromTime: '{t} سے', weddingDay: 'شادی کا دن', celebrationBegins: 'جشن کا آغاز', countdownWord: 'الٹی گنتی', cdKicker2: 'ہماری زندگی کے سب سے خاص دن تک', venueKicker2: 'جہاں ہم اپنی محبت کا جشن منائیں گے', programTitle2: 'تقریب کا پروگرام', rsvpTitle2: 'براہ کرم اپنی شرکت کی تصدیق کریں', tplAtelier: 'آتیلیے', tplAtelierD: 'کریمی کاغذ، ہاتھی دانت مہر، آبی رنگ کی ہریالی', tplRiad: 'ریاض', tplRiadD: 'گلابی ابھرا ہوا لفافہ، سنہری مہر، پردے اور محل', tplClassic: 'کلاسک', tplClassicD: 'لینن لفافہ، محراب والی تصویر اور چار تھیم'
     }
   };
   function t(key, vars) {
@@ -223,7 +283,7 @@
 
   function defaults() {
     return {
-      v: 2,
+      v: 3, template: 'atelier',
       theme: 'botanical', accent: '', accent2: '',
       lang: 'en', langs: ['en', 'fr', 'ar'], rtl: false, music: true,
       intro: 'envelope', envColor: 'cream', sealColor: 'gold',
@@ -283,6 +343,7 @@
       scratchText: 80, venueName: 120, venueAddress: 200, mapQuery: 200, rsvpEmail: 120 };
     for (const [k, max] of Object.entries(texts)) if (k in raw) c[k] = str(raw[k], max);
     c.theme = Object.prototype.hasOwnProperty.call(THEMES, raw.theme) ? raw.theme : d.theme;
+    c.template = Object.prototype.hasOwnProperty.call(TEMPLATES, raw.template) ? raw.template : (raw.fromLink && !(raw.v >= 3) ? 'classic' : d.template);
     c.accent = HEX_RE.test(raw.accent) ? raw.accent : '';
     c.accent2 = HEX_RE.test(raw.accent2) ? raw.accent2 : '';
     c.lang = LANGS.includes(raw.lang) ? raw.lang : 'en';
@@ -385,7 +446,7 @@
     const [hh, mm] = (time || '12:00').split(':').map(Number);
     try {
       const o = { timeZone: 'UTC', ...opts };
-      if (o.hour && cfg.lang === 'en') o.hour12 = true;
+      if (o.hour) { if (cfg.lang === 'en') o.hour12 = true; else o.hourCycle = 'h23'; }
       return new Intl.DateTimeFormat(LOCALES[cfg.lang], o).format(new Date(Date.UTC(y, m - 1, d, hh, mm)));
     } catch (e) { return date; }
   }
@@ -401,7 +462,7 @@
   const device = $('#device');
   const story = $('#story');
 
-  function coupleNames() { return [cfg.nameA, cfg.nameB].filter(Boolean).join(' & ') || 'Our'; }
+  function coupleNames() { return [tx(cfg.nameA), tx(cfg.nameB)].filter(Boolean).join(cfg.lang === 'ar' || cfg.lang === 'ur' ? ' و ' : ' & ') || 'Our'; }
   function monogram() {
     if (cfg.monogram) return cfg.monogram;
     const a = Array.from((cfg.nameA || '').trim())[0] || '';
@@ -418,10 +479,13 @@
   // Theme application
   // ---------------------------------------------------------
   function applyTheme() {
+    const classic = cfg.template === 'classic';
     const th = THEMES[cfg.theme];
-    const v = { ...th.v };
-    if (cfg.accent) v.accent = cfg.accent;
-    if (cfg.accent2) v.accent2 = cfg.accent2;
+    const v = { ...(classic ? th.v : TEMPLATES[cfg.template].v) };
+    if (classic && cfg.accent) v.accent = cfg.accent;
+    if (classic && cfg.accent2) v.accent2 = cfg.accent2;
+    document.body.dataset.template = cfg.template;
+    $$('.tpl-only').forEach((n) => { n.hidden = !n.dataset.tpl.split(' ').includes(cfg.template); });
     const root = document.documentElement.style;
     const map = { bg: '--bg', paper: '--paper', paper2: '--paper2', ink: '--ink', muted: '--muted', accent: '--accent', accent2: '--accent2', curtain: '--curtain', curtain2: '--curtain2', foilA: '--foil-a', foilB: '--foil-b' };
     for (const [k, prop] of Object.entries(map)) root.setProperty(prop, v[k]);
@@ -430,13 +494,13 @@
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = v.bg;
     // Paper grain + ornament as tiny SVG data URIs
-    const g = th.dark ? 1 : 0;
-    const grain = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${g} 0 0 0 0 ${g} 0 0 0 0 ${g} 0 0 0 ${th.dark ? '.05' : '.07'} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
+    const g = classic && th.dark ? 1 : 0;
+    const grain = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${g} 0 0 0 0 ${g} 0 0 0 0 ${g} 0 0 0 ${g ? '.05' : '.07'} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
     root.setProperty('--grain', `url("data:image/svg+xml,${encodeURIComponent(grain)}")`);
     const env = ENV_COLORS[cfg.envColor] || ENV_COLORS.cream;
     root.setProperty('--env-a', env.a); root.setProperty('--env-b', env.b);
     root.setProperty('--env-c', env.c); root.setProperty('--env-ink', env.ink);
-    root.setProperty('--liner', linerImage(v.accent, v.curtain2));
+    root.setProperty('--liner', classic ? linerImage(v.accent, v.curtain2) : (cfg.template === 'riad' ? 'linear-gradient(180deg,#f7e8dc,#ecd2c0)' : 'linear-gradient(180deg,#fdfbf6,#f1ebde)'));
   }
   (function setOrnament() {
     const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'><path d='M0 11h56M94 11h56' stroke='black' stroke-width='1'/><path d='M58 11l4-4 4 4-4 4zM84 11l4-4 4 4-4 4z'/><path d='M75 2c4 5 4 13 0 18c-4-5-4-13 0-18zM66 11c5-4 13-4 18 0c-5 4-13 4-18 0z'/><circle cx='75' cy='11' r='1.8' fill='white'/></svg>";
@@ -612,7 +676,7 @@
   let fontsRequested = false;
   function ensureArabicFonts() {
     if (fontsRequested) return;
-    const needs = cfg.lang !== 'en' || ARABIC_RE.test([cfg.nameA, cfg.nameB, cfg.blessing, cfg.welcome, cfg.parentsA, cfg.parentsB].join(' '));
+    const needs = cfg.lang !== 'en' || cfg.template === 'riad' || ARABIC_RE.test([cfg.nameA, cfg.nameB, cfg.blessing, cfg.welcome, cfg.parentsA, cfg.parentsB].join(' '));
     if (!needs) return;
     fontsRequested = true;
     document.head.append(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap' }));
@@ -622,7 +686,9 @@
   function renderI18n() {
     document.documentElement.lang = cfg.lang;
     device.dir = cfg.rtl ? 'rtl' : 'ltr';
-    $$('[data-i18n]', device).forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    const tk = 'i18n' + cfg.template[0].toUpperCase() + cfg.template.slice(1);
+    $$('[data-i18n]', device).forEach((n) => { n.textContent = t(n.dataset[tk] || n.dataset.i18n); });
+    $('#designBtn').hidden = isGuest;
     const box = $('#langs');
     const list = cfg.langs.length ? cfg.langs : [cfg.lang];
     box.hidden = list.length < 2;
@@ -640,7 +706,9 @@
     if (key !== artKey) {
       artKey = key;
       art.innerHTML = cfg.heroStyle === 'illustration' ? heroSvg(cfg.theme) : '';
-      $('#garland').innerHTML = garlandSvg(cfg.heroFrame);
+      $('#garland').innerHTML = cfg.heroFrame === 'garland'
+        ? '<img class="gl-top" src="assets/tpl/garland.webp" alt="">'
+        : cfg.heroFrame === 'chandelier' ? '<img class="gl-chand" src="assets/tpl/chandelier-gold.webp" alt="">' : '';
       photoWrap.dataset.frame = cfg.heroFrame;
     }
     art.hidden = cfg.heroStyle !== 'illustration';
@@ -672,15 +740,37 @@
     $('#envDate').textContent = dateLong;
     setText($('#envLetterNames'), coupleNames());
     $('#envLetterDate').textContent = dateLong;
-    const sealKey = cfg.sealColor + '|' + mono;
+    // Real wax-seal images (cracked into two halves when opened)
+    const tplSeal = TEMPLATES[cfg.template].seal;
+    const sealSrc = tplSeal || `assets/tpl/seal-${cfg.sealColor}.webp`;
+    const sprig = cfg.template === 'atelier';
+    const sealKey = sealSrc + '|' + mono + '|' + sprig;
     if (sealKey !== sealKeyPrev) {
       sealKeyPrev = sealKey;
       ['A', 'B'].forEach((h) => {
         const half = $('#seal' + h);
-        half.innerHTML = waxSealSvg(h + cfg.sealColor, SEAL_COLORS[cfg.sealColor], mono);
-        $$('.seal-mono', half).forEach((n) => { n.textContent = mono; });
+        half.replaceChildren(
+          el('img', { class: 'seal-img', src: sealSrc, alt: '', draggable: 'false' }),
+          sprig ? el('img', { class: 'seal-sprig', src: 'assets/tpl/olive-sprig.webp', alt: '', draggable: 'false' })
+                : el('span', { class: 'seal-txt', text: mono, 'data-c': cfg.template === 'classic' ? cfg.sealColor : 'gold' }));
       });
     }
+    if (cfg.template !== 'classic') intro.dataset.style = 'envelope';
+    // Riad & Atelier hero + invitation letter
+    const nA = tx(cfg.nameA), nB = tx(cfg.nameB);
+    setText($('#rhNameA'), nA); setText($('#rhNameB'), nB);
+    setText($('#ahNameA'), nA); setText($('#ahNameB'), nB);
+    $('#rhDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#rhTime').textContent = t('fromTime', { t: fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' }) });
+    $('#ahDate').textContent = fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric', year: 'numeric' });
+    setText($('#ahVenue'), [cfg.venueName, (cfg.venueAddress || '').split(',').slice(-2, -1)[0]].filter(Boolean).map((x) => tx(x.trim())).join(' · ') || cfg.venueName, true);
+    setText($('#ltBlessing'), cfg.blessing, true);
+    setText($('#ltParentsA'), cfg.parentsA, true);
+    setText($('#ltParentsB'), cfg.parentsB, true);
+    setText($('#ltNames'), coupleNames());
+    setText($('#ltWelcome'), cfg.welcome, true);
+    $('#ltWhen').textContent = fmtWall(cfg.date, cfg.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' });
+    setText($('#ltVenue'), cfg.venueName, true);
     $('#sealBtn').setAttribute('aria-label', `${t('tapOpen')} — ${coupleNames()}`);
     document.title = `${coupleNames()} — Wedding Invitation`;
   }
@@ -700,7 +790,7 @@
     ul.replaceChildren(...cfg.palette.map((p, i) => {
       const dot = el('span', { class: 'sw-dot' });
       dot.style.setProperty('--c', p.c);
-      return el('li', { class: 'swatch', style: `--i:${i}` }, dot, el('span', { class: 'sw-name', text: p.n || p.c.toUpperCase(), dir: 'auto' }));
+      return el('li', { class: 'swatch', style: `--i:${i}` }, dot, el('span', { class: 'sw-name', text: tx(p.n) || p.c.toUpperCase(), dir: 'auto' }));
     }));
     ul.hidden = !cfg.palette.length;
     $('.pal-k').hidden = !cfg.palette.length;
@@ -720,7 +810,7 @@
     try {
       const ts = weddingTs();
       if (viewerTz !== cfg.tz && tzOffset(ts, viewerTz) !== tzOffset(ts, cfg.tz)) {
-        const s = new Intl.DateTimeFormat(LOCALES[cfg.lang], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: cfg.lang === 'en' ? true : undefined }).format(new Date(ts));
+        const s = new Intl.DateTimeFormat(LOCALES[cfg.lang], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', ...(cfg.lang === 'en' ? { hour12: true } : { hourCycle: 'h23' }) }).format(new Date(ts));
         local.textContent = t('yourTime', { t: s });
         showLocal = true;
       }
@@ -730,6 +820,7 @@
   }
 
   function renderTimeline() {
+    $('#tlArchDate').textContent = fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric', year: 'numeric' });
     const ol = $('#timeline');
     ol.replaceChildren();
     let lastDay = null;
@@ -744,13 +835,13 @@
       }
       const badges = el('div', { class: 'badges' });
       if (ev.kind === 'pre') badges.append(el('span', { class: 'badge pre', html: ICON.leaf }, t('preWedding')));
-      if (ev.dress) { const b = el('span', { class: 'badge', html: ICON.dress }); b.append(`${t('dress')}: ${ev.dress}`); badges.append(b); }
+      if (ev.dress) { const b = el('span', { class: 'badge', html: ICON.dress }); b.append(`${t('dress')}: ${tx(ev.dress)}`); badges.append(b); }
       const body = el('div', { class: 'tl-body' },
-        el('h3', { text: ev.title || '—', dir: 'auto' }),
-        ev.notes ? el('p', { class: 'tl-desc', text: ev.notes, dir: 'auto' }) : null,
+        el('h3', { text: tx(ev.title) || '—', dir: 'auto' }),
+        ev.notes ? el('p', { class: 'tl-desc', text: tx(ev.notes), dir: 'auto' }) : null,
         badges.childNodes.length ? badges : null
       );
-      if (ev.location) { const p = el('p', { class: 'tl-meta', html: ICON.pin }); p.append(el('span', { text: ev.location, dir: 'auto' })); body.append(p); }
+      if (ev.location) { const p = el('p', { class: 'tl-meta', html: ICON.pin }); p.append(el('span', { text: tx(ev.location), dir: 'auto' })); body.append(p); }
       ol.append(el('li', { class: 'tl' + (ev.kind === 'pre' ? ' pre' : '') },
         el('div', { class: 'tl-time', text: ev.time ? fmtWall(date, ev.time, { hour: 'numeric', minute: '2-digit' }) : '—' }),
         el('span', { class: 'tl-dot', 'aria-hidden': 'true' }),
@@ -793,7 +884,8 @@
   function renderVenue(immediate) {
     setText($('#venueName'), cfg.venueName, true);
     setText($('#venueAddress'), cfg.venueAddress, true);
-    const pWrap = $('#venuePhotoWrap'), pImg = $('#venuePhoto'), pSrc = photoSrc(cfg.venuePhoto);
+    const pWrap = $('#venuePhotoWrap'), pImg = $('#venuePhoto');
+    const pSrc = cfg.template === 'riad' && cfg.venuePhoto === 'garden' ? 'assets/tpl/palace-venue.webp' : photoSrc(cfg.venuePhoto);
     pWrap.hidden = !pSrc;
     if (pSrc && pImg.getAttribute('src') !== pSrc) pImg.setAttribute('src', pSrc);
     pImg.alt = cfg.venueName || '';
@@ -1150,7 +1242,7 @@
     if (opened) return;
     opened = true;
     if (cfg.music) Music.start();
-    const env = cfg.intro === 'envelope';
+    const env = intro.dataset.style === 'envelope';
     intro.classList.add('opening');
     if (env && !REDUCE) {
       const r = $('#sealBtn').getBoundingClientRect();
@@ -1406,6 +1498,68 @@
     return (coupleNames().toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') || 'vowcraft').slice(0, 40);
   }
   $('#musicBtn').addEventListener('click', () => Music.toggle());
+  // ---------------------------------------------------------
+  // Design chooser with a smooth circular wipe between designs
+  // ---------------------------------------------------------
+  const dsheet = $('#dsheet');
+  function buildDesignCards() {
+    $('#dsCards').replaceChildren(...TEMPLATE_ORDER.map((id) => {
+      const key = 'tpl' + id[0].toUpperCase() + id.slice(1);
+      const b = el('button', { type: 'button', class: 'ds-card', 'data-tpl-id': id, 'aria-pressed': String(id === cfg.template) },
+        el('span', { class: 'ds-thumb' }, el('img', { src: TEMPLATES[id].thumb, alt: '', loading: 'lazy' })),
+        el('span', { class: 'ds-name', text: t(key) }),
+        el('span', { class: 'ds-desc', text: t(key + 'D') }));
+      return b;
+    }));
+  }
+  function openDesigns() {
+    buildDesignCards();
+    dsheet.hidden = false;
+    requestAnimationFrame(() => dsheet.classList.add('show'));
+    setTimeout(() => { const c = $('.ds-card[aria-pressed="true"]', dsheet); if (c) c.focus({ preventScroll: true }); }, 250);
+  }
+  function closeDesigns() {
+    dsheet.classList.remove('show');
+    setTimeout(() => { dsheet.hidden = true; }, REDUCE ? 0 : 380);
+  }
+  $('#designBtn').addEventListener('click', (e) => { e.stopPropagation(); openDesigns(); });
+  dsheet.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ds-close]')) { closeDesigns(); return; }
+    const card = e.target.closest('[data-tpl-id]');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    closeDesigns();
+    switchTemplate(card.dataset.tplId, r.left + r.width / 2, r.top + r.height / 2, true);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dsheet.hidden) closeDesigns(); });
+
+  let switching = false;
+  function switchTemplate(id, cx, cy, showOpening) {
+    if (!TEMPLATES[id] || switching) return;
+    if (id === cfg.template) return;
+    switching = true;
+    const wipe = $('#tplWipe');
+    const dr = device.getBoundingClientRect();
+    const x = (cx != null ? cx : dr.left + dr.width / 2) - dr.left, y = (cy != null ? cy : dr.top + dr.height / 2) - dr.top;
+    const next = id === 'classic' ? THEMES[cfg.theme].v : TEMPLATES[id].v;
+    wipe.style.setProperty('--wx', x + 'px'); wipe.style.setProperty('--wy', y + 'px');
+    wipe.style.setProperty('--wc', next.paper); wipe.style.setProperty('--wc2', next.accent);
+    wipe.classList.remove('out'); wipe.classList.add('in');
+    const swap = () => {
+      cfg.template = id;
+      if (!isGuest) { markEdited(); }
+      artKey = ''; sealKeyPrev = '';
+      renderAll(); renderVenue(true); Scratch.repaint();
+      if (drawer.classList.contains('open')) populateForm();
+      if (showOpening) replayIntro(); else story.scrollTop = 0;
+      $$('.page', story).forEach((pg) => pg.classList.remove('in'));
+      requestAnimationFrame(() => { $$('.page', story).forEach((pg) => { const b = pg.getBoundingClientRect(), sr = story.getBoundingClientRect(); if (b.top < sr.bottom && b.bottom > sr.top) pg.classList.add('in'); }); });
+      wipe.classList.remove('in'); wipe.classList.add('out');
+      setTimeout(() => { wipe.classList.remove('out'); switching = false; }, REDUCE ? 50 : 700);
+    };
+    setTimeout(swap, REDUCE ? 0 : 620);
+  }
+
   $('#langs').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
     if (!b || b.dataset.lang === cfg.lang) return;
@@ -1447,6 +1601,10 @@
   });
 
   // Theme picker cards (static markup from the THEMES table)
+  $('#tplPicker').innerHTML = TEMPLATE_ORDER.map((id) =>
+    `<label class="tp-card"><input type="radio" name="template" value="${id}" data-k="template"><img src="${TEMPLATES[id].thumb}" alt="" loading="lazy"><span>${I18N.en['tpl' + id[0].toUpperCase() + id.slice(1)]}</span></label>`
+  ).join('');
+
   $('#themePicker').innerHTML = Object.entries(THEMES).map(([id, th]) =>
     `<label class="theme-card"><input type="radio" name="theme" value="${id}" data-k="theme"><span class="theme-sw"><i style="background:${th.v.paper}"></i><i style="background:${th.v.accent2}"></i><i style="background:${th.v.accent}"></i><i style="background:${th.v.curtain}"></i></span><span>${th.name}</span></label>`
   ).join('');
@@ -1484,7 +1642,11 @@
       cb.checked = cfg.langs.includes(cb.dataset.langOpt);
       cb.disabled = cb.dataset.langOpt === cfg.lang;
     });
-    $('#envOpts').hidden = cfg.intro !== 'envelope';
+    $('#envOpts').hidden = cfg.intro !== 'envelope' || cfg.template !== 'classic';
+    $('#classicOnly').hidden = cfg.template !== 'classic';
+    $('[data-k="intro"]', drawer).closest('.fld').hidden = cfg.template !== 'classic';
+    $('[data-k="heroStyle"]', drawer).closest('.row2').hidden = cfg.template !== 'classic';
+    $$('[data-pick="heroPhoto"], [data-k="heroPhotoUrl"]', drawer).forEach((n) => { (n.closest('.fld') || n).hidden = cfg.template !== 'classic'; });
     renderEventsEditor();
     renderPaletteEditor();
   }
@@ -1556,6 +1718,7 @@
       $$(`input[name="${target}"]`, drawer).forEach((r) => { r.checked = r.value === cfg[target]; });
       return;
     }
+    else if (k === 'template') { switchTemplate(v, null, null, false); return; }
     else if (k === 'heroPhoto' || k === 'venuePhoto') { cfg[k] = v; const u = $(`[data-k="${k}Url"]`, drawer); if (u) u.value = ''; }
     else cfg[k] = v;
     if (k === 'lang' && cfg.lang !== prevLang) {
@@ -1742,7 +1905,7 @@
     isGuest = false;
     const m = location.hash.match(/[#&]i=([^&]+)/);
     if (m) {
-      try { raw = await decodeCfg(m[1]); isGuest = true; }
+      try { raw = await decodeCfg(m[1]); if (raw && typeof raw === 'object') raw.fromLink = true; isGuest = true; }
       catch (e) { setTimeout(() => toast(e.message === 'old-browser' ? 'Please update your browser to open this invitation' : 'This invitation link looks incomplete'), 600); }
     }
     if (!raw) { try { raw = JSON.parse(localStorage.getItem(LS_DRAFT)); } catch (e) { raw = null; } }

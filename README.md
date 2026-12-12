@@ -2,6 +2,14 @@
 
 Interactive digital wedding invitations that feel like a luxury mobile story — made with plain HTML, CSS and JavaScript. No server, no build step, no accounts.
 
+## Three designs
+
+Tap **Designs** (top right) to switch between them with a smooth animated transition:
+
+- **Atelier** — cream cotton-paper envelope with an ivory wax seal, watercolour greenery and a gold chandelier, a long garden table, a framed countdown and the day's schedule in an olive-green arch.
+- **Riad** — blush envelope with embossed flowers and a gold wax seal, curtains, chandelier, palms and a palace in warm sepia, a Moroccan arch with *Bismillah*, and a French-style RSVP.
+- **Classic** — linen envelope, arched photo with painted greenery and four colour themes.
+
 ## What's inside
 
 - **Wax-seal envelope opening** — a textured linen envelope with an embossed wax seal. Tap the seal or drag it to crack it open; the flap lifts with a warm golden glow. (Curtain and crest openings are still available.)
@@ -39,6 +47,10 @@ Your edits are saved in your browser automatically. Use **Download .json** to ba
 | `index.html` | Page structure: the invitation and the builder |
 | `styles.css` | Themes, layout and animations |
 | `app.js` | Everything interactive: scratch card, countdown, music, RSVP, builder, share links |
+
+## Artwork credits
+
+The painted artwork in `assets/tpl/` (chandeliers, curtains, palm, eucalyptus and olive branches, gowns, tuxedo, wax seal, palace and table scenes, embossed pattern) comes from [Pixabay](https://pixabay.com) under the free Pixabay Content License, recoloured and given a soft watercolour finish for VowCraft. Paper textures are generated.
 
 ## Photo credits
 

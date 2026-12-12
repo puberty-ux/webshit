@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f8f7f0' stroke='%23a9853f' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' font-family='Georgia' fill='%232c3628'%3EV%3C/text%3E%3C/svg%3E">
 </head>
@@ -28,15 +28,57 @@
 
       <div class="topbar">
         <div class="chip langs" id="langs" role="group" aria-label="Language"></div>
+        <div class="tb-right">
+        <button class="chip" id="designBtn" type="button" aria-haspopup="dialog" aria-controls="dsheet" aria-label="Choose a design">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="db-label" data-i18n="designs"></span>
+        </button>
         <button class="chip" id="musicBtn" type="button" aria-pressed="false" aria-label="Ambient music">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
+        </div>
       </div>
 
       <div class="story" id="story">
         <!-- 1. Couple & blessing -->
         <section class="page hero" id="s-hero" data-seg>
+          <!-- Riad design: curtains, chandelier, palms and palace -->
+          <div class="riad-hero tpl-only" data-tpl="riad">
+            <div class="rh-scene" aria-hidden="true">
+              <img class="rh-palace" src="assets/tpl/palace-hero.webp" alt="">
+              <img class="rh-palm l" src="assets/tpl/palm.webp" alt="">
+              <img class="rh-palm r" src="assets/tpl/palm.webp" alt="">
+              <img class="rh-curtain l" src="assets/tpl/curtain-l.webp" alt="">
+              <img class="rh-curtain r" src="assets/tpl/curtain-r.webp" alt="">
+              <img class="rh-chandelier" src="assets/tpl/chandelier-gold.webp" alt="">
+            </div>
+            <div class="rh-text">
+              <p class="rh-name rv" style="--d:2" id="rhNameA"></p>
+              <p class="rh-amp rv" style="--d:3">&amp;</p>
+              <p class="rh-name rv" style="--d:4" id="rhNameB"></p>
+              <p class="rh-date rv" style="--d:5" id="rhDate"></p>
+              <p class="rh-time rv" style="--d:6" id="rhTime"></p>
+            </div>
+          </div>
+          <!-- Atelier design: greenery, chandelier and long table -->
+          <div class="atelier-hero tpl-only" data-tpl="atelier">
+            <div class="ah-top" aria-hidden="true">
+              <img class="ah-garland" src="assets/tpl/garland.webp" alt="">
+              <img class="ah-chandelier" src="assets/tpl/chandelier-baroque.webp" alt="">
+            </div>
+            <div class="ah-text">
+              <p class="ah-kicker rv" style="--d:1" data-i18n="joyfully"></p>
+              <p class="ah-name rv" style="--d:2" id="ahNameA"></p>
+              <p class="ah-amp rv" style="--d:3">&amp;</p>
+              <p class="ah-name rv" style="--d:4" id="ahNameB"></p>
+              <p class="ah-div rv" style="--d:5" aria-hidden="true"><i></i><b>◆</b><i></i></p>
+              <p class="ah-date rv" style="--d:6" id="ahDate"></p>
+              <p class="ah-venue rv" style="--d:7" id="ahVenue"></p>
+            </div>
+            <img class="ah-table" src="assets/tpl/table.webp" alt="" aria-hidden="true">
+          </div>
+
           <div class="frame" aria-hidden="true"></div>
           <div class="hero-photo rv" id="heroPhotoWrap">
             <div class="arch"><img id="heroPhoto" alt="" decoding="async" referrerpolicy="no-referrer"></div>
@@ -56,6 +98,22 @@
           <div class="orn rv" style="--d:8" aria-hidden="true"></div>
           <p class="welcome rv" style="--d:9" id="welcome"></p>
           <div class="cue rv" style="--d:10" aria-hidden="true"><span data-i18n="scroll"></span><i></i></div>
+        </section>
+
+        <!-- Invitation letter (Riad & Atelier designs) -->
+        <section class="page letter tpl-only" id="s-letter" data-tpl="riad atelier" data-seg>
+          <div class="lt-arch rv">
+            <p class="lt-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <img class="lt-sprig" src="assets/tpl/olive-sprig.webp" alt="" aria-hidden="true">
+            <p class="lt-blessing" id="ltBlessing"></p>
+            <div class="lt-orn" aria-hidden="true"></div>
+            <p class="lt-parents" id="ltParentsA"></p>
+            <p class="lt-names" id="ltNames"></p>
+            <p class="lt-parents" id="ltParentsB"></p>
+            <p class="lt-welcome" id="ltWelcome"></p>
+            <p class="lt-when" id="ltWhen"></p>
+            <p class="lt-venue" id="ltVenue"></p>
+          </div>
         </section>
 
         <!-- 2. Scratch to reveal -->
@@ -87,8 +145,10 @@
 
         <!-- 3. Countdown -->
         <section class="page" id="s-countdown" data-seg>
-          <p class="kicker rv" data-i18n="countdownKicker"></p>
-          <h2 class="display rv" style="--d:1" data-i18n="countdownTitle"></h2>
+          <img class="cd-sprig a tpl-only" data-tpl="atelier" src="assets/tpl/olive-sprig.webp" alt="" aria-hidden="true">
+          <img class="cd-sprig b tpl-only" data-tpl="atelier" src="assets/tpl/olive-sprig.webp" alt="" aria-hidden="true">
+          <p class="kicker rv" data-i18n="countdownKicker" data-i18n-atelier="cdKicker2"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="countdownTitle" data-i18n-riad="celebrationBegins" data-i18n-atelier="countdownWord"></h2>
           <div class="cd rv" style="--d:2" id="cd" role="timer">
             <div class="u"><b id="cdD">00</b><span data-i18n="days"></span></div>
             <div class="u"><b id="cdH">00</b><span data-i18n="hours"></span></div>
@@ -103,14 +163,18 @@
         <!-- 4. Program -->
         <section class="page program" id="s-program" data-seg>
           <p class="kicker rv" data-i18n="programKicker"></p>
-          <h2 class="display rv" style="--d:1" data-i18n="programTitle"></h2>
+          <h2 class="display rv" style="--d:1" data-i18n="programTitle" data-i18n-riad="programTitle2"></h2>
+          <div class="tl-arch-head tpl-only" data-tpl="atelier">
+            <p class="kicker" data-i18n="weddingDay"></p>
+            <p class="tl-arch-date" id="tlArchDate"></p>
+          </div>
           <ol class="timeline rv" style="--d:2" id="timeline"></ol>
           <p class="muted rv" id="programEmpty" hidden data-i18n="programEmpty"></p>
         </section>
 
         <!-- 5. Venue -->
         <section class="page" id="s-venue" data-seg>
-          <p class="kicker rv" data-i18n="venueKicker"></p>
+          <p class="kicker rv" data-i18n="venueKicker" data-i18n-atelier="venueKicker2"></p>
           <h2 class="display rv" style="--d:1" data-i18n="venueTitle"></h2>
           <div class="venue rv" style="--d:2">
             <figure class="venue-photo" id="venuePhotoWrap"><img id="venuePhoto" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
@@ -147,12 +211,12 @@
           <p class="dress-intro rv" style="--d:3" id="dressIntro"></p>
           <div class="dress-cards rv" style="--d:4">
             <article class="dress-card" id="dressLadiesCard">
-              <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 5h10l-1.5 7 3 4-2 5 9.5 21H10l9.5-21-2-5 3-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 16h13M16 30c5 2 11 2 16 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span>
+              <img class="dc-img gowns" src="assets/tpl/gowns.webp" alt="" loading="lazy">
               <h3 data-i18n="ladies"></h3>
               <p id="dressLadies"></p>
             </article>
             <article class="dress-card" id="dressGentsCard">
-              <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6l10 6 10-6 7 6-3 30H10L7 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 12v30M19 13l-4 9 5 2M29 13l4 9-5 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".7"/><path d="M19.5 9.5 24 12l4.5-2.5v5L24 12l-4.5 2.5z" fill="currentColor"/></svg></span>
+              <span class="dc-tux"><img class="dc-img" src="assets/tpl/tuxedo.webp" alt="" loading="lazy"><img class="dc-img navy" src="assets/tpl/tuxedo.webp" alt="" loading="lazy" aria-hidden="true"></span>
               <h3 data-i18n="gentlemen"></h3>
               <p id="dressGents"></p>
             </article>
@@ -165,7 +229,7 @@
         <!-- 6. RSVP -->
         <section class="page rsvp" id="s-rsvp" data-seg>
           <p class="kicker rv" data-i18n="rsvpKicker"></p>
-          <h2 class="display rv" style="--d:1" data-i18n="rsvpTitle"></h2>
+          <h2 class="display rv" style="--d:1" data-i18n="rsvpTitle" data-i18n-riad="rsvpTitle2"></h2>
           <p class="muted rv" style="--d:2" id="rsvpBy"></p>
           <form class="form rv" style="--d:3" id="rsvpForm" novalidate>
             <label class="f">
@@ -286,6 +350,18 @@
         <span id="fabLabel">Customize</span>
       </button>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Design chooser -->
+      <div class="dsheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsTitle" hidden>
+        <div class="ds-scrim" data-ds-close></div>
+        <div class="ds-panel">
+          <div class="ds-grab" aria-hidden="true"></div>
+          <h2 class="ds-title" id="dsTitle" data-i18n="chooseDesign"></h2>
+          <div class="ds-cards" id="dsCards"></div>
+          <button class="ds-close" type="button" data-ds-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="tpl-wipe" id="tplWipe" aria-hidden="true"></div>
     </div>
   </main>
 
@@ -321,7 +397,10 @@
     <div class="d-body">
       <!-- Design -->
       <section class="panel" data-panel="design" role="tabpanel">
-        <h3 class="p-h">Theme</h3>
+        <h3 class="p-h">Design</h3>
+        <div class="tpl-pick" id="tplPicker"></div>
+        <div id="classicOnly">
+        <h3 class="p-h">Theme <em class="p-note">(Classic design)</em></h3>
         <div class="themes" id="themePicker"></div>
 
         <h3 class="p-h">Colors</h3>
@@ -330,6 +409,7 @@
           <label class="fld"><span>Second accent</span><input type="color" data-k="accent2"></label>
         </div>
         <button class="d-link" type="button" data-act="reset-colors">↺ Use the theme's own colors</button>
+        </div>
 
         <h3 class="p-h">Language &amp; layout</h3>
         <label class="fld"><span>Invitation language</span>
