@@ -27,7 +27,7 @@
       <div class="progress" id="progress" aria-hidden="true"></div>
 
       <div class="topbar">
-        <button class="chip" id="langBtn" type="button" aria-label="Change language">EN</button>
+        <div class="chip langs" id="langs" role="group" aria-label="Language"></div>
         <button class="chip" id="musicBtn" type="button" aria-pressed="false" aria-label="Ambient music">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -38,6 +38,10 @@
         <!-- 1. Couple & blessing -->
         <section class="page hero" id="s-hero" data-seg>
           <div class="frame" aria-hidden="true"></div>
+          <div class="hero-photo rv" id="heroPhotoWrap">
+            <div class="arch"><img id="heroPhoto" alt="" decoding="async" referrerpolicy="no-referrer"></div>
+            <div class="garland" id="garland" aria-hidden="true"></div>
+          </div>
           <div class="hero-art rv" id="heroArt" aria-hidden="true"></div>
           <p class="kicker rv" style="--d:1" id="blessing"></p>
           <p class="together rv" style="--d:2" data-i18n="together"></p>
@@ -48,6 +52,7 @@
             <span class="name rv" style="--d:6" id="nameB"></span>
             <span class="parent rv" style="--d:7" id="parentsB"></span>
           </h1>
+          <p class="hero-meta rv" style="--d:8"><span id="heroDate"></span><span class="hm-sep" aria-hidden="true">✦</span><span id="heroVenue"></span></p>
           <div class="orn rv" style="--d:8" aria-hidden="true"></div>
           <p class="welcome rv" style="--d:9" id="welcome"></p>
           <div class="cue rv" style="--d:10" aria-hidden="true"><span data-i18n="scroll"></span><i></i></div>
@@ -108,16 +113,53 @@
           <p class="kicker rv" data-i18n="venueKicker"></p>
           <h2 class="display rv" style="--d:1" data-i18n="venueTitle"></h2>
           <div class="venue rv" style="--d:2">
+            <figure class="venue-photo" id="venuePhotoWrap"><img id="venuePhoto" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
             <h3 class="venue-name" id="venueName"></h3>
             <p class="venue-addr" id="venueAddress"></p>
             <div class="map" id="mapWrap">
               <iframe id="mapFrame" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
-            <a class="btn" id="mapsBtn" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 1 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span data-i18n="openMaps"></span>
-            </a>
+            <div class="venue-actions">
+              <a class="btn" id="mapsBtn" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span data-i18n="getDirections"></span>
+              </a>
+              <button class="btn ghost" id="venueIcsBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span data-i18n="addCal"></span>
+              </button>
+            </div>
+            <p class="venue-links">
+              <a id="appleMapsLink" target="_blank" rel="noopener" data-i18n="appleMaps"></a>
+              <span aria-hidden="true">·</span>
+              <a id="googleMapsLink" target="_blank" rel="noopener" data-i18n="googleMaps"></a>
+              <span aria-hidden="true">·</span>
+              <a id="gcalLink2" target="_blank" rel="noopener" data-i18n="gcal"></a>
+            </p>
           </div>
+        </section>
+
+        <!-- 6. Dress code -->
+        <section class="page attire" id="s-dress" data-seg>
+          <p class="kicker rv" data-i18n="dressKicker"></p>
+          <h2 class="display rv" style="--d:1" data-i18n="dressTitle"></h2>
+          <p class="dress-style rv" style="--d:2" id="dressStyle"></p>
+          <p class="dress-intro rv" style="--d:3" id="dressIntro"></p>
+          <div class="dress-cards rv" style="--d:4">
+            <article class="dress-card" id="dressLadiesCard">
+              <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 5h10l-1.5 7 3 4-2 5 9.5 21H10l9.5-21-2-5 3-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 16h13M16 30c5 2 11 2 16 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span>
+              <h3 data-i18n="ladies"></h3>
+              <p id="dressLadies"></p>
+            </article>
+            <article class="dress-card" id="dressGentsCard">
+              <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6l10 6 10-6 7 6-3 30H10L7 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 12v30M19 13l-4 9 5 2M29 13l4 9-5 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".7"/><path d="M19.5 9.5 24 12l4.5-2.5v5L24 12l-4.5 2.5z" fill="currentColor"/></svg></span>
+              <h3 data-i18n="gentlemen"></h3>
+              <p id="dressGents"></p>
+            </article>
+          </div>
+          <p class="kicker pal-k rv" style="--d:5" data-i18n="palette"></p>
+          <ul class="swatches rv" style="--d:6" id="swatches"></ul>
+          <p class="dress-note rv" style="--d:7" id="dressNote"></p>
         </section>
 
         <!-- 6. RSVP -->
@@ -128,22 +170,25 @@
           <form class="form rv" style="--d:3" id="rsvpForm" novalidate>
             <label class="f">
               <span data-i18n="yourName"></span>
-              <input id="rName" name="name" autocomplete="name" maxlength="80" required>
+              <input id="rName" name="name" autocomplete="name" maxlength="80" required aria-describedby="rNameErr">
+              <small class="f-err" id="rNameErr" aria-live="polite"></small>
             </label>
-            <fieldset class="f">
+            <fieldset class="f" id="attendSet" aria-describedby="rAttendErr">
               <legend data-i18n="attending"></legend>
               <div class="seg">
-                <label><input type="radio" name="rAttend" value="yes" checked><span data-i18n="accept"></span></label>
+                <label><input type="radio" name="rAttend" value="yes"><span data-i18n="accept"></span></label>
                 <label><input type="radio" name="rAttend" value="no"><span data-i18n="decline"></span></label>
               </div>
+              <small class="f-err" id="rAttendErr" aria-live="polite"></small>
             </fieldset>
-            <div class="f" id="guestRow">
+            <div class="f" id="guestRow" hidden>
               <span id="guestLbl" data-i18n="guests"></span>
               <div class="stepper">
                 <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
-                <input id="rGuests" type="number" inputmode="numeric" min="1" max="20" value="1" aria-labelledby="guestLbl">
+                <input id="rGuests" type="number" inputmode="numeric" min="1" max="6" value="1" aria-labelledby="guestLbl" aria-describedby="rGuestsErr">
                 <button type="button" data-step="1" aria-label="More guests">+</button>
               </div>
+              <small class="f-err" id="rGuestsErr" aria-live="polite"></small>
             </div>
             <label class="f" id="mealRow">
               <span data-i18n="meal"></span>
@@ -190,9 +235,41 @@
       </div>
 
       <!-- Curtain / crest intro -->
-      <div class="intro" id="intro" data-style="curtain">
+      <div class="intro" id="intro" data-style="envelope">
         <div class="curtain l" aria-hidden="true"></div>
         <div class="curtain r" aria-hidden="true"></div>
+
+        <!-- Wax-seal envelope -->
+        <div class="env" id="env">
+          <div class="env-liner" aria-hidden="true"></div>
+          <div class="env-glow" aria-hidden="true"></div>
+          <div class="env-letter" aria-hidden="true">
+            <p class="kicker" data-i18n="invited"></p>
+            <p class="env-letter-names" id="envLetterNames"></p>
+            <p class="env-letter-date" id="envLetterDate"></p>
+          </div>
+          <div class="env-pocket" aria-hidden="true">
+            <div class="env-side l"></div>
+            <div class="env-side r"></div>
+            <div class="env-bottom"></div>
+          </div>
+          <div class="env-flap-wrap" aria-hidden="true"><div class="env-flap"></div></div>
+          <div class="env-front" aria-hidden="true">
+            <p class="env-to" data-i18n="envTo"></p>
+            <p class="env-names" id="envNames"></p>
+            <p class="env-date" id="envDate"></p>
+          </div>
+          <button class="seal" id="sealBtn" type="button">
+            <span class="seal-half a" id="sealA"></span>
+            <span class="seal-half b" id="sealB"></span>
+            <span class="sr-only" data-i18n="tapOpen"></span>
+          </button>
+          <p class="env-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a5 5 0 0 1-3.9-1.9L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="sealHint"></span>
+          </p>
+        </div>
+
         <div class="crest">
           <div class="seal" id="introSeal" aria-hidden="true"></div>
           <p class="kicker" data-i18n="invited"></p>
@@ -236,6 +313,7 @@
       <button type="button" role="tab" data-tab="date">Date</button>
       <button type="button" role="tab" data-tab="events">Events</button>
       <button type="button" role="tab" data-tab="venue">Venue</button>
+      <button type="button" role="tab" data-tab="attire">Dress code</button>
       <button type="button" role="tab" data-tab="rsvp">RSVP</button>
       <button type="button" role="tab" data-tab="share">Share</button>
     </nav>
@@ -257,22 +335,71 @@
         <label class="fld"><span>Invitation language</span>
           <select data-k="lang">
             <option value="en">English</option>
+            <option value="fr">Français — French</option>
             <option value="ar">العربية — Arabic</option>
             <option value="ur">اردو — Urdu</option>
           </select>
         </label>
+        <div class="fld"><span>Languages guests can switch to</span>
+          <div class="checks">
+            <label class="sw"><input type="checkbox" data-lang-opt="en"><span>EN</span></label>
+            <label class="sw"><input type="checkbox" data-lang-opt="fr"><span>FR</span></label>
+            <label class="sw"><input type="checkbox" data-lang-opt="ar"><span>AR</span></label>
+            <label class="sw"><input type="checkbox" data-lang-opt="ur"><span>UR</span></label>
+          </div>
+        </div>
         <label class="sw"><input type="checkbox" data-k="rtl"><span>Right-to-left layout (for Arabic / Urdu)</span></label>
 
         <h3 class="p-h">Opening &amp; sound</h3>
         <label class="fld"><span>Opening animation</span>
           <select data-k="intro">
+            <option value="envelope">Envelope with wax seal</option>
             <option value="curtain">Curtains part</option>
             <option value="crest">Crest seal opens</option>
           </select>
         </label>
+        <div class="row2" id="envOpts">
+          <label class="fld"><span>Envelope paper</span>
+            <select data-k="envColor">
+              <option value="cream">Warm cream</option>
+              <option value="blush">Blush</option>
+              <option value="ivory">Ivory linen</option>
+              <option value="sage">Sage</option>
+              <option value="navy">Midnight navy</option>
+            </select>
+          </label>
+          <label class="fld"><span>Wax seal</span>
+            <select data-k="sealColor">
+              <option value="gold">Gold</option>
+              <option value="ivory">Ivory</option>
+              <option value="burgundy">Burgundy</option>
+              <option value="sage">Sage green</option>
+              <option value="navy">Navy</option>
+            </select>
+          </label>
+        </div>
         <label class="sw"><input type="checkbox" data-k="music"><span>Play soft ambient music when opened</span></label>
-        <label class="sw"><input type="checkbox" data-k="showArt"><span>Show the illustration at the top</span></label>
         <button class="d-btn" type="button" data-act="replay">▶ Replay the opening</button>
+
+        <h3 class="p-h">Top of the invitation</h3>
+        <div class="row2">
+          <label class="fld"><span>Show</span>
+            <select data-k="heroStyle">
+              <option value="photo">A photo</option>
+              <option value="illustration">An illustration</option>
+              <option value="none">Nothing</option>
+            </select>
+          </label>
+          <label class="fld"><span>Photo frame</span>
+            <select data-k="heroFrame">
+              <option value="garland">Greenery &amp; flowers</option>
+              <option value="chandelier">Chandelier</option>
+              <option value="none">Plain arch</option>
+            </select>
+          </label>
+        </div>
+        <div class="photo-pick" data-pick="heroPhoto"></div>
+        <label class="fld"><span>…or paste a link to your own photo <em>(https://…)</em></span><input type="url" data-k="heroPhotoUrl" maxlength="500" placeholder="https://…/our-photo.jpg"></label>
       </section>
 
       <!-- Couple -->
@@ -313,6 +440,10 @@
       <!-- Venue -->
       <section class="panel" data-panel="venue" role="tabpanel" hidden>
         <label class="fld"><span>Venue name</span><input data-k="venueName" maxlength="120"></label>
+        <h3 class="p-h">Venue photo</h3>
+        <div class="photo-pick" data-pick="venuePhoto" data-none="1"></div>
+        <label class="fld"><span>…or paste a link to a photo of your venue <em>(https://…)</em></span><input type="url" data-k="venuePhotoUrl" maxlength="500" placeholder="https://…/venue.jpg"></label>
+        <h3 class="p-h">Address &amp; map</h3>
         <label class="fld"><span>Address</span><input data-k="venueAddress" maxlength="200"></label>
         <div class="row2">
           <label class="fld"><span>Latitude</span><input type="number" step="any" data-k="lat" inputmode="decimal"></label>
@@ -323,8 +454,23 @@
         <label class="fld"><span>Google Maps link <em>(optional, for the button)</em></span><input type="url" data-k="mapsLink" maxlength="500" placeholder="https://maps.app.goo.gl/…"></label>
       </section>
 
+      <!-- Dress code -->
+      <section class="panel" data-panel="attire" role="tabpanel" hidden>
+        <label class="sw"><input type="checkbox" data-k="showDress"><span>Show the dress code section</span></label>
+        <label class="fld"><span>Dress code name</span><input data-k="dressStyle" maxlength="60" placeholder="e.g. Black tie optional"></label>
+        <label class="fld"><span>Short introduction</span><textarea data-k="dressIntro" rows="2" maxlength="240"></textarea></label>
+        <label class="fld"><span>Notes for ladies</span><textarea data-k="dressLadies" rows="3" maxlength="240"></textarea></label>
+        <label class="fld"><span>Notes for gentlemen</span><textarea data-k="dressGents" rows="3" maxlength="240"></textarea></label>
+        <h3 class="p-h">Colour palette</h3>
+        <p class="hint">Up to 6 colours you'd love guests to wear. Tap a circle to change its colour.</p>
+        <div class="pal-edit" id="palEdit"></div>
+        <button class="d-btn" type="button" data-act="add-color">＋ Add a colour</button>
+        <label class="fld"><span>Small note under the colours</span><input data-k="dressNote" maxlength="140" placeholder="e.g. Kindly avoid white"></label>
+      </section>
+
       <!-- RSVP -->
       <section class="panel" data-panel="rsvp" role="tabpanel" hidden>
+        <label class="fld"><span>Most guests one reply can bring</span><input type="number" min="1" max="20" step="1" data-k="maxGuests"></label>
         <p class="hint">Guests' replies are saved in their own browser, then sent to you by WhatsApp, SMS or email with one tap.</p>
         <label class="fld"><span>Your WhatsApp / phone number <em>(with country code)</em></span><input type="tel" data-k="rsvpPhone" maxlength="30" placeholder="+93 70 123 4567"></label>
         <label class="fld"><span>Your email <em>(optional)</em></span><input type="email" data-k="rsvpEmail" maxlength="120"></label>

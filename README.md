@@ -4,15 +4,17 @@ Interactive digital wedding invitations that feel like a luxury mobile story —
 
 ## What's inside
 
-- **Opening animation** — curtains part (or a crest seal opens) with a "Tap to open" button
-- **Couple & blessing** — names in a script font, parents' lines, welcome note and an illustration that draws itself
+- **Wax-seal envelope opening** — a textured linen envelope with an embossed wax seal. Tap the seal or drag it to crack it open; the flap lifts with a warm golden glow. (Curtain and crest openings are still available.)
+- **Language switcher** — EN / FR / AR (and Urdu) buttons in the corner, plus a music on/off button
+- **Photo hero** — an arched venue photo framed with greenery and flowers (or a chandelier), with the couple's names, date and venue
 - **Scratch-to-reveal card** — scratch the gold foil with a finger or mouse (or tap "Reveal the date"), then confetti and a **Save to calendar (.ics)** button
 - **Live countdown** — days, hours, minutes and seconds
-- **Program timeline** — pre-wedding events (Mehendi, Haldi…) and main events with dress-code badges
-- **Venue map** — OpenStreetMap / Google Maps embed and an "Open in Maps" button
-- **RSVP** — saved in the guest's browser and sent to you by WhatsApp, SMS or email in one tap; export replies as CSV
+- **Wedding-day schedule** — times, titles and short descriptions, grouped by day with ornamental dividers
+- **Venue** — venue photo, address, map, **Get directions** (Apple Maps on iPhone, Google Maps elsewhere) and **Add to calendar**
+- **Dress code** — overall style, separate notes for ladies and gentlemen, and round colour-palette swatches
+- **RSVP** — name, attendance and number of guests with friendly error messages; replies are saved in the guest's browser and sent to you by WhatsApp, SMS or email in one tap; export replies as CSV
 - **4 themes** — Botanical Sage & Gold, Warm Courtyard & Cream, Royal Ivory & Olive, Midnight Navy & Champagne
-- **English, Arabic and Urdu** with right-to-left layout
+- **English, French, Arabic and Urdu** with right-to-left layout
 - **Ambient music** generated live in the browser (no audio files)
 
 ## Make your own invitation
@@ -37,3 +39,18 @@ Your edits are saved in your browser automatically. Use **Download .json** to ba
 | `index.html` | Page structure: the invitation and the builder |
 | `styles.css` | Themes, layout and animations |
 | `app.js` | Everything interactive: scratch card, countdown, music, RSVP, builder, share links |
+
+## Photo credits
+
+The sample photos in `assets/photos/` are free to use under the [Unsplash License](https://unsplash.com/license):
+
+| File | Photographer |
+| --- | --- |
+| `evening.webp` | [Junior REIS](https://unsplash.com/@juniorreisfoto) |
+| `arch.webp` | [Soulseeker – Creative Photography](https://unsplash.com/@soulseekerphoto) |
+| `gazebo.webp` | [Jeremy Wong Weddings](https://unsplash.com/photos/gray-and-beige-gazebo-near-green-leafed-tree-K8KiCHh4WU4) |
+| `chandelier.webp` | [Steven Van Elk](https://unsplash.com/photos/a-large-open-space-with-a-chandelier-hanging-from-the-ceiling-QRhcFu8CVpE) |
+| `garden.webp` | [Jonathan Borba](https://unsplash.com/@jonathanborba) |
+| `hall.webp` | [Justin Chien](https://unsplash.com/@justinchien) |
+
+You can replace them with your own photos from the builder by pasting a photo link.
