@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f8f7f0' stroke='%23a9853f' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' font-family='Georgia' fill='%232c3628'%3EV%3C/text%3E%3C/svg%3E">
 </head>
@@ -79,6 +79,21 @@
             <img class="ah-table" src="assets/tpl/table.webp" alt="" aria-hidden="true">
           </div>
 
+          <!-- Golestan design: Persian garden in an ogee arch -->
+          <div class="golestan-hero tpl-only" data-tpl="golestan">
+            <p class="gh-poem rv" lang="fa" dir="rtl">هرگز نمیرد آنکه دلش زنده شد به عشق<br>ثبت است بر جریدهٔ عالم دوام ما</p>
+            <p class="gh-poet rv" style="--d:1" lang="fa" dir="rtl">— حافظ</p>
+            <div class="gh-arch rv" style="--d:2">
+              <div class="gh-frame" aria-hidden="true"></div>
+              <div class="gh-photo"><img src="assets/golestan/garden-pool.webp" alt=""></div>
+              <img class="gh-pom" src="assets/golestan/pomegranate.webp" alt="" aria-hidden="true">
+            </div>
+            <p class="gh-together rv" style="--d:3" data-i18n="together"></p>
+            <p class="gh-names rv" style="--d:4"><span id="ghNameA"></span><span class="gh-amp">&amp;</span><span id="ghNameB"></span></p>
+            <p class="gh-date rv" style="--d:5" id="ghDate"></p>
+            <p class="gh-venue rv" style="--d:6" id="ghVenue"></p>
+          </div>
+
           <div class="frame" aria-hidden="true"></div>
           <div class="hero-photo rv" id="heroPhotoWrap">
             <div class="arch"><img id="heroPhoto" alt="" decoding="async" referrerpolicy="no-referrer"></div>
@@ -101,7 +116,7 @@
         </section>
 
         <!-- Invitation letter (Riad & Atelier designs) -->
-        <section class="page letter tpl-only" id="s-letter" data-tpl="riad atelier" data-seg>
+        <section class="page letter tpl-only" id="s-letter" data-tpl="riad atelier golestan" data-seg>
           <div class="lt-arch rv">
             <p class="lt-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <img class="lt-sprig" src="assets/tpl/olive-sprig.webp" alt="" aria-hidden="true">
@@ -332,6 +347,102 @@
         </footer>
       </div>
 
+      <!-- Keepsake story designs (Solène, Vespera, Verbena, Cedar) -->
+      <div class="ss" id="ss" hidden>
+        <div class="ss-bgs" aria-hidden="true">
+          <div class="ss-bg" id="ssB1"></div><div class="ss-bg" id="ssB2"></div><div class="ss-bg" id="ssB3"></div><div class="ss-bg" id="ssB4"></div>
+        </div>
+        <div class="ss-scroller" id="ssScroller"><div class="ss-spacer" id="ssSpacer"></div></div>
+        <div class="ss-stage" aria-hidden="true">
+          <div class="ss-shadow" id="ssShadow"></div>
+          <div class="ss-platter" id="ssPlatter"></div>
+          <div class="ss-beams" id="ssBeams"></div>
+          <div class="ss-obj" id="ssObj">
+            <div class="ss-mouth" id="ssMouth"><i class="ss-fill" id="ssFill"></i></div>
+            <div class="ss-card" id="ssCard">
+              <p class="ss-card-k" id="ssCardK"></p>
+              <p class="ss-card-names" id="ssCardNames"></p>
+              <p class="ss-card-date" id="ssCardDate"></p>
+            </div>
+            <canvas class="ss-fx" id="ssFx"></canvas>
+            <div class="ss-part ss-body l" id="ssBodyL"><img alt="" draggable="false"></div>
+            <div class="ss-part ss-body r" id="ssBodyR"><img alt="" draggable="false"></div>
+            <div class="ss-part ss-lid" id="ssLid"><img alt="" draggable="false"></div>
+          </div>
+        </div>
+        <div class="ss-texts">
+          <section class="ss-t" id="ssT1">
+            <h2 class="ss-h1" id="ssH1"></h2>
+            <div class="ss-copy"><p id="ssP1"></p><button class="ss-btn" type="button" data-ss-act="rsvp"><span data-i18n="ssRsvp"></span></button></div>
+            <div class="ss-dash" data-on="1"><i></i><i></i><i></i><i></i><i></i></div>
+          </section>
+          <section class="ss-t" id="ssT2">
+            <h2 class="ss-h1" id="ssH2"></h2>
+            <div class="ss-copy"><p id="ssP2"></p><button class="ss-btn" type="button" data-ss-act="program"><span data-i18n="ssSchedule"></span></button></div>
+            <div class="ss-dash" data-on="2"><i></i><i></i><i></i><i></i><i></i></div>
+          </section>
+          <section class="ss-t" id="ssT3">
+            <h2 class="ss-h1" id="ssH3"></h2>
+            <div class="ss-copy"><p id="ssP3"></p><button class="ss-btn fill" type="button" data-ss-act="dress"><span data-i18n="ssDress"></span></button></div>
+            <div class="ss-dash" data-on="3"><i></i><i></i><i></i><i></i><i></i></div>
+          </section>
+          <section class="ss-t dark" id="ssT4">
+            <div class="ss-g" id="ssG4">
+              <h2 class="ss-h1" id="ssH4"></h2>
+              <div class="ss-copy"><p id="ssP4"></p><button class="ss-btn" type="button" data-ss-act="ics"><span data-i18n="ssAddCal"></span></button></div>
+              <div class="ss-dash" data-on="4"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="ss-g" id="ssG5">
+              <h2 class="ss-h1 ss-h5" id="ssH5a"></h2>
+              <h2 class="ss-h1 ss-h5" id="ssH5b"></h2>
+              <div class="ss-copy"><p id="ssP5"></p><button class="ss-btn" type="button" data-ss-act="rsvp"><span data-i18n="ssConfirm"></span></button></div>
+              <div class="ss-dash" data-on="5"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </section>
+        </div>
+        <nav class="ss-nav" id="ssNav">
+          <button class="ss-ico ss-burger" type="button" id="ssBurger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <div class="ss-brand"><span class="ss-brand-n" id="ssBrand"></span><span class="ss-brand-s" id="ssBrandSub"></span></div>
+          <div class="ss-icons">
+            <button class="ss-ico" type="button" data-ss-act="ics" aria-label="Add to calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <button class="ss-ico" type="button" data-ss-act="rsvp" aria-label="RSVP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+          </div>
+          <i class="ss-rule" aria-hidden="true"></i>
+        </nav>
+        <button class="ss-chev" id="ssChev" type="button" aria-label="Next"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M2 2l12 15L2 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ss-chat" id="ssChat" type="button" data-ss-act="rsvp" aria-label="RSVP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle class="dots" cx="9" cy="10.5" r="1"/><circle class="dots" cx="12" cy="10.5" r="1"/><circle class="dots" cx="15" cy="10.5" r="1"/></svg></button>
+        <p class="ss-swipe" id="ssSwipe"><span data-i18n="ssSwipe"></span></p>
+
+        <div class="ss-menu" id="ssMenu" hidden>
+          <div class="ss-menu-in">
+            <nav class="ss-links">
+              <button type="button" data-ss-act="letter" data-i18n="ssDetails"></button>
+              <button type="button" data-ss-act="date" data-i18n="saveTheDate"></button>
+              <button type="button" data-ss-act="countdown" data-i18n="countdownKicker"></button>
+              <button type="button" data-ss-act="program" data-i18n="ssSchedule"></button>
+              <button type="button" data-ss-act="venue" data-i18n="venueTitle"></button>
+              <button type="button" data-ss-act="dress" data-i18n="ssDress"></button>
+              <button type="button" data-ss-act="rsvp" data-i18n="rsvpTitle"></button>
+            </nav>
+            <div class="ss-menu-row" id="ssLangs"></div>
+            <div class="ss-menu-row">
+              <button type="button" class="ss-pill" data-ss-act="designs"><span data-i18n="designs"></span></button>
+              <button type="button" class="ss-pill" data-ss-act="music" id="ssMusic"><span data-i18n="ssMusic"></span></button>
+              <button type="button" class="ss-pill" data-ss-act="replay"><span data-i18n="ssReplay"></span></button>
+              <button type="button" class="ss-pill" data-ss-act="customize" id="ssCustomize"><span>Customize</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ss-sheet" id="ssSheet" hidden>
+          <div class="ss-sh-scrim" data-ss-close></div>
+          <div class="ss-sh-panel" role="dialog" aria-modal="true">
+            <div class="ss-sh-grab" aria-hidden="true"></div>
+            <button class="ss-sh-close" type="button" data-ss-close aria-label="Close">✕</button>
+            <div class="ss-sh-body" id="ssSheetBody"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Curtain / crest intro -->
       <div class="intro" id="intro" data-style="envelope">
         <div class="curtain l" aria-hidden="true"></div>
@@ -458,6 +569,7 @@
             <option value="en">English</option>
             <option value="fr">Français — French</option>
             <option value="ar">العربية — Arabic</option>
+            <option value="fa">فارسی — Persian (Dari)</option>
             <option value="ur">اردو — Urdu</option>
           </select>
         </label>
@@ -466,6 +578,7 @@
             <label class="sw"><input type="checkbox" data-lang-opt="en"><span>EN</span></label>
             <label class="sw"><input type="checkbox" data-lang-opt="fr"><span>FR</span></label>
             <label class="sw"><input type="checkbox" data-lang-opt="ar"><span>AR</span></label>
+            <label class="sw"><input type="checkbox" data-lang-opt="fa"><span>FA</span></label>
             <label class="sw"><input type="checkbox" data-lang-opt="ur"><span>UR</span></label>
           </div>
         </div>
@@ -622,6 +735,7 @@
   </aside>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
 
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

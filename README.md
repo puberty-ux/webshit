@@ -2,10 +2,15 @@
 
 Interactive digital wedding invitations that feel like a luxury mobile story — made with plain HTML, CSS and JavaScript. No server, no build step, no accounts.
 
-## Three designs
+## Eight designs
 
 Tap **Designs** (top right) to switch between them with a smooth animated transition:
 
+- **Golestan** — Persian garden: carved tile doors swing open onto an Isfahan reflecting pool inside a tiled pointed arch, a Hafez verse in Nastaliq, sections that stack like cards, a countdown set in eight-point stars, santur-style music and falling pomegranate petals.
+- **Solène** — a scroll story: a couture gift box opens, rose petals and silk ribbons pour in, the lid seals and the box splits open to reveal the invitation card.
+- **Vespera** — the same scroll story in black lacquer, gold leaf and cobalt ink: a night unveiled.
+- **Verbena** — a terracotta urn on warm stone, filled with lemons, figs and rosemary.
+- **Cedar** — a carved cedar chest whose hinged lid opens onto the card.
 - **Atelier** — cream cotton-paper envelope with an ivory wax seal, watercolour greenery and a gold chandelier, a long garden table, a framed countdown and the day's schedule in an olive-green arch.
 - **Riad** — blush envelope with embossed flowers and a gold wax seal, curtains, chandelier, palms and a palace in warm sepia, a Moroccan arch with *Bismillah*, and a French-style RSVP.
 - **Classic** — linen envelope, arched photo with painted greenery and four colour themes.
@@ -13,7 +18,7 @@ Tap **Designs** (top right) to switch between them with a smooth animated transi
 ## What's inside
 
 - **Wax-seal envelope opening** — a textured linen envelope with an embossed wax seal. Tap the seal or drag it to crack it open; the flap lifts with a warm golden glow. (Curtain and crest openings are still available.)
-- **Language switcher** — EN / FR / AR (and Urdu) buttons in the corner, plus a music on/off button
+- **Language switcher** — EN / FR / AR / FA (and Urdu) buttons in the corner, plus a music on/off button
 - **Photo hero** — an arched venue photo framed with greenery and flowers (or a chandelier), with the couple's names, date and venue
 - **Scratch-to-reveal card** — scratch the gold foil with a finger or mouse (or tap "Reveal the date"), then confetti and a **Save to calendar (.ics)** button
 - **Live countdown** — days, hours, minutes and seconds
@@ -22,7 +27,7 @@ Tap **Designs** (top right) to switch between them with a smooth animated transi
 - **Dress code** — overall style, separate notes for ladies and gentlemen, and round colour-palette swatches
 - **RSVP** — name, attendance and number of guests with friendly error messages; replies are saved in the guest's browser and sent to you by WhatsApp, SMS or email in one tap; export replies as CSV
 - **4 themes** — Botanical Sage & Gold, Warm Courtyard & Cream, Royal Ivory & Olive, Midnight Navy & Champagne
-- **English, French, Arabic and Urdu** with right-to-left layout
+- **English, French, Arabic, Persian (Dari) and Urdu** with right-to-left layout — Persian uses the Nastaliq calligraphic font for names and headings, Vazirmatn for small text, Persian digits and the Afghan solar calendar (Hamal, Sawr …)
 - **Ambient music** generated live in the browser (no audio files)
 
 ## Make your own invitation
@@ -49,6 +54,11 @@ Your edits are saved in your browser automatically. Use **Download .json** to ba
 | `app.js` | Everything interactive: scratch card, countdown, music, RSVP, builder, share links |
 
 ## Artwork credits
+
+The story objects (gift boxes, urn, cedar chest), fruit, flowers, ribbons, stone and marble textures in `assets/story/`, and the Persian tiles, Isfahan garden and pomegranate in `assets/golestan/`, also come from [Pixabay](https://pixabay.com) under the Pixabay Content License, cut out and colour-matched for VowCraft.
+
+Smooth scrolling in the story designs uses [Lenis](https://github.com/darkroomengineering/lenis) 1.1.13 (MIT License), saved in `assets/vendor/`.
+
 
 The painted artwork in `assets/tpl/` (chandeliers, curtains, palm, eucalyptus and olive branches, gowns, tuxedo, wax seal, palace and table scenes, embossed pattern) comes from [Pixabay](https://pixabay.com) under the free Pixabay Content License, recoloured and given a soft watercolour finish for VowCraft. Paper textures are generated.
 

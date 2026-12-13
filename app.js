@@ -55,51 +55,61 @@
       v: { bg: '#e9e5da', paper: '#f7f3ea', paper2: '#f2ede2', ink: '#3b3d2b', muted: '#77765f', accent: '#6f7546', accent2: '#a3a97b', curtain: '#6b7045', curtain2: '#4d5231', foilA: '#d8ceb2', foilB: '#f5f0e3' } },
     riad: { thumb: 'assets/tpl/thumb-riad.webp', seal: 'assets/tpl/seal-gold.webp',
       v: { bg: '#ead9cc', paper: '#f7ebe3', paper2: '#f3e4da', ink: '#4a3426', muted: '#86695a', accent: '#a9803f', accent2: '#5f6236', curtain: '#b8906f', curtain2: '#7a5a42', foilA: '#c79d55', foilB: '#f2ddb0' } },
-    classic: { thumb: 'assets/tpl/thumb-classic.webp', seal: '' }
+    classic: { thumb: 'assets/tpl/thumb-classic.webp', seal: '' },
+    solene: { thumb: 'assets/tpl/thumb-solene.webp', seal: '',
+      v: { bg: '#F4ECE1', paper: '#F9F4EC', paper2: '#F4ECE1', ink: '#1D1512', muted: '#6f5a50', accent: '#8B3A2B', accent2: '#b4485a', curtain: '#8B3A2B', curtain2: '#5c2219', foilA: '#c79d55', foilB: '#f2ddb0' } },
+    vespera: { thumb: 'assets/tpl/thumb-vespera.webp', seal: '',
+      v: { bg: '#0b0907', paper: '#15120f', paper2: '#1b1814', ink: '#f3e9d6', muted: '#b9ad98', accent: '#c9a046', accent2: '#3a5da8', curtain: '#1d2742', curtain2: '#0c1222', foilA: '#bfa06a', foilB: '#eedcab' } },
+    verbena: { thumb: 'assets/tpl/thumb-verbena.webp', seal: '',
+      v: { bg: '#f1e6d0', paper: '#f7efe2', paper2: '#efe5d2', ink: '#3b2a1f', muted: '#7a6553', accent: '#b4572e', accent2: '#7d8a3c', curtain: '#b4572e', curtain2: '#5a2a1c', foilA: '#e2b84d', foilB: '#f6e3a0' } },
+    cedar: { thumb: 'assets/tpl/thumb-cedar.webp', seal: '',
+      v: { bg: '#efe5d4', paper: '#f6efe2', paper2: '#ebe0cc', ink: '#2e2117', muted: '#6e5a48', accent: '#7a4a22', accent2: '#3f5a3a', curtain: '#3f5a3a', curtain2: '#2a1c12', foilA: '#c8a46a', foilB: '#efdcb5' } }
   };
-  const TEMPLATE_ORDER = ['atelier', 'riad', 'classic'];
+  TEMPLATES.golestan = { thumb: 'assets/tpl/thumb-golestan.webp', seal: '',
+    v: { bg: '#e9e1cf', paper: '#f7f1e3', paper2: '#f1e8d4', ink: '#1d2433', muted: '#5d6577', accent: '#1f4d8a', accent2: '#2a9a9e', curtain: '#1f3a6b', curtain2: '#12264a', foilA: '#c9962f', foilB: '#f1d998' } };
+  const TEMPLATE_ORDER = ['golestan', 'solene', 'vespera', 'atelier', 'riad', 'verbena', 'cedar', 'classic'];
 
   // Sample text shown in the guest's language until the couple writes their own
   const SAMPLE = {
-    'Ayesha': { fr: 'Ayesha', ar: 'عائشة', ur: 'عائشہ' },
-    'Omar': { fr: 'Omar', ar: 'عمر', ur: 'عمر' },
-    'With the blessings of God & our families': { fr: 'Avec la bénédiction de Dieu et de nos familles', ar: 'بمباركة الله وعائلتينا', ur: 'اللہ اور ہمارے خاندانوں کی دعاؤں کے ساتھ' },
-    'Daughter of Mr. & Mrs. Farid Karimi': { fr: 'Fille de M. et Mme Farid Karimi', ar: 'كريمة السيد والسيدة فريد كريمي', ur: 'دختر جناب و بیگم فرید کریمی' },
-    'Son of Mr. & Mrs. Nasir Rahimi': { fr: 'Fils de M. et Mme Nasir Rahimi', ar: 'نجل السيد والسيدة ناصر رحيمي', ur: 'فرزند جناب و بیگم ناصر رحیمی' },
-    'Request the honour of your presence as we begin our forever — an evening of love, laughter and feasting beneath the garden lights.': {
+    'Ayesha': { fa: 'عایشه',  fr: 'Ayesha', ar: 'عائشة', ur: 'عائشہ' },
+    'Omar': { fa: 'عمر',  fr: 'Omar', ar: 'عمر', ur: 'عمر' },
+    'With the blessings of God & our families': { fa: 'با برکت خداوند و دعای خیر خانواده‌هایمان',  fr: 'Avec la bénédiction de Dieu et de nos familles', ar: 'بمباركة الله وعائلتينا', ur: 'اللہ اور ہمارے خاندانوں کی دعاؤں کے ساتھ' },
+    'Daughter of Mr. & Mrs. Farid Karimi': { fa: 'دختر آقا و خانم فرید کریمی',  fr: 'Fille de M. et Mme Farid Karimi', ar: 'كريمة السيد والسيدة فريد كريمي', ur: 'دختر جناب و بیگم فرید کریمی' },
+    'Son of Mr. & Mrs. Nasir Rahimi': { fa: 'پسر آقا و خانم ناصر رحیمی',  fr: 'Fils de M. et Mme Nasir Rahimi', ar: 'نجل السيد والسيدة ناصر رحيمي', ur: 'فرزند جناب و بیگم ناصر رحیمی' },
+    'Request the honour of your presence as we begin our forever — an evening of love, laughter and feasting beneath the garden lights.': { fa: 'شما را به آغاز همیشه‌مان فرا می‌خوانند — شبی از عشق، خنده و ضیافت زیر چراغ‌های باغ.',
       fr: "Ont l'honneur de vous convier au début de leur éternité — une soirée d'amour, de rires et de festin sous les lumières du jardin.",
       ar: 'يتشرفان بدعوتكم لمشاركتهما بداية العمر — أمسية من الحب والفرح والولائم تحت أضواء الحديقة.',
       ur: 'آپ کو اپنی نئی زندگی کے آغاز پر مدعو کرتے ہیں — باغ کی روشنیوں تلے محبت، خوشی اور ضیافت کی ایک شام۔' },
-    "We're getting married!": { fr: 'Nous nous marions !', ar: 'سنتزوج!', ur: 'ہماری شادی ہو رہی ہے!' },
-    'Bagh-e Babur': { fr: 'Bagh-e Babur', ar: 'حدائق بابر', ur: 'باغِ بابر' },
-    "Babur's Garden, Kabul, Afghanistan": { fr: 'Jardins de Babur, Kaboul, Afghanistan', ar: 'حدائق بابر، كابول، أفغانستان', ur: 'باغِ بابر، کابل، افغانستان' },
-    'Mehendi Night': { fr: 'Soirée du henné', ar: 'ليلة الحناء', ur: 'مہندی کی رات' },
-    'Karimi family courtyard': { fr: 'Cour de la famille Karimi', ar: 'فناء عائلة كريمي', ur: 'کریمی خاندان کا صحن' },
-    'Henna, music, dholki & sweets.': { fr: 'Henné, musique, dholki et douceurs.', ar: 'حناء وموسيقى ودهولكي وحلويات.', ur: 'مہندی، موسیقی، ڈھولکی اور مٹھائیاں۔' },
-    'Greens & florals': { fr: 'Verts et motifs floraux', ar: 'الأخضر والزهور', ur: 'سبز اور پھول دار' },
-    'Guest Arrival & Welcome Drinks': { fr: 'Accueil des invités et rafraîchissements', ar: 'وصول الضيوف ومشروبات الترحيب', ur: 'مہمانوں کی آمد اور استقبالیہ مشروبات' },
-    'Garden gates': { fr: 'Portes du jardin', ar: 'بوابات الحديقة', ur: 'باغ کے دروازے' },
-    'Fresh juices, rose sherbet and live strings as you arrive.': { fr: 'Jus frais, sorbet à la rose et quatuor à cordes à votre arrivée.', ar: 'عصائر طازجة وشراب الورد وموسيقى حية عند وصولكم.', ur: 'آمد پر تازہ جوس، گلاب کا شربت اور براہِ راست موسیقی۔' },
-    'Nikah Ceremony': { fr: 'Cérémonie du Nikah', ar: 'عقد القران', ur: 'نکاح' },
-    'The Rose Pavilion': { fr: 'Le Pavillon des Roses', ar: 'جناح الورد', ur: 'گلاب پویلین' },
-    'Please be seated by 17:50.': { fr: 'Merci de vous installer avant 17h50.', ar: 'يرجى الجلوس قبل الساعة 17:50.', ur: 'براہ کرم 17:50 تک تشریف رکھیں۔' },
-    'Group Photos': { fr: 'Photos de groupe', ar: 'الصور الجماعية', ur: 'گروپ فوٹو' },
-    'Upper terrace': { fr: 'Terrasse haute', ar: 'الشرفة العلوية', ur: 'بالائی ٹیرس' },
-    'Family first, then friends — golden hour!': { fr: "La famille d'abord, puis les amis — à l'heure dorée !", ar: 'العائلة أولاً ثم الأصدقاء — في الساعة الذهبية!', ur: 'پہلے خاندان، پھر دوست — سنہری گھڑی میں!' },
-    'Cocktail Hour & Dinner': { fr: 'Cocktail et dîner', ar: 'الاستقبال والعشاء', ur: 'استقبالیہ اور عشائیہ' },
-    'Terrace Lawn': { fr: 'Pelouse de la terrasse', ar: 'حديقة الشرفة', ur: 'ٹیرس لان' },
-    'Mocktails, a long-table feast and a few heartfelt speeches.': { fr: 'Cocktails sans alcool, un festin à la grande table et quelques discours émouvants.', ar: 'مشروبات منعشة ومأدبة على طاولة طويلة وكلمات من القلب.', ur: 'مشروبات، لمبی میز پر ضیافت اور چند دلی تقاریر۔' },
-    'Party & Dancing': { fr: 'Fête et danse', ar: 'الحفل والرقص', ur: 'جشن اور رقص' },
-    'Under the lights': { fr: 'Sous les lumières', ar: 'تحت الأضواء', ur: 'روشنیوں تلے' },
-    'Music, dancing and sweets until late.': { fr: "Musique, danse et douceurs jusqu'au bout de la nuit.", ar: 'موسيقى ورقص وحلويات حتى ساعة متأخرة.', ur: 'دیر رات تک موسیقی، رقص اور مٹھائیاں۔' },
-    'Formal · Black tie optional': { fr: 'Tenue de soirée', ar: 'لباس رسمي', ur: 'رسمی لباس' },
-    'Dress to celebrate! Think elegant evening wear in soft, garden-inspired tones.': { fr: 'Habillez-vous pour célébrer ! Une tenue de soirée élégante dans des tons doux inspirés du jardin.', ar: 'تأنقوا للاحتفال! ملابس سهرة أنيقة بألوان هادئة مستوحاة من الحدائق.', ur: 'جشن کے لیے تیار ہوں! باغ سے متاثر نرم رنگوں میں شاندار شام کا لباس۔' },
-    'Floor-length gowns, elegant cocktail dresses or traditional formal wear. Choose comfortable heels — dinner is on the lawn.': { fr: 'Robes longues, robes de cocktail élégantes ou tenue traditionnelle. Préférez des talons confortables — le dîner a lieu sur la pelouse.', ar: 'فساتين طويلة أو فساتين سهرة أنيقة أو أزياء تقليدية رسمية. يُفضل كعب مريح — العشاء على العشب.', ur: 'لمبے گاؤن، خوبصورت کاک ٹیل لباس یا روایتی رسمی لباس۔ آرام دہ ہیل پہنیں — عشائیہ لان پر ہے۔' },
-    'A dark suit or tuxedo with a tie, or a sherwani or other traditional formal attire.': { fr: 'Costume sombre ou smoking avec cravate, ou sherwani et autre tenue traditionnelle.', ar: 'بدلة داكنة أو بدلة سهرة مع ربطة عنق، أو شيرواني أو زي تقليدي رسمي.', ur: 'گہرے رنگ کا سوٹ یا ٹکسیڈو ٹائی کے ساتھ، یا شیروانی یا دیگر روایتی رسمی لباس۔' },
-    'Kindly avoid white and ivory.': { fr: "Merci d'éviter le blanc et l'ivoire.", ar: 'يرجى تجنب اللونين الأبيض والعاجي.', ur: 'براہ کرم سفید اور ہاتھی دانت رنگ سے گریز کریں۔' },
-    'Sage': { fr: 'Sauge', ar: 'أخضر مريمي', ur: 'سیج' }, 'Champagne': { fr: 'Champagne', ar: 'شمبانيا', ur: 'شیمپین' },
-    'Blush': { fr: 'Rose poudré', ar: 'وردي', ur: 'گلابی' }, 'Dusty blue': { fr: 'Bleu poudré', ar: 'أزرق باهت', ur: 'ہلکا نیلا' },
-    'Forest': { fr: 'Vert forêt', ar: 'أخضر غامق', ur: 'گہرا سبز' }
+    "We're getting married!": { fa: 'ما ازدواج می‌کنیم!',  fr: 'Nous nous marions !', ar: 'سنتزوج!', ur: 'ہماری شادی ہو رہی ہے!' },
+    'Bagh-e Babur': { fa: 'باغ بابر',  fr: 'Bagh-e Babur', ar: 'حدائق بابر', ur: 'باغِ بابر' },
+    "Babur's Garden, Kabul, Afghanistan": { fa: 'باغ بابر، کابل، افغانستان',  fr: 'Jardins de Babur, Kaboul, Afghanistan', ar: 'حدائق بابر، كابول، أفغانستان', ur: 'باغِ بابر، کابل، افغانستان' },
+    'Mehendi Night': { fa: 'شب حنابندان',  fr: 'Soirée du henné', ar: 'ليلة الحناء', ur: 'مہندی کی رات' },
+    'Karimi family courtyard': { fa: 'حیاط خانوادهٔ کریمی',  fr: 'Cour de la famille Karimi', ar: 'فناء عائلة كريمي', ur: 'کریمی خاندان کا صحن' },
+    'Henna, music, dholki & sweets.': { fa: 'حنا، موسیقی، دایره و شیرینی.',  fr: 'Henné, musique, dholki et douceurs.', ar: 'حناء وموسيقى ودهولكي وحلويات.', ur: 'مہندی، موسیقی، ڈھولکی اور مٹھائیاں۔' },
+    'Greens & florals': { fa: 'سبز و گل‌دار',  fr: 'Verts et motifs floraux', ar: 'الأخضر والزهور', ur: 'سبز اور پھول دار' },
+    'Guest Arrival & Welcome Drinks': { fa: 'ورود مهمانان و نوشیدنی خوشامد',  fr: 'Accueil des invités et rafraîchissements', ar: 'وصول الضيوف ومشروبات الترحيب', ur: 'مہمانوں کی آمد اور استقبالیہ مشروبات' },
+    'Garden gates': { fa: 'دروازه‌های باغ',  fr: 'Portes du jardin', ar: 'بوابات الحديقة', ur: 'باغ کے دروازے' },
+    'Fresh juices, rose sherbet and live strings as you arrive.': { fa: 'آب‌میوهٔ تازه، شربت گلاب و موسیقی زنده هنگام ورود.',  fr: 'Jus frais, sorbet à la rose et quatuor à cordes à votre arrivée.', ar: 'عصائر طازجة وشراب الورد وموسيقى حية عند وصولكم.', ur: 'آمد پر تازہ جوس، گلاب کا شربت اور براہِ راست موسیقی۔' },
+    'Nikah Ceremony': { fa: 'مراسم نکاح',  fr: 'Cérémonie du Nikah', ar: 'عقد القران', ur: 'نکاح' },
+    'The Rose Pavilion': { fa: 'کوشک گل سرخ',  fr: 'Le Pavillon des Roses', ar: 'جناح الورد', ur: 'گلاب پویلین' },
+    'Please be seated by 17:50.': { fa: 'لطفاً تا ساعت ۱۷:۵۰ در جای خود بنشینید.',  fr: 'Merci de vous installer avant 17h50.', ar: 'يرجى الجلوس قبل الساعة 17:50.', ur: 'براہ کرم 17:50 تک تشریف رکھیں۔' },
+    'Group Photos': { fa: 'عکس‌های گروهی',  fr: 'Photos de groupe', ar: 'الصور الجماعية', ur: 'گروپ فوٹو' },
+    'Upper terrace': { fa: 'تراس بالا',  fr: 'Terrasse haute', ar: 'الشرفة العلوية', ur: 'بالائی ٹیرس' },
+    'Family first, then friends — golden hour!': { fa: 'اول خانواده، بعد دوستان — در ساعت طلایی!',  fr: "La famille d'abord, puis les amis — à l'heure dorée !", ar: 'العائلة أولاً ثم الأصدقاء — في الساعة الذهبية!', ur: 'پہلے خاندان، پھر دوست — سنہری گھڑی میں!' },
+    'Cocktail Hour & Dinner': { fa: 'پذیرایی و شام',  fr: 'Cocktail et dîner', ar: 'الاستقبال والعشاء', ur: 'استقبالیہ اور عشائیہ' },
+    'Terrace Lawn': { fa: 'چمن تراس',  fr: 'Pelouse de la terrasse', ar: 'حديقة الشرفة', ur: 'ٹیرس لان' },
+    'Mocktails, a long-table feast and a few heartfelt speeches.': { fa: 'نوشیدنی‌های خنک، ضیافت بر میز بلند و چند سخن از دل.',  fr: 'Cocktails sans alcool, un festin à la grande table et quelques discours émouvants.', ar: 'مشروبات منعشة ومأدبة على طاولة طويلة وكلمات من القلب.', ur: 'مشروبات، لمبی میز پر ضیافت اور چند دلی تقاریر۔' },
+    'Party & Dancing': { fa: 'جشن و پایکوبی',  fr: 'Fête et danse', ar: 'الحفل والرقص', ur: 'جشن اور رقص' },
+    'Under the lights': { fa: 'زیر چراغ‌ها',  fr: 'Sous les lumières', ar: 'تحت الأضواء', ur: 'روشنیوں تلے' },
+    'Music, dancing and sweets until late.': { fa: 'موسیقی، رقص و شیرینی تا پاسی از شب.',  fr: "Musique, danse et douceurs jusqu'au bout de la nuit.", ar: 'موسيقى ورقص وحلويات حتى ساعة متأخرة.', ur: 'دیر رات تک موسیقی، رقص اور مٹھائیاں۔' },
+    'Formal · Black tie optional': { fa: 'رسمی و شیک',  fr: 'Tenue de soirée', ar: 'لباس رسمي', ur: 'رسمی لباس' },
+    'Dress to celebrate! Think elegant evening wear in soft, garden-inspired tones.': { fa: 'برای جشن آراسته شوید! لباس شب شیک با رنگ‌های ملایمِ الهام‌گرفته از باغ.',  fr: 'Habillez-vous pour célébrer ! Une tenue de soirée élégante dans des tons doux inspirés du jardin.', ar: 'تأنقوا للاحتفال! ملابس سهرة أنيقة بألوان هادئة مستوحاة من الحدائق.', ur: 'جشن کے لیے تیار ہوں! باغ سے متاثر نرم رنگوں میں شاندار شام کا لباس۔' },
+    'Floor-length gowns, elegant cocktail dresses or traditional formal wear. Choose comfortable heels — dinner is on the lawn.': { fa: 'پیراهن بلند، لباس مجلسی شیک یا لباس سنتی رسمی. کفش راحت بپوشید — شام روی چمن است.',  fr: 'Robes longues, robes de cocktail élégantes ou tenue traditionnelle. Préférez des talons confortables — le dîner a lieu sur la pelouse.', ar: 'فساتين طويلة أو فساتين سهرة أنيقة أو أزياء تقليدية رسمية. يُفضل كعب مريح — العشاء على العشب.', ur: 'لمبے گاؤن، خوبصورت کاک ٹیل لباس یا روایتی رسمی لباس۔ آرام دہ ہیل پہنیں — عشائیہ لان پر ہے۔' },
+    'A dark suit or tuxedo with a tie, or a sherwani or other traditional formal attire.': { fa: 'کت‌وشلوار تیره یا تاکسیدو با کراوات، یا لباس رسمی سنتی.',  fr: 'Costume sombre ou smoking avec cravate, ou sherwani et autre tenue traditionnelle.', ar: 'بدلة داكنة أو بدلة سهرة مع ربطة عنق، أو شيرواني أو زي تقليدي رسمي.', ur: 'گہرے رنگ کا سوٹ یا ٹکسیڈو ٹائی کے ساتھ، یا شیروانی یا دیگر روایتی رسمی لباس۔' },
+    'Kindly avoid white and ivory.': { fa: 'لطفاً از رنگ سفید و شیری پرهیز کنید.',  fr: "Merci d'éviter le blanc et l'ivoire.", ar: 'يرجى تجنب اللونين الأبيض والعاجي.', ur: 'براہ کرم سفید اور ہاتھی دانت رنگ سے گریز کریں۔' },
+    'Sage': { fa: 'سبز مریمی',  fr: 'Sauge', ar: 'أخضر مريمي', ur: 'سیج' }, 'Champagne': { fa: 'شامپاینی',  fr: 'Champagne', ar: 'شمبانيا', ur: 'شیمپین' },
+    'Blush': { fa: 'صورتی ملایم',  fr: 'Rose poudré', ar: 'وردي', ur: 'گلابی' }, 'Dusty blue': { fa: 'آبی غباری',  fr: 'Bleu poudré', ar: 'أزرق باهت', ur: 'ہلکا نیلا' },
+    'Forest': { fa: 'سبز جنگلی',  fr: 'Vert forêt', ar: 'أخضر غامق', ur: 'گہرا سبز' }
   };
   const tx = (s) => (s && cfg.lang !== 'en' && SAMPLE[s] && SAMPLE[s][cfg.lang]) || s;
 
@@ -140,10 +150,11 @@
   // ---------------------------------------------------------
   // Translations (invitation side)
   // ---------------------------------------------------------
-  const LANGS = ['en', 'fr', 'ar', 'ur'];
-  const LOCALES = { en: 'en-GB', fr: 'fr-FR', ar: 'ar-u-nu-latn', ur: 'ur-PK-u-nu-latn' };
-  const LANG_CHIP = { en: 'EN', fr: 'FR', ar: 'AR', ur: 'UR' };
-  const LANG_NAME = { en: 'English', fr: 'Français', ar: 'العربية', ur: 'اردو' };
+  const LANGS = ['en', 'fr', 'ar', 'fa', 'ur'];
+  const RTL_LANGS = ['ar', 'fa', 'ur'];
+  const LOCALES = { en: 'en-GB', fr: 'fr-FR', ar: 'ar-u-nu-latn', fa: 'fa-AF', ur: 'ur-PK-u-nu-latn' };
+  const LANG_CHIP = { en: 'EN', fr: 'FR', ar: 'AR', fa: 'FA', ur: 'UR' };
+  const LANG_NAME = { en: 'English', fr: 'Français', ar: 'العربية', fa: 'فارسی', ur: 'اردو' };
   const I18N = {
     en: {
       together: 'Together with their families', scroll: 'Scroll', invited: "You're invited", tapOpen: 'Tap to open',
@@ -166,7 +177,7 @@
       dressKicker: 'Attire', dressTitle: 'Dress code', ladies: 'Ladies', gentlemen: 'Gentlemen', palette: 'Colour palette',
       getDirections: 'Get directions', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', addCal: 'Add to calendar',
       needGuests: 'Please choose between 1 and {max} guests', needAttend: 'Please let us know if you can come',
-      designs: 'Designs', chooseDesign: 'Choose a design', joyfully: 'Joyfully invite you to their wedding', fromTime: 'from {t}', weddingDay: 'Wedding day', celebrationBegins: 'The celebration begins', countdownWord: 'Countdown', cdKicker2: 'To the most special day of our lives', venueKicker2: "Where we'll celebrate our love", programTitle2: 'Order of the day', rsvpTitle2: 'Kindly confirm your presence', tplAtelier: 'Atelier', tplAtelierD: 'Cream cotton paper, ivory seal, watercolour greenery & olive', tplRiad: 'Riad', tplRiadD: 'Blush embossed envelope, gold seal, curtains & palace', tplClassic: 'Classic', tplClassicD: 'Linen envelope, arched photo & four colour themes', tapToTurn: 'Tap to turn the card', showMap: 'Show the map', hideMap: 'Hide the map', back: 'Back', next: 'Next', turnTitle: 'Turn the card'
+      designs: 'Designs', chooseDesign: 'Choose a design', joyfully: 'Joyfully invite you to their wedding', fromTime: 'from {t}', weddingDay: 'Wedding day', celebrationBegins: 'The celebration begins', countdownWord: 'Countdown', cdKicker2: 'To the most special day of our lives', venueKicker2: "Where we'll celebrate our love", programTitle2: 'Order of the day', rsvpTitle2: 'Kindly confirm your presence', tplAtelier: 'Atelier', tplAtelierD: 'Cream cotton paper, ivory seal, watercolour greenery & olive', tplRiad: 'Riad', tplRiadD: 'Blush embossed envelope, gold seal, curtains & palace', tplClassic: 'Classic', tplClassicD: 'Linen envelope, arched photo & four colour themes', tapToTurn: 'Tap to turn the card', showMap: 'Show the map', hideMap: 'Hide the map', back: 'Back', next: 'Next', turnTitle: 'Turn the card', tplGolestan: 'Golestan', tplGolestanD: 'Persian garden — tiled doors, Hafez in Nastaliq, Isfahan pool & pomegranates'
     },
     fr: {
       together: 'Avec leurs familles', scroll: 'Défiler', invited: 'Vous êtes invités', tapOpen: 'Touchez pour ouvrir',
@@ -189,7 +200,7 @@
       dressKicker: 'Tenue', dressTitle: 'Code vestimentaire', ladies: 'Mesdames', gentlemen: 'Messieurs', palette: 'Palette de couleurs',
       getDirections: 'Itinéraire', appleMaps: 'Plans (Apple)', googleMaps: 'Google Maps', addCal: 'Ajouter au calendrier',
       needGuests: 'Choisissez entre 1 et {max} invités', needAttend: 'Merci de nous dire si vous serez présent',
-      designs: 'Modèles', chooseDesign: 'Choisissez un modèle', joyfully: 'Ont la joie de vous inviter à leur mariage', fromTime: 'à partir de {t}', weddingDay: 'Le jour J', celebrationBegins: 'La célébration commence', countdownWord: 'Compte à rebours', cdKicker2: 'Jusqu’au plus beau jour de notre vie', venueKicker2: 'Là où nous célébrerons notre amour', programTitle2: 'Chronologie de l’événement', rsvpTitle2: 'Confirmez votre présence', tplAtelier: 'Atelier', tplAtelierD: 'Papier coton crème, sceau ivoire, verdure à l’aquarelle', tplRiad: 'Riad', tplRiadD: 'Enveloppe gaufrée rose, sceau doré, rideaux et palais', tplClassic: 'Classique', tplClassicD: 'Enveloppe en lin, photo en arche et quatre thèmes', tapToTurn: 'Touchez pour retourner la carte', showMap: 'Voir la carte', hideMap: 'Masquer la carte', back: 'Retour', next: 'Suivant', turnTitle: 'Retournez la carte'
+      designs: 'Modèles', chooseDesign: 'Choisissez un modèle', joyfully: 'Ont la joie de vous inviter à leur mariage', fromTime: 'à partir de {t}', weddingDay: 'Le jour J', celebrationBegins: 'La célébration commence', countdownWord: 'Compte à rebours', cdKicker2: 'Jusqu’au plus beau jour de notre vie', venueKicker2: 'Là où nous célébrerons notre amour', programTitle2: 'Chronologie de l’événement', rsvpTitle2: 'Confirmez votre présence', tplAtelier: 'Atelier', tplAtelierD: 'Papier coton crème, sceau ivoire, verdure à l’aquarelle', tplRiad: 'Riad', tplRiadD: 'Enveloppe gaufrée rose, sceau doré, rideaux et palais', tplClassic: 'Classique', tplClassicD: 'Enveloppe en lin, photo en arche et quatre thèmes', tapToTurn: 'Touchez pour retourner la carte', showMap: 'Voir la carte', hideMap: 'Masquer la carte', back: 'Retour', next: 'Suivant', turnTitle: 'Retournez la carte', tplGolestan: 'Golestan', tplGolestanD: 'Jardin persan — portes en faïence, Hafez en nastaliq, grenades'
     },
     ar: {
       together: 'مع عائلتيهما', scroll: 'مرّر', invited: 'أنتم مدعوون', tapOpen: 'اضغط للفتح',
@@ -212,7 +223,30 @@
       dressKicker: 'الأزياء', dressTitle: 'قواعد اللباس', ladies: 'السيدات', gentlemen: 'السادة', palette: 'لوحة الألوان',
       getDirections: 'الاتجاهات', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', addCal: 'أضف إلى التقويم',
       needGuests: 'يرجى اختيار عدد بين 1 و{max}', needAttend: 'يرجى إخبارنا إن كنت ستحضر',
-      designs: 'التصاميم', chooseDesign: 'اختر تصميماً', joyfully: 'يتشرفان بدعوتكم لحضور حفل زفافهما', fromTime: 'ابتداءً من {t}', weddingDay: 'يوم الزفاف', celebrationBegins: 'يبدأ الاحتفال', countdownWord: 'العد التنازلي', cdKicker2: 'حتى أجمل يوم في حياتنا', venueKicker2: 'حيث نحتفل بحبنا', programTitle2: 'برنامج الحفل', rsvpTitle2: 'نرجو تأكيد حضوركم', tplAtelier: 'أتيليه', tplAtelierD: 'ورق قطني كريمي وختم عاجي وخضرة مائية', tplRiad: 'رياض', tplRiadD: 'ظرف وردي منقوش وختم ذهبي وستائر وقصر', tplClassic: 'كلاسيكي', tplClassicD: 'ظرف كتان وصورة مقوسة وأربعة ألوان', tapToTurn: 'اضغط لقلب البطاقة', showMap: 'عرض الخريطة', hideMap: 'إخفاء الخريطة', back: 'رجوع', next: 'التالي', turnTitle: 'اقلب البطاقة'
+      designs: 'التصاميم', chooseDesign: 'اختر تصميماً', joyfully: 'يتشرفان بدعوتكم لحضور حفل زفافهما', fromTime: 'ابتداءً من {t}', weddingDay: 'يوم الزفاف', celebrationBegins: 'يبدأ الاحتفال', countdownWord: 'العد التنازلي', cdKicker2: 'حتى أجمل يوم في حياتنا', venueKicker2: 'حيث نحتفل بحبنا', programTitle2: 'برنامج الحفل', rsvpTitle2: 'نرجو تأكيد حضوركم', tplAtelier: 'أتيليه', tplAtelierD: 'ورق قطني كريمي وختم عاجي وخضرة مائية', tplRiad: 'رياض', tplRiadD: 'ظرف وردي منقوش وختم ذهبي وستائر وقصر', tplClassic: 'كلاسيكي', tplClassicD: 'ظرف كتان وصورة مقوسة وأربعة ألوان', tapToTurn: 'اضغط لقلب البطاقة', showMap: 'عرض الخريطة', hideMap: 'إخفاء الخريطة', back: 'رجوع', next: 'التالي', turnTitle: 'اقلب البطاقة', tplGolestan: 'گلستان', tplGolestanD: 'حديقة فارسية — أبواب من القاشاني وشعر حافظ بخط النستعليق ورمّان'
+    },
+    fa: {
+      together: 'به همراه خانواده‌هایشان', scroll: 'پایین بروید', invited: 'شما دعوت شده‌اید', tapOpen: 'برای باز کردن لمس کنید',
+      saveTheDate: 'این تاریخ را به خاطر بسپارید', scratchTitle: 'بخراشید تا آشکار شود', scratchHint: 'اینجا را بخراشید', reveal: 'نمایش تاریخ',
+      revealed: 'تاریخ آشکار شد', addToCal: 'افزودن به تقویم (.ics)', gcal: 'تقویم گوگل', yourTime: 'به وقت محلی شما: {t}',
+      countdownKicker: 'شمارش معکوس', countdownTitle: 'تا آغاز همیشهٔ ما',
+      days: 'روز', hours: 'ساعت', minutes: 'دقیقه', seconds: 'ثانیه', married: 'جشن آغاز شده است',
+      programKicker: 'جشن‌ها', programTitle: 'برنامه', programEmpty: 'جزئیات به‌زودی.', preWedding: 'پیش از عروسی', dress: 'پوشش',
+      venueKicker: 'کجا', venueTitle: 'محل برگزاری', openMaps: 'باز کردن در نقشه',
+      rsvpKicker: 'لطفاً پاسخ دهید', rsvpTitle: 'تأیید حضور', rsvpBy: 'لطفاً تا {date} پاسخ دهید',
+      yourName: 'نام شما', attending: 'آیا تشریف می‌آورید؟', accept: 'با کمال میل می‌آیم', decline: 'متأسفانه نمی‌توانم بیایم',
+      guests: 'تعداد مهمانان', meal: 'ترجیح غذایی', mealStd: 'معمولی', mealVeg: 'گیاهی', mealKids: 'غذای کودک', mealNone: 'فرقی نمی‌کند',
+      note: 'پیامی برای عروس و داماد', save: 'ثبت پاسخ من', reply: 'پاسخ',
+      sendWA: 'ارسال با واتس‌اپ', sendSMS: 'ارسال با پیامک', sendEmail: 'ارسال با ایمیل',
+      savedMsg: 'سپاس، {name}! پاسخ شما روی این دستگاه ذخیره شد — برای فرستادن آن به عروس و داماد، دکمهٔ زیر را بزنید.',
+      responses: 'پاسخ‌های ذخیره‌شده روی این دستگاه', localNote: 'فقط در همین مرورگر نگه‌داری می‌شود. می‌توانید آن‌ها را به‌صورت فایل جدول بگیرید.',
+      exportCsv: 'دریافت CSV', clear: 'پاک کردن', none: 'هنوز پاسخی نیامده.', needName: 'لطفاً نام خود را بنویسید',
+      rsvpHead: 'تأیید حضور — عروسی {couple}', withLove: 'با مهر،', madeWith: 'ساخته‌شده با VowCraft', weddingOf: 'عروسی {couple}',
+      sealHint: 'مُهر را لمس کنید یا بکشید تا باز شود', envTo: 'به مهمان عزیزمان',
+      dressKicker: 'پوشش', dressTitle: 'شیوهٔ پوشش', ladies: 'بانوان', gentlemen: 'آقایان', palette: 'رنگ‌های پیشنهادی',
+      getDirections: 'مسیریابی', appleMaps: 'نقشهٔ اپل', googleMaps: 'نقشهٔ گوگل', addCal: 'افزودن به تقویم',
+      needGuests: 'لطفاً عددی بین ۱ تا {max} انتخاب کنید', needAttend: 'لطفاً بگویید که تشریف می‌آورید یا نه',
+      designs: 'طرح‌ها', chooseDesign: 'یک طرح انتخاب کنید', joyfully: 'با شادی شما را به جشن عروسی خود دعوت می‌کنند', fromTime: 'از ساعت {t}', weddingDay: 'روز عروسی', celebrationBegins: 'جشن آغاز می‌شود', countdownWord: 'شمارش معکوس', cdKicker2: 'تا زیباترین روز زندگی‌مان', venueKicker2: 'جایی که عشق‌مان را جشن می‌گیریم', programTitle2: 'برنامهٔ روز', rsvpTitle2: 'لطفاً حضورتان را تأیید کنید', tplAtelier: 'آتلیه', tplAtelierD: 'کاغذ کرم، مُهر عاجی، سبزهٔ آبرنگی و زیتون', tplRiad: 'ریاض', tplRiadD: 'پاکت صورتی برجسته، مُهر طلایی، پرده و کاخ', tplClassic: 'کلاسیک', tplClassicD: 'پاکت کتانی، عکس طاق‌دار و چهار رنگ', tapToTurn: 'برای برگرداندن کارت لمس کنید', showMap: 'نمایش نقشه', hideMap: 'پنهان کردن نقشه', back: 'قبلی', next: 'بعدی', turnTitle: 'کارت را برگردانید', tplGolestan: 'گلستان', tplGolestanD: 'باغ ایرانی — درهای کاشی، شعر حافظ به خط نستعلیق، حوض اصفهان و انار'
     },
     ur: {
       together: 'اپنے خاندانوں کے ساتھ', scroll: 'نیچے جائیں', invited: 'آپ مدعو ہیں', tapOpen: 'کھولنے کے لیے دبائیں',
@@ -235,7 +269,7 @@
       dressKicker: 'لباس', dressTitle: 'لباس کا انداز', ladies: 'خواتین', gentlemen: 'حضرات', palette: 'پسندیدہ رنگ',
       getDirections: 'راستہ دیکھیں', appleMaps: 'ایپل میپس', googleMaps: 'گوگل میپس', addCal: 'کیلنڈر میں شامل کریں',
       needGuests: 'براہ کرم 1 سے {max} تک تعداد منتخب کریں', needAttend: 'براہ کرم بتائیں کہ کیا آپ شرکت کریں گے',
-      designs: 'ڈیزائن', chooseDesign: 'ڈیزائن منتخب کریں', joyfully: 'آپ کو اپنی شادی میں خوشی سے مدعو کرتے ہیں', fromTime: '{t} سے', weddingDay: 'شادی کا دن', celebrationBegins: 'جشن کا آغاز', countdownWord: 'الٹی گنتی', cdKicker2: 'ہماری زندگی کے سب سے خاص دن تک', venueKicker2: 'جہاں ہم اپنی محبت کا جشن منائیں گے', programTitle2: 'تقریب کا پروگرام', rsvpTitle2: 'براہ کرم اپنی شرکت کی تصدیق کریں', tplAtelier: 'آتیلیے', tplAtelierD: 'کریمی کاغذ، ہاتھی دانت مہر، آبی رنگ کی ہریالی', tplRiad: 'ریاض', tplRiadD: 'گلابی ابھرا ہوا لفافہ، سنہری مہر، پردے اور محل', tplClassic: 'کلاسک', tplClassicD: 'لینن لفافہ، محراب والی تصویر اور چار تھیم', tapToTurn: 'کارڈ پلٹنے کے لیے دبائیں', showMap: 'نقشہ دکھائیں', hideMap: 'نقشہ چھپائیں', back: 'واپس', next: 'آگے', turnTitle: 'کارڈ پلٹیں'
+      designs: 'ڈیزائن', chooseDesign: 'ڈیزائن منتخب کریں', joyfully: 'آپ کو اپنی شادی میں خوشی سے مدعو کرتے ہیں', fromTime: '{t} سے', weddingDay: 'شادی کا دن', celebrationBegins: 'جشن کا آغاز', countdownWord: 'الٹی گنتی', cdKicker2: 'ہماری زندگی کے سب سے خاص دن تک', venueKicker2: 'جہاں ہم اپنی محبت کا جشن منائیں گے', programTitle2: 'تقریب کا پروگرام', rsvpTitle2: 'براہ کرم اپنی شرکت کی تصدیق کریں', tplAtelier: 'آتیلیے', tplAtelierD: 'کریمی کاغذ، ہاتھی دانت مہر، آبی رنگ کی ہریالی', tplRiad: 'ریاض', tplRiadD: 'گلابی ابھرا ہوا لفافہ، سنہری مہر، پردے اور محل', tplClassic: 'کلاسک', tplClassicD: 'لینن لفافہ، محراب والی تصویر اور چار تھیم', tapToTurn: 'کارڈ پلٹنے کے لیے دبائیں', showMap: 'نقشہ دکھائیں', hideMap: 'نقشہ چھپائیں', back: 'واپس', next: 'آگے', turnTitle: 'کارڈ پلٹیں', tplGolestan: 'گلستان', tplGolestanD: 'فارسی باغ — کاشی کے دروازے، حافظ کا شعر نستعلیق میں، انار'
     }
   };
   function t(key, vars) {
@@ -285,7 +319,7 @@
     return {
       v: 3, template: 'atelier',
       theme: 'botanical', accent: '', accent2: '',
-      lang: 'en', langs: ['en', 'fr', 'ar'], rtl: false, music: true,
+      lang: 'en', langs: ['en', 'fr', 'ar', 'fa'], rtl: false, music: true,
       intro: 'envelope', envColor: 'cream', sealColor: 'gold',
       showArt: true, heroStyle: 'photo', heroFrame: 'garland', heroPhoto: 'evening', venuePhoto: 'garden',
       showDress: true,
@@ -347,7 +381,7 @@
     c.accent = HEX_RE.test(raw.accent) ? raw.accent : '';
     c.accent2 = HEX_RE.test(raw.accent2) ? raw.accent2 : '';
     c.lang = LANGS.includes(raw.lang) ? raw.lang : 'en';
-    c.rtl = typeof raw.rtl === 'boolean' ? raw.rtl : (c.lang === 'ar' || c.lang === 'ur');
+    c.rtl = typeof raw.rtl === 'boolean' ? raw.rtl : RTL_LANGS.includes(c.lang);
     if (Array.isArray(raw.langs)) c.langs = LANGS.filter((l) => raw.langs.includes(l));
     if (!c.langs.includes(c.lang)) c.langs = LANGS.filter((l) => l === c.lang || c.langs.includes(l));
     for (const k of ['music', 'showArt', 'meal', 'showDress']) if (typeof raw[k] === 'boolean') c[k] = raw[k];
@@ -462,7 +496,7 @@
   const device = $('#device');
   const story = $('#story');
 
-  function coupleNames() { return [tx(cfg.nameA), tx(cfg.nameB)].filter(Boolean).join(cfg.lang === 'ar' || cfg.lang === 'ur' ? ' و ' : ' & ') || 'Our'; }
+  function coupleNames() { return [tx(cfg.nameA), tx(cfg.nameB)].filter(Boolean).join(RTL_LANGS.includes(cfg.lang) ? ' و ' : ' & ') || 'Our'; }
   function monogram() {
     if (cfg.monogram) return cfg.monogram;
     const a = Array.from((cfg.nameA || '').trim())[0] || '';
@@ -673,11 +707,11 @@
   // ---------------------------------------------------------
   // Rendering
   // ---------------------------------------------------------
-  let fontsRequested = false;
+  let fontsRequested = false, faFonts = false;
   function ensureArabicFonts() {
-    if (fontsRequested) return;
-    const needs = cfg.lang !== 'en' || cfg.template === 'riad' || ARABIC_RE.test([cfg.nameA, cfg.nameB, cfg.blessing, cfg.welcome, cfg.parentsA, cfg.parentsB].join(' '));
-    if (!needs) return;
+    if (cfg.lang === 'fa' && !faFonts) { faFonts = true; document.head.append(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600&display=swap' })); document.fonts && document.fonts.ready.then(() => Scratch.repaint()); }
+    const needs = (cfg.lang !== 'en' && cfg.lang !== 'fr') || cfg.template === 'riad' || cfg.template === 'golestan' || ARABIC_RE.test([cfg.nameA, cfg.nameB, cfg.blessing, cfg.welcome, cfg.parentsA, cfg.parentsB].join(' '));
+    if (!needs || fontsRequested) return;
     fontsRequested = true;
     document.head.append(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap' }));
     document.fonts && document.fonts.ready.then(() => Scratch.repaint());
@@ -755,7 +789,8 @@
                 : el('span', { class: 'seal-txt', text: mono, 'data-c': cfg.template === 'classic' ? cfg.sealColor : 'gold' }));
       });
     }
-    if (cfg.template !== 'classic') intro.dataset.style = 'envelope';
+    if (cfg.template === 'golestan') intro.dataset.style = 'doors';
+    else if (cfg.template !== 'classic') intro.dataset.style = 'envelope';
     // Riad & Atelier hero + invitation letter
     const nA = tx(cfg.nameA), nB = tx(cfg.nameB);
     setText($('#rhNameA'), nA); setText($('#rhNameB'), nB);
@@ -768,6 +803,9 @@
     $('#rhTime').textContent = t('fromTime', { t: fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' }) });
     $('#ahDate').textContent = fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric', year: 'numeric' });
     setText($('#ahVenue'), [cfg.venueName, (cfg.venueAddress || '').split(',').slice(-2, -1)[0]].filter(Boolean).map((x) => tx(x.trim())).join(' · ') || cfg.venueName, true);
+    setText($('#ghNameA'), nA); setText($('#ghNameB'), nB);
+    $('#ghDate').textContent = fmtWall(cfg.date, cfg.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    setText($('#ghVenue'), cfg.venueName, true);
     setText($('#ltBlessing'), cfg.blessing, true);
     setText($('#ltParentsA'), cfg.parentsA, true);
     setText($('#ltParentsB'), cfg.parentsB, true);
@@ -936,6 +974,8 @@
     renderDress();
     renderRsvp();
     tickCountdown(true);
+    syncStory();
+    requestAnimationFrame(stackTops);
     $('#fabLabel').textContent = isGuest ? 'Use This Design' : 'Customize';
   }
 
@@ -1008,8 +1048,10 @@
       loop();
     }
     function burst(x, y) {
-      if (cfg.template === 'atelier') return leaves(x, y);
-      if (cfg.template === 'riad') return glitter(x, y);
+      const kind = (STORIES[cfg.template] || {}).fx || cfg.template;
+      if (kind === 'golestan') return leaves(x, y, ['#a8323a', '#c9474f', '#e07b7f', '#c9962f', '#2a9a9e']);
+      if (kind === 'atelier' || kind === 'leaves') return leaves(x, y);
+      if (kind === 'riad' || kind === 'glitter') return glitter(x, y);
       const pal = palette(), n = REDUCE ? 36 : 150;
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4, sp = 4 + Math.random() * 9;
@@ -1020,8 +1062,8 @@
       loop();
     }
     // Atelier: soft falling leaves
-    function leaves(x, y) {
-      const pal = ['#6f7546', '#8a9460', '#a3a97b', '#5d6b3a', '#b9b98c'], n = REDUCE ? 14 : 56;
+    function leaves(x, y, palIn) {
+      const pal = palIn || ['#6f7546', '#8a9460', '#a3a97b', '#5d6b3a', '#b9b98c'], n = REDUCE ? 14 : 56;
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2, sp = 2 + Math.random() * 5;
         parts.push({ leaf: true, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 0.045, drag: 0.975, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.06,
@@ -1309,10 +1351,31 @@
         rdStep++; nextChime += dur * 0.62;
       }
     }
+    // Golestan: santur-like tremolo plucks in the Shur mode
+    const SHUR = [62, 63, 65, 67, 69, 70, 72, 74, 75, 77];
+    let saStep = 0, saIdx = 4;
+    function santurNotes(now) {
+      while (nextDrone < now + 1) {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = midi(50);
+        g.gain.setValueAtTime(0, nextDrone); g.gain.linearRampToValueAtTime(0.03, nextDrone + 2); g.gain.setValueAtTime(0.03, nextDrone + 6); g.gain.linearRampToValueAtTime(0, nextDrone + 8.2);
+        o.connect(g); g.connect(master); g.connect(wet); o.start(nextDrone); o.stop(nextDrone + 8.3);
+        nextDrone += 8;
+      }
+      while (nextChime < now + 1) {
+        if (Math.random() > 0.15) {
+          saIdx = clamp(saIdx + [-1, -1, 1, 1, 2, -2, 0][Math.random() * 7 | 0], 0, SHUR.length - 1);
+          const f = midi(SHUR[saIdx]), reps = Math.random() < 0.35 ? 4 : 1;
+          for (let r = 0; r < reps; r++) pluck(nextChime + r * 0.07, f, { type: 'triangle', peak: 0.03 * (r ? 0.7 : 1), len: 1.4, cut: 4200, cutEnd: 900, h2: 0.4, att: 0.002 });
+        }
+        saStep++; nextChime += [0.36, 0.36, 0.72, 0.36, 0.54][saStep % 5];
+      }
+    }
     function schedule() {
       const now = ctx.currentTime;
-      if (cfg.template === 'atelier') { while (nextPad < now + 1) { pad(chordIdx++, nextPad); nextPad += 7.5; } atelierNotes(now); return; }
-      if (cfg.template === 'riad') { riadNotes(now); return; }
+      const style = { atelier: 'piano', riad: 'oud', golestan: 'santur' }[cfg.template] || (STORIES[cfg.template] || {}).music || 'pad';
+      if (style === 'santur') { santurNotes(now); return; }
+      if (style === 'piano') { while (nextPad < now + 1) { pad(chordIdx++, nextPad); nextPad += 7.5; } atelierNotes(now); return; }
+      if (style === 'oud') { riadNotes(now); return; }
       while (nextPad < now + 1) { pad(chordIdx++, nextPad); nextPad += 7.5; }
       while (nextChime < now + 1) { chime(nextChime); nextChime += 1.8 + Math.random() * 3.4; }
     }
@@ -1351,8 +1414,9 @@
       chimeOnce() {
         if (!ctx || !on) return;
         const t0 = ctx.currentTime + 0.05;
-        if (cfg.template === 'riad') [62, 63, 66, 67, 69].forEach((n, i) => pluck(t0 + i * 0.09, midi(n), { type: 'sawtooth', peak: 0.04, len: 1.2, cut: 2200, cutEnd: 400 }));
-        else if (cfg.template === 'atelier') [72, 76, 79, 84].forEach((n, i) => pluck(t0 + i * 0.12, midi(n), { type: 'sine', peak: 0.05, len: 2.2, cut: 3200, cutEnd: 900, h2: 0.2 }));
+        const st = { atelier: 'piano', riad: 'oud', golestan: 'oud' }[cfg.template] || (STORIES[cfg.template] || {}).music || 'pad';
+        if (st === 'oud') [62, 63, 66, 67, 69].forEach((n, i) => pluck(t0 + i * 0.09, midi(n), { type: 'sawtooth', peak: 0.04, len: 1.2, cut: 2200, cutEnd: 400 }));
+        else if (st === 'piano') [72, 76, 79, 84].forEach((n, i) => pluck(t0 + i * 0.12, midi(n), { type: 'sine', peak: 0.05, len: 2.2, cut: 3200, cutEnd: 900, h2: 0.2 }));
         else [81, 86, 90].forEach((n, i) => chime(t0 + i * 0.16, n));
       },
       restyle() { if (ctx && on) { const n = ctx.currentTime + 0.1; nextChime = n; nextPad = n; nextDrone = n; } }
@@ -1377,15 +1441,23 @@
       setTimeout(() => Music.chimeOnce(), 200);
       if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) { /* ignore */ }
     }
-    const T = { classic: [1500, 2700], atelier: [2050, 3150], riad: [1750, 2950] }[cfg.template];
-    const tOpen = REDUCE ? 0 : (env ? T[0] : 450);
-    const tHide = REDUCE ? 400 : (env ? T[1] : 1900);
+    const T = { classic: [1500, 2700], atelier: [2050, 3150], riad: [1750, 2950], golestan: [1250, 2350] }[cfg.template] || [1500, 2700];
+    const doors = intro.dataset.style === 'doors';
+    const tOpen = REDUCE ? 0 : (env || doors ? T[0] : 450);
+    const tHide = REDUCE ? 400 : (env || doors ? T[1] : 1900);
+    if (doors && !REDUCE) setTimeout(() => { const r = device.getBoundingClientRect(); Fx.burst(r.width / 2, r.height * 0.4); }, 700);
     if (env && !REDUCE && cfg.template === 'riad') setTimeout(() => { const r = device.getBoundingClientRect(); Fx.burst(r.width / 2, r.height * 0.45); }, 650);
     setTimeout(() => document.body.classList.add('opened'), tOpen);
     setTimeout(() => { intro.hidden = true; intro.classList.remove('opening'); }, tHide);
   }
   function resetScroll() { story.scrollTop = 0; story.scrollLeft = 0; $$('.page', story).forEach((pg) => { pg.scrollTop = 0; }); }
   function replayIntro() {
+    if (isStory()) {
+      opened = true; document.body.classList.add('opened'); intro.hidden = true;
+      if (SS.active) SS.restart();
+      Scratch.reset(); resetFlip();
+      return;
+    }
     opened = false;
     document.body.classList.remove('opened');
     resetScroll();
@@ -1451,6 +1523,12 @@
   let progRaf = 0;
   const visiblePages = () => $$('.page', story).filter((pg) => !pg.hidden);
   function bookIndex() { return Math.round(Math.abs(story.scrollLeft) / Math.max(1, story.clientWidth)); }
+  function stackTops() {
+    if (cfg.template !== 'golestan') { $$('.page', story).forEach((pg) => { pg.style.top = ''; }); return; }
+    const h = story.clientHeight;
+    $$('.page', story).forEach((pg) => { pg.style.top = Math.min(0, h - pg.offsetHeight) + 'px'; });
+  }
+  new ResizeObserver(() => stackTops()).observe(story);
   function updateProgress() {
     progRaf = 0;
     if (cfg.template === 'riad') {
@@ -1730,7 +1808,9 @@
     buildDesignCards();
     dsheet.hidden = false;
     requestAnimationFrame(() => dsheet.classList.add('show'));
-    setTimeout(() => { const c = $('.ds-card[aria-pressed="true"]', dsheet); if (c) c.focus({ preventScroll: true }); }, 250);
+    const cur = $('.ds-card[aria-pressed="true"]', dsheet), row = $('#dsCards');
+    if (cur) row.scrollLeft += cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.offsetWidth) / 2;
+    setTimeout(() => { if (cur) cur.focus({ preventScroll: true }); }, 250);
   }
   function closeDesigns() {
     dsheet.classList.remove('show');
@@ -1776,11 +1856,19 @@
     setTimeout(swap, REDUCE ? 0 : 620);
   }
 
+  function setLang(l) {
+    if (!LANGS.includes(l) || l === cfg.lang) return;
+    cfg.lang = l;
+    cfg.rtl = RTL_LANGS.includes(cfg.lang);
+    renderAll(); Scratch.repaint();
+    if (drawer.classList.contains('open')) populateForm();
+    if (!isGuest) saveDraft();
+  }
   $('#langs').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
     if (!b || b.dataset.lang === cfg.lang) return;
     cfg.lang = b.dataset.lang;
-    cfg.rtl = cfg.lang === 'ar' || cfg.lang === 'ur';
+    cfg.rtl = RTL_LANGS.includes(cfg.lang);
     renderAll(); Scratch.repaint();
     if (drawer.classList.contains('open')) populateForm();
     if (!isGuest) saveDraft();
@@ -1938,7 +2026,7 @@
     else if (k === 'heroPhoto' || k === 'venuePhoto') { cfg[k] = v; const u = $(`[data-k="${k}Url"]`, drawer); if (u) u.value = ''; }
     else cfg[k] = v;
     if (k === 'lang' && cfg.lang !== prevLang) {
-      cfg.rtl = cfg.lang === 'ar' || cfg.lang === 'ur';
+      cfg.rtl = RTL_LANGS.includes(cfg.lang);
       if (!cfg.langs.includes(cfg.lang)) cfg.langs = LANGS.filter((l) => l === cfg.lang || cfg.langs.includes(l));
       const cb = $('[data-k="rtl"]', drawer); if (cb) cb.checked = cfg.rtl;
       $$('[data-lang-opt]', drawer).forEach((c) => { c.checked = cfg.langs.includes(c.dataset.langOpt); c.disabled = c.dataset.langOpt === cfg.lang; });
@@ -2111,6 +2199,463 @@
     if (navigator.share) {
       try { await navigator.share({ title: `${coupleNames()} — Wedding Invitation`, text: "You're invited 💌", url: link }); } catch (e) { /* cancelled */ }
     } else copyLink();
+  }
+
+  // =========================================================
+  // KEEPSAKE STORIES — Solène, Vespera, Verbena, Cedar
+  // One real object stays pinned while the sections glide past.
+  // Scrolling pours ingredients in; then timed steps seal it,
+  // set it on a platter and open it to reveal the invitation.
+  // =========================================================
+  const STORY_UI = {
+    en: { ssRsvp: 'RSVP now', ssSchedule: 'Schedule', ssDress: 'Dress code', ssAddCal: 'Add to cal', ssConfirm: 'Confirm RSVP', ssSwipe: 'Swipe up', ssDetails: 'Invitation', ssMusic: 'Music', ssReplay: 'Replay', ssSeeYou: 'We cannot wait to celebrate with you.', ssDoors: 'Doors open at {t}.', ssLang: 'Language',
+      tplSolene: 'Solène', tplSoleneD: 'A couture gift box fills with rose petals & silk, then opens on travertine', tplVespera: 'Vespera', tplVesperaD: 'Black lacquer box, gold leaf & cobalt ink — a night unveiled', tplVerbena: 'Verbena', tplVerbenaD: 'Terracotta urn of lemons, figs & rosemary under Mediterranean sun', tplCedar: 'Cedar', tplCedarD: 'Carved cedar chest with herbs & wood curls — rustic and warm' },
+    fr: { ssRsvp: 'Répondre', ssSchedule: 'Programme', ssDress: 'Tenue', ssAddCal: 'Au calendrier', ssConfirm: 'Confirmer', ssSwipe: 'Glissez vers le haut', ssDetails: 'Invitation', ssMusic: 'Musique', ssReplay: 'Rejouer', ssSeeYou: 'Nous avons hâte de célébrer avec vous.', ssDoors: 'Ouverture des portes à {t}.', ssLang: 'Langue',
+      tplSolene: 'Solène', tplSoleneD: 'Une boîte couture se remplit de pétales et de soie, puis s’ouvre sur le travertin', tplVespera: 'Vespera', tplVesperaD: 'Boîte laquée noire, feuille d’or et encre cobalt', tplVerbena: 'Verbena', tplVerbenaD: 'Jarre en terre cuite, citrons, figues et romarin', tplCedar: 'Cèdre', tplCedarD: 'Coffre en cèdre, herbes et copeaux de bois' },
+    ar: { ssRsvp: 'أكّد حضورك', ssSchedule: 'البرنامج', ssDress: 'اللباس', ssAddCal: 'إلى التقويم', ssConfirm: 'تأكيد الحضور', ssSwipe: 'اسحب للأعلى', ssDetails: 'الدعوة', ssMusic: 'الموسيقى', ssReplay: 'إعادة', ssSeeYou: 'ننتظر بشوق أن نحتفل معكم.', ssDoors: 'تُفتح الأبواب الساعة {t}.', ssLang: 'اللغة',
+      tplSolene: 'سولين', tplSoleneD: 'علبة هدايا تمتلئ ببتلات الورد والحرير ثم تنفتح على الرخام', tplVespera: 'فيسبيرا', tplVesperaD: 'علبة سوداء لامعة وورق ذهب وحبر كوبالتي', tplVerbena: 'فيربينا', tplVerbenaD: 'جرّة فخارية من الليمون والتين وإكليل الجبل', tplCedar: 'سيدار', tplCedarD: 'صندوق من خشب الأرز مع أعشاب ونجارة الخشب' },
+    fa: { ssRsvp: 'تأیید حضور', ssSchedule: 'برنامه', ssDress: 'پوشش', ssAddCal: 'به تقویم', ssConfirm: 'تأیید نهایی', ssSwipe: 'به بالا بکشید', ssDetails: 'دعوت‌نامه', ssMusic: 'موسیقی', ssReplay: 'دوباره', ssSeeYou: 'بی‌صبرانه منتظر جشن گرفتن با شما هستیم.', ssDoors: 'درها ساعت {t} باز می‌شوند.', ssLang: 'زبان',
+      tplSolene: 'سولن', tplSoleneD: 'جعبهٔ هدیه‌ای که از گلبرگ و ابریشم پر می‌شود و روی سنگ باز می‌شود', tplVespera: 'وسپرا', tplVesperaD: 'جعبهٔ لاکی سیاه، ورق طلا و جوهر لاجوردی', tplVerbena: 'وربنا', tplVerbenaD: 'کوزهٔ سفالی پر از لیمو، انجیر و رزماری', tplCedar: 'سرو', tplCedarD: 'صندوقچهٔ چوب سرو با گیاهان و تراشهٔ چوب' },
+    ur: { ssRsvp: 'ابھی جواب دیں', ssSchedule: 'پروگرام', ssDress: 'لباس', ssAddCal: 'کیلنڈر میں', ssConfirm: 'تصدیق کریں', ssSwipe: 'اوپر سوائپ کریں', ssDetails: 'دعوت نامہ', ssMusic: 'موسیقی', ssReplay: 'دوبارہ', ssSeeYou: 'ہم آپ کے ساتھ جشن منانے کے منتظر ہیں۔', ssDoors: 'دروازے {t} بجے کھلیں گے۔', ssLang: 'زبان',
+      tplSolene: 'سولین', tplSoleneD: 'گلاب کی پتیوں اور ریشم سے بھرا تحفے کا ڈبہ', tplVespera: 'ویسپیرا', tplVesperaD: 'سیاہ لاکھ کا ڈبہ، سونے کے ورق اور نیلی سیاہی', tplVerbena: 'وربینا', tplVerbenaD: 'لیموں، انجیر اور روزمیری سے بھرا مٹی کا گلدان', tplCedar: 'سیڈر', tplCedarD: 'دیودار کا صندوق، جڑی بوٹیاں اور لکڑی کے چھلکے' }
+  };
+  for (const l in STORY_UI) Object.assign(I18N[l], STORY_UI[l]);
+
+  // Headlines: [s1, s2, s3, s4, s5a, s5b] per design and language ("/" = line break)
+  const STORY_H = {
+    solene: { en: ['Open/the/evening', 'Garden/at dusk', 'Notes/& accents', 'Sealed/for you', 'Ready/to unlock', 'See you/tonight'],
+      fr: ['Ouvrez/la soirée', 'Jardin au/crépuscule', 'Notes/& détails', 'Scellé/pour vous', 'Prêt à/s’ouvrir', 'À ce/soir'],
+      ar: ['افتحوا/الأمسية', 'حديقة/عند الغروب', 'لمسات/وتفاصيل', 'مختوم/لأجلكم', 'جاهز/للفتح', 'نراكم/الليلة'],
+      fa: ['شب را/بگشایید', 'باغ/در غروب', 'نکته‌ها/و جزئیات', 'مُهرشده/برای شما', 'آمادهٔ/گشودن', 'امشب/می‌بینیمتان'],
+      ur: ['شام کا/آغاز کریں', 'شام ڈھلے/باغ میں', 'نکات/و تفصیلات', 'آپ کے لیے/مہر بند', 'کھلنے کو/تیار', 'آج رات/ملتے ہیں'] },
+    vespera: { en: ['A night/unveiled', 'After/dark', 'Black tie/& gold', 'Kept/in gold', 'Open/with love', 'Until/then'],
+      fr: ['Une nuit/dévoilée', 'À la nuit/tombée', 'Noir/& or', 'Gardé/dans l’or', 'Ouvrez/avec amour', 'À très/bientôt'],
+      ar: ['ليلة/تتكشّف', 'بعد/الغروب', 'الأسود/والذهبي', 'محفوظ/بالذهب', 'افتحوه/بحب', 'إلى/اللقاء'],
+      fa: ['شبی/بی‌پرده', 'پس از/تاریکی', 'سیاه/و طلایی', 'در طلا/نگه‌داشته', 'با عشق/بگشایید', 'تا آن/شب'],
+      ur: ['ایک رات/کی رونمائی', 'اندھیرے/کے بعد', 'سیاہ/اور سنہرا', 'سونے میں/محفوظ', 'محبت سے/کھولیں', 'تب تک/کے لیے'] },
+    verbena: { en: ['Sun/& stone', 'The long/table', 'Linen/& lemons', 'Gathered/for you', 'Pour/the light', 'Salute!'],
+      fr: ['Soleil/& pierre', 'La grande/table', 'Lin/& citrons', 'Réuni/pour vous', 'Versez/la lumière', 'Santé !'],
+      ar: ['شمس/وحجر', 'المائدة/الطويلة', 'كتان/وليمون', 'جُمع/لأجلكم', 'اسكبوا/النور', 'في صحتكم!'],
+      fa: ['آفتاب/و سنگ', 'سفرهٔ/بلند', 'کتان/و لیمو', 'گردآمده/برای شما', 'نور را/بریزید', 'به سلامتی!'],
+      ur: ['دھوپ/اور پتھر', 'لمبی/میز', 'لینن/اور لیموں', 'آپ کے لیے/جمع', 'روشنی/انڈیلیں', 'سلامتی!'] },
+    cedar: { en: ['Carved/with care', 'Into/the woods', 'Herbs/& embers', 'Locked/with love', 'Lift/the lid', 'Join us'],
+      fr: ['Sculpté/avec soin', 'Au cœur/des bois', 'Herbes/& braises', 'Fermé/avec amour', 'Levez le/couvercle', 'Rejoignez-/nous'],
+      ar: ['منحوت/بعناية', 'إلى/الغابة', 'أعشاب/وجمر', 'مغلق/بحب', 'ارفعوا/الغطاء', 'انضموا/إلينا'],
+      fa: ['با مهر/تراشیده', 'به دل/جنگل', 'گیاه/و اخگر', 'با عشق/قفل شده', 'در را/بردارید', 'به ما/بپیوندید'],
+      ur: ['پیار سے/تراشا', 'جنگل/کی طرف', 'جڑی بوٹیاں/اور انگارے', 'محبت سے/بند', 'ڈھکن/اٹھائیں', 'ہمارے/ساتھ آئیں'] }
+  };
+
+  const ellipsePts = (cx, cy, rx, ry, n = 18) => Array.from({ length: n }, (_, i) => [cx + rx * Math.cos(i / n * 2 * Math.PI), cy + ry * Math.sin(i / n * 2 * Math.PI)]);
+  const SP = (n) => `assets/story/${n}.webp`;
+  const STORIES = {
+    solene: { img: SP('solene-box'), ratio: 764 / 900, size: 1,
+      cut: [[0, 31.5], [78, 45.5], [100, 27]], mouth: [[2.5, 31.5], [45, 18.5], [97.5, 27.5], [78, 43.5]], splitX: 44,
+      lift: { y: -0.3, x: 0.2, r: 11 }, finale: 'split', fill: '#7a2537', stream: ['#b4485a', '#7a2537'],
+      sets: [['blossom-blush', 'blossom-blush', 'ribbon-rose'], ['ribbon-champagne', 'foil-0', 'foil-2', 'foil-4']], platter: SP('stone-cream'), fx: 'glitter', music: 'piano',
+      fonts: 'family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600' },
+    vespera: { img: SP('vespera-box'), ratio: 637 / 491, size: 1.12,
+      cut: [[0, 55], [34, 82], [95, 60], [100, 58]], mouth: [[3, 56], [60, 41], [95, 60], [34, 80.5]], splitX: 100,
+      lift: { y: -0.46, x: 0.16, r: 9 }, finale: 'lift', fill: '#b48a3c', stream: null,
+      sets: [['blossom-ivory', 'blossom-ivory', 'foil-1'], ['foil-0', 'foil-1', 'foil-2', 'foil-3', 'foil-5', 'ribbon-champagne']], platter: SP('marble-black'), fx: 'glitter', music: 'pad',
+      fonts: 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600' },
+    verbena: { img: SP('verbena-urn'), ratio: 900 / 874, size: 1,
+      cut: [[0, 8.6], [100, 8.6]], mouth: ellipsePts(50, 8.6, 33, 3.6), splitX: 100,
+      lift: { y: -0.3, x: 0.2, r: 14 }, finale: 'tilt', fill: '#d4a93a', stream: ['#f2cf63', '#c98a1e'],
+      sets: [['lemon', 'fig', 'lemon'], ['rosemary', 'rosemary', 'fig']], platter: SP('slate'), fx: 'leaves', music: 'piano',
+      fonts: 'family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;600' },
+    cedar: { img: SP('cedar-box'), ratio: 838 / 615, size: 1.14,
+      cut: [[0, 60], [15, 65.5], [97, 43], [100, 42]], mouth: [[2.5, 58.5], [84, 37], [97, 43], [15, 65]], splitX: 100,
+      lift: { hinge: true, y: -0.06, x: 0, r: 0 }, finale: 'hinge', fill: '#7a4a22', stream: null,
+      sets: [['chip-0', 'chip-1', 'chip-2', 'rosemary'], ['chip-3', 'chip-4', 'chip-5', 'blossom-ivory', 'foil-3']], platter: SP('stone-cream'), fx: 'leaves', music: 'oud',
+      fonts: 'family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600' }
+  };
+  const isStory = () => !!STORIES[cfg.template];
+
+  const SS = (() => {
+    const root = $('#ss'), scroller = $('#ssScroller'), spacer = $('#ssSpacer');
+    const obj = $('#ssObj'), lid = $('#ssLid'), bodyL = $('#ssBodyL'), bodyR = $('#ssBodyR');
+    const mouth = $('#ssMouth'), fill = $('#ssFill'), card = $('#ssCard'), platter = $('#ssPlatter'), shadow = $('#ssShadow'), beams = $('#ssBeams');
+    const cv = $('#ssFx'), cx2 = cv.getContext('2d');
+    const T = [1, 2, 3, 4].map((i) => $('#ssT' + i)), B = [1, 2, 3, 4].map((i) => $('#ssB' + i));
+    const g4 = $('#ssG4'), g5 = $('#ssG5'), h5a = $('#ssH5a'), h5b = $('#ssH5b'), nav = $('#ssNav');
+    let lenis = null, raf = 0, active = false, S = null, key = '';
+    let W = 0, H = 0, H2 = 0, NAVH = 64, MAXA = 0;
+    let state = 3, Q1 = 0, Q2 = 0, P3 = 0, P4 = 0, anim = null, lastStep = 0, pending = 0, introT = 0, introDone = false, lidO = 0;
+    let bottomSince = 0, last = 0, parts = [], sprites = {}, spawnAcc = 0, finaleFx = false;
+    const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ss = (t) => t * t * (3 - 2 * t);
+    const eo3 = (t) => 1 - Math.pow(1 - t, 3);
+    const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    // polygon helpers (percent coordinates)
+    const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
+    function clipX(pts, sx, keepLeft) {
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const ina = keepLeft ? a[0] <= sx : a[0] >= sx, inb = keepLeft ? b[0] <= sx : b[0] >= sx;
+        if (ina) out.push(a);
+        if (ina !== inb) { const t2 = (sx - a[0]) / (b[0] - a[0]); out.push([sx, a[1] + (b[1] - a[1]) * t2]); }
+      }
+      return out;
+    }
+    function setup() {
+      S = STORIES[cfg.template];
+      if (key === cfg.template) return;
+      parts = [];
+      key = cfg.template;
+      [lid, bodyL, bodyR].forEach((p) => { $('img', p).src = S.img; });
+      const lidPts = [[0, -2], [100, -2], ...S.cut.slice().reverse()];
+      const bodyPts = [...S.cut, [100, 102], [0, 102]];
+      lid.style.clipPath = poly(lidPts);
+      bodyL.style.clipPath = poly(clipX(bodyPts, S.splitX + 0.4, true));
+      bodyR.style.clipPath = S.splitX < 100 ? poly(clipX(bodyPts, S.splitX - 0.4, false)) : 'polygon(0 0,0 0,0 0)';
+      mouth.style.clipPath = poly(S.mouth);
+      const mx = S.mouth.map((p) => p[0]), my = S.mouth.map((p) => p[1]);
+      S.mb = { x0: Math.min(...mx), x1: Math.max(...mx), y0: Math.min(...my), y1: Math.max(...my) };
+      root.style.setProperty('--obj-ratio', S.ratio);
+      root.dataset.tpl = key;
+      card.style.setProperty('--card-y', ((S.mb.y0 + S.mb.y1) / 2) + '%');
+      platter.style.backgroundImage = `url("${S.platter}")`;
+      // ingredient sprites
+      new Set(S.sets.flat()).forEach((n) => { if (!sprites[n]) { const im = new Image(); im.src = SP(n); sprites[n] = im; } });
+      // design fonts
+      if (!document.querySelector(`link[data-ssf="${key}"]`)) document.head.append(el('link', { rel: 'stylesheet', 'data-ssf': key, href: `https://fonts.googleapis.com/css2?${S.fonts}&display=swap` }));
+    }
+
+    function measure() {
+      const r = device.getBoundingClientRect();
+      W = r.width; H = r.height; H2 = H; NAVH = 64; MAXA = H + H2;
+      spacer.style.height = (MAXA + H) + 'px';
+      [T[1], B[1]].forEach((n) => { n.style.height = H2 + 'px'; });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ow = objW();
+      cv.width = Math.round(ow * 2.2 * dpr); cv.height = Math.round(ow / S.ratio * 3.6 * dpr);
+      cv._dpr = dpr;
+    }
+    const objW = () => Math.min(W * 0.56, H * 0.29) * S.size;
+
+    function renderText() {
+      const hs = (STORY_H[key][cfg.lang] || STORY_H[key].en);
+      const put = (n, s) => { n.replaceChildren(...s.split('/').flatMap((ln, i) => (i ? [el('br'), ln] : [ln]))); n.classList.toggle('is-arabic', ARABIC_RE.test(s)); };
+      ['#ssH1', '#ssH2', '#ssH3', '#ssH4'].forEach((id, i) => put($(id), hs[i]));
+      put(h5a, hs[4]); put(h5b, hs[5]);
+      const main = cfg.events.filter((e) => (e.date || cfg.date) === cfg.date).slice(0, 3);
+      const sched = main.map((e) => `${e.time ? fmtWall(e.date || cfg.date, e.time, { hour: 'numeric', minute: '2-digit' }) + ' · ' : ''}${tx(e.title)}`).join('\n');
+      setText($('#ssP1'), cfg.welcome);
+      $('#ssP2').textContent = sched || tx(cfg.welcome);
+      setText($('#ssP3'), [tx(cfg.dressStyle), tx(cfg.dressIntro)].filter(Boolean).join(' — '));
+      $('#ssP4').textContent = `${fmtWall(cfg.date, cfg.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}\n${[tx(cfg.venueName), tx(cfg.venueAddress)].filter(Boolean).join(', ')}\n${t('ssDoors', { t: fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' }) })}`;
+      $('#ssP5').textContent = `${cfg.rsvpBy ? t('rsvpBy', { date: fmtWall(cfg.rsvpBy, '12:00', { day: 'numeric', month: 'long' }) }) + '\n' : ''}${t('ssSeeYou')}`;
+      $('#ssBrand').textContent = coupleNames();
+      $('#ssBrand').classList.toggle('is-arabic', ARABIC_RE.test(coupleNames()));
+      $('#ssBrandSub').textContent = [fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric' }), tx(cfg.venueName)].filter(Boolean).join(' · ');
+      $('#ssCardK').textContent = t('invited');
+      setText($('#ssCardNames'), coupleNames());
+      $('#ssCardDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
+      // menu languages
+      $('#ssLangs').replaceChildren(el('span', { class: 'ss-ml', text: t('ssLang') }), ...cfg.langs.map((l) => el('button', { type: 'button', class: 'ss-pill', 'data-lang': l, 'aria-pressed': String(l === cfg.lang), text: LANG_NAME[l] })));
+    }
+
+    // ---------- intro & step machine ----------
+    function startAnim(name, to, dur) {
+      const from = name === 'P3' ? P3 : P4;
+      const back = to < from;
+      const d = (REDUCE ? 0.5 : dur * (back ? 0.7 : 1)) * Math.abs(to - from);
+      anim = { name, from, to, t0: performance.now(), d: Math.max(0.05, d) * 1000 };
+    }
+    function remaining() { return anim ? Math.max(0, anim.t0 + anim.d - performance.now()) : 0; }
+    const atBottom = () => !anim && sc() >= MAXA - 2 && Math.abs(lenis ? lenis.velocity : 0) < 0.5;
+    const sc = () => (lenis ? lenis.scroll : scroller.scrollTop);
+    function step(dir) {
+      if (!active || !introDone) return;
+      const now = performance.now();
+      if (state === 3 && dir < 0) return;
+      const wait = Math.max(lastStep + 1100 - now, remaining());
+      if (wait > 0) { pending = dir; clearTimeout(step._t); step._t = setTimeout(() => { const d = pending; pending = 0; if (d) step(d); }, Math.max(wait, 120)); return; }
+      if (state === 3) {
+        if (!(Q2 >= 1 && sc() >= MAXA - 4)) return;
+        state = 4; startAnim('P3', 1, 1.75); if (lenis) lenis.stop(); scroller.classList.add('locked');
+      } else if (state === 4) {
+        if (dir > 0) { state = 5; startAnim('P4', 1, 3.2); }
+        else { state = 3; startAnim('P3', 0, 1.75); }
+      } else if (state === 5) {
+        if (dir < 0) { state = 4; startAnim('P4', 0, 3.2); }
+        else return;
+      }
+      lastStep = now;
+    }
+    function nextSection() {
+      if (state > 3 || sc() >= MAXA - 4) { step(1); return; }
+      const target = sc() < H - 4 ? H : MAXA;
+      if (lenis) lenis.scrollTo(target, { duration: target === H ? 1.3 : 1.1 }); else scroller.scrollTo({ top: target, behavior: 'smooth' });
+    }
+
+    // ---------- input ----------
+    let wheelHist = [], wheelLast = 0, armed = true;
+    scroller.addEventListener('wheel', (e) => {
+      if (!active) return;
+      if (state > 3 || !introDone) e.preventDefault();
+      let d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1);
+      const now = performance.now();
+      if (now - wheelLast > 180) { wheelHist = []; armed = true; }
+      wheelLast = now;
+      const m = Math.abs(d), avg = wheelHist.length ? wheelHist.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, wheelHist.length) : 0;
+      const prev = wheelHist[wheelHist.length - 1] || 0;
+      if (m < prev * 0.97) armed = true;
+      const impulse = armed && (!wheelHist.length || m > avg * 1.35 + 2);
+      const sustained = wheelHist.length >= 2 && m >= avg * 0.98 && m >= 8 && now - lastStep >= 1100;
+      wheelHist.push(m); if (wheelHist.length > 8) wheelHist.shift();
+      if (impulse) armed = false;
+      if (state === 3) { if (d > 0 && impulse && bottomSince && now - bottomSince > 250) step(1); }
+      else if (impulse || sustained) step(Math.sign(d));
+    }, { passive: false });
+    let ty = 0, tx0 = 0;
+    scroller.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; tx0 = e.touches[0].clientX; }, { passive: true });
+    scroller.addEventListener('touchmove', (e) => { if (active && state > 3) e.preventDefault(); }, { passive: false });
+    scroller.addEventListener('touchend', (e) => {
+      if (!active) return;
+      const t2 = e.changedTouches[0], dy = ty - t2.clientY, dx = tx0 - t2.clientX;
+      if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
+      if (state > 3) step(Math.sign(dy));
+      else if (dy > 0 && sc() >= MAXA - 4) step(1);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!active || !root.contains(document.activeElement) && document.activeElement !== document.body) return;
+      if ($('#ssSheet').hidden === false || !$('#ssMenu').hidden) return;
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (state > 3 || sc() >= MAXA - 4) { e.preventDefault(); step(1); } }
+      if (['ArrowUp', 'PageUp'].includes(e.key)) { if (state > 3) { e.preventDefault(); step(-1); } }
+    });
+    $('#ssChev').addEventListener('click', nextSection);
+
+    // ---------- sheets & menu ----------
+    const SHEETS = { rsvp: '#s-rsvp', program: '#s-program', dress: '#s-dress', venue: '#s-venue', date: '#s-date', countdown: '#s-countdown', letter: '#s-letter' };
+    let sheetNode = null, sheetHome = null;
+    function openSheet(kind) {
+      closeMenu();
+      const node = $(SHEETS[kind]); if (!node) return;
+      closeSheet(true);
+      sheetHome = document.createComment('sheet-home'); node.before(sheetHome);
+      node.dataset.wasHidden = node.hidden ? '1' : '';
+      node.hidden = false; node.classList.add('in');
+      $('#ssSheetBody').append(node); sheetNode = node;
+      const sh = $('#ssSheet'); sh.hidden = false;
+      requestAnimationFrame(() => sh.classList.add('show'));
+      $('#ssSheetBody').scrollTop = 0;
+      if (kind === 'venue') renderVenue(true);
+      if (kind === 'date') Scratch.repaint();
+    }
+    function closeSheet(instant) {
+      const sh = $('#ssSheet');
+      if (!sheetNode) { sh.hidden = true; return; }
+      const node = sheetNode, home = sheetHome; sheetNode = null;
+      const done = () => { home.replaceWith(node); node.hidden = !!node.dataset.wasHidden; if (!sheetNode) sh.hidden = true; };
+      sh.classList.remove('show');
+      if (instant || REDUCE) done(); else setTimeout(done, 380);
+    }
+    function closeMenu() { $('#ssMenu').classList.remove('show'); $('#ssBurger').setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!$('#ssMenu').classList.contains('show')) $('#ssMenu').hidden = true; }, 350); }
+    $('#ssBurger').addEventListener('click', () => {
+      const m = $('#ssMenu'), open = m.hidden || !m.classList.contains('show');
+      if (open) { m.hidden = false; requestAnimationFrame(() => m.classList.add('show')); $('#ssBurger').setAttribute('aria-expanded', 'true'); }
+      else closeMenu();
+    });
+    root.addEventListener('click', (e) => {
+      if (e.target.closest('[data-ss-close]')) { closeSheet(); return; }
+      const lb = e.target.closest('#ssLangs [data-lang]');
+      if (lb) { setLang(lb.dataset.lang); return; }
+      const b = e.target.closest('[data-ss-act]');
+      if (!b) { if (e.target === $('#ssMenu')) closeMenu(); return; }
+      const a = b.dataset.ssAct;
+      if (a === 'ics') downloadIcs();
+      else if (a === 'designs') { closeMenu(); openDesigns(); }
+      else if (a === 'music') { Music.toggle(); }
+      else if (a === 'replay') { closeMenu(); restart(); }
+      else if (a === 'customize') { closeMenu(); openDrawer(); }
+      else openSheet(a);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) { if (sheetNode) closeSheet(); else closeMenu(); } });
+
+    // ---------- particles (ingredients falling into the object) ----------
+    function spawn(set) {
+      const names = S.sets[set], n = names[Math.random() * names.length | 0], ow = objW(), oh = ow / S.ratio;
+      const mcx = (S.mb.x0 + S.mb.x1) / 200 * ow, mw = (S.mb.x1 - S.mb.x0) / 100 * ow;
+      const big = /lemon|fig|rosemary/.test(n) ? 0.2 : /ribbon/.test(n) ? 0.24 : /blossom/.test(n) ? 0.15 : 0.08;
+      parts.push({ n, x: mcx + (Math.random() - 0.5) * mw * 0.55, y: -oh * 1.9 - Math.random() * 40, vx: (Math.random() - 0.5) * 30, vy: 60 + Math.random() * 80,
+        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * (/ribbon|foil/.test(n) ? 5 : 2.4), s: ow * big * (0.75 + Math.random() * 0.5), sway: Math.random() * 6, ribbon: /ribbon/.test(n) });
+    }
+    function drawParts(dt, ow, oh) {
+      const dpr = cv._dpr || 1, CW = cv.width / dpr, CH = cv.height / dpr;
+      const ox = ow * 0.6, oy = oh * 2.6; // object origin inside the canvas
+      cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, CW, CH);
+      const my0 = S.mb.y0 / 100 * oh, myMid = (S.mb.y0 + S.mb.y1) / 200 * oh;
+      // stream of nectar / honey while pouring
+      const pouring = S.stream && Q1 > 0.02 && Q1 < 0.995 && Q2 <= 0;
+      if (pouring || (S.stream && streamA > 0.01)) {
+        streamA = lerp(streamA, pouring ? 1 : 0, Math.min(1, dt * 6));
+        const mcx = (S.mb.x0 + S.mb.x1) / 200 * ow + ox, t0 = performance.now() / 1000;
+        const g = cx2.createLinearGradient(0, 0, 0, oy + myMid);
+        g.addColorStop(0, S.stream[0]); g.addColorStop(1, S.stream[1]);
+        cx2.save(); cx2.globalAlpha = 0.85 * streamA; cx2.fillStyle = g; cx2.beginPath();
+        const wid = ow * 0.035;
+        for (let y = 0; y <= oy + myMid; y += 8) { const x = mcx + Math.sin(y * 0.03 + t0 * 6) * wid * 0.35; cx2.lineTo(x - wid * (0.6 + 0.4 * y / (oy + myMid)), y); }
+        for (let y = oy + myMid; y >= 0; y -= 8) { const x = mcx + Math.sin(y * 0.03 + t0 * 6) * wid * 0.35; cx2.lineTo(x + wid * (0.6 + 0.4 * y / (oy + myMid)), y); }
+        cx2.fill();
+        cx2.globalAlpha = 0.35 * streamA; cx2.fillStyle = '#fff'; cx2.fillRect(mcx - wid * 0.15, 0, wid * 0.18, oy + myMid);
+        cx2.restore();
+      }
+      if (!parts.length) return;
+      cx2.save();
+      cx2.beginPath(); cx2.rect(0, 0, CW, oy + my0 + 1);
+      S.mouth.forEach(([x, y], i) => { const px = ox + x / 100 * ow, py = oy + y / 100 * oh; if (i) cx2.lineTo(px, py); else cx2.moveTo(px, py); });
+      cx2.closePath(); cx2.clip();
+      parts = parts.filter((p) => p.y < myMid + oh * 0.04);
+      for (const p of parts) {
+        p.vy += 520 * dt * (p.ribbon ? 0.45 : 1); p.vy = Math.min(p.vy, p.ribbon ? 260 : 700);
+        p.x += (p.vx + Math.sin(performance.now() / 300 + p.sway) * (p.ribbon ? 40 : 14)) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        const im = sprites[p.n]; if (!im || !im.complete) continue;
+        const s = p.s, k = s / Math.max(im.width, im.height);
+        cx2.save(); cx2.translate(ox + p.x, oy + p.y); cx2.rotate(p.r);
+        cx2.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k);
+        cx2.restore();
+      }
+      cx2.restore();
+    }
+    let streamA = 0;
+
+    // ---------- per-frame layout ----------
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (lenis) lenis.raf(now);
+      const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+      // intro: lid lifts open
+      if (!introDone) {
+        introT += dt;
+        lidO = REDUCE ? 1 : eio(seg(introT, 0.35, 2.1));
+        if (lidO >= 1) { introDone = true; if (lenis) lenis.start(); scroller.classList.remove('locked'); $('#ssSwipe').classList.add('show'); }
+      }
+      // timed steps
+      if (anim) {
+        const p = clamp((now - anim.t0) / anim.d, 0, 1), v = lerp(anim.from, anim.to, p);
+        if (anim.name === 'P3') P3 = v; else P4 = v;
+        if (p >= 1) { if (anim.name === 'P3' && anim.to === 0) { if (lenis) lenis.start(); scroller.classList.remove('locked'); } anim = null; }
+      }
+      const s = sc(), top2 = H - s, top3 = H + H2 - s;
+      if (state === 3 && s >= MAXA - 2 && Math.abs(lenis ? lenis.velocity : 0) < 0.5) { if (!bottomSince) bottomSince = now; } else bottomSince = 0;
+      // scroll-triggered beats
+      const want1 = top2 < 0.5 * H, want2 = top3 < 0.45 * H;
+      if (introDone) {
+        if (want1 && Q1 < 1 && Q2 <= 0) Q1 += dt / (REDUCE ? 0.3 : 1.9);
+        if (!want1 && Q2 <= 0 && Q1 > 0) Q1 -= dt / (1.9 * 0.6);
+        if (want2 && Q1 >= 1 && Q2 < 1) Q2 += dt / (REDUCE ? 0.3 : 1.0);
+        if (!want2 && Q2 > 0 && P3 <= 0) Q2 -= dt / (1.0 * 0.6);
+        Q1 = clamp(Q1, 0, 1); Q2 = clamp(Q2, 0, 1);
+      }
+      // spawn ingredients while a beat is moving forward
+      const pour1 = want1 && Q1 > 0 && Q1 < 1 && Q2 <= 0, pour2 = want2 && Q2 > 0 && Q2 < 1;
+      if ((pour1 || pour2) && !REDUCE) { spawnAcc += dt * (pour1 ? 9 : 14); while (spawnAcc > 1) { spawnAcc--; spawn(pour1 ? 0 : 1); } }
+      const c = eio(seg(P3, 0, 0.38));
+      // panels
+      const put = (n, y, vis) => { n.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; n.style.visibility = vis ? 'visible' : 'hidden'; };
+      put(B[0], -s, s < H); put(T[0], -s, s < H);
+      put(B[1], top2, top2 < H && top2 > -H2); put(T[1], top2, top2 < H && top2 > -H2);
+      put(B[2], top3 + c * H, top3 < H && c < 1); put(T[2], top3 + c * H, top3 < H && c < 1);
+      put(B[3], -H + c * H, c > 0); put(T[3], -H + c * H, c > 0);
+      // section 4 → 5 text exchange
+      const xo = seg(P4, 0, 0.15), xi = seg(P4, 0.09, 0.2), yy = ss(seg(P4, 0.92, 1));
+      g4.style.opacity = (1 - ss(xo)).toFixed(3); g4.style.transform = `translateY(${(-xo * xo * H * 0.3).toFixed(1)}px)`;
+      g5.style.opacity = ss(xi).toFixed(3); g5.style.transform = `translateY(${((1 - eo3(xi)) * H * 0.06).toFixed(1)}px)`; g5.style.visibility = xi > 0 ? 'visible' : 'hidden';
+      h5a.style.opacity = (1 - yy).toFixed(3); h5b.style.opacity = yy.toFixed(3);
+      // nav colour (instant switch)
+      const navDark = c * H > NAVH * 0.5;
+      nav.dataset.tone = navDark ? 'dark' : (top3 < NAVH ? 'c3' : 'c1');
+      root.dataset.tone = navDark ? 'dark' : (top3 < H * 0.5 ? 'c3' : top2 < H * 0.5 ? 'c2' : 'c1');
+      // object placement
+      const ow = objW(), oh = ow / S.ratio, m = eio(seg(P4, 0.2, 0.58));
+      const ax = W * 0.5, ay = H * 0.525, px = W * 0.5, py = H * 0.555;
+      const ocx = lerp(ax, px, m), ocy = lerp(ay, py, m), osc = lerp(1, 0.9, m);
+      const fin = eio(seg(P4, 0.63, 0.9));
+      let rot = 0;
+      if (S.finale === 'tilt') rot = -24 * fin;
+      obj.style.width = ow + 'px'; obj.style.height = oh + 'px';
+      obj.style.transform = `translate3d(${(ocx - ow / 2).toFixed(1)}px,${(ocy - oh / 2).toFixed(1)}px,0) scale(${osc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+      obj.style.filter = c > 0.001 ? `brightness(${(1 - 0.28 * c).toFixed(3)}) saturate(${(1 - 0.15 * c).toFixed(3)})` : '';
+      // lid: open during intro → closes during P3 (0.38 → 1) → finale
+      const close = eio(seg(P3, 0.38, 1));
+      let o = lidO * (1 - close);
+      const L = S.lift;
+      let ly = L.y * oh * o, lx = L.x * ow * o, lr = L.r * o, lop = 1, lrx = L.hinge ? 62 * o : 0;
+      if (S.finale === 'split' || S.finale === 'lift') { ly += -oh * (S.finale === 'lift' ? 1.05 : 0.6) * fin; lr += (S.finale === 'lift' ? 10 : -14) * fin; lop = 1 - seg(fin, 0.35, 1); }
+      if (S.finale === 'hinge') lrx = Math.max(lrx, 74 * fin);
+      if (S.finale === 'tilt') { ly += -oh * 0.5 * fin; lx += ow * 0.35 * fin; lr += 30 * fin; lop = 1 - seg(fin, 0.5, 1); }
+      lid.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0) ${lrx ? `perspective(${(oh * 3).toFixed(0)}px) rotateX(${lrx.toFixed(2)}deg) ` : ''}rotate(${lr.toFixed(2)}deg)`;
+      lid.style.opacity = lop.toFixed(3);
+      if (S.finale === 'split') {
+        bodyL.style.transform = `translate3d(${(-ow * 0.3 * fin).toFixed(1)}px,${(oh * 0.02 * fin).toFixed(1)}px,0) rotate(${(-16 * fin).toFixed(2)}deg)`;
+        bodyR.style.transform = `translate3d(${(ow * 0.3 * fin).toFixed(1)}px,${(oh * 0.02 * fin).toFixed(1)}px,0) rotate(${(16 * fin).toFixed(2)}deg)`;
+      } else { bodyL.style.transform = ''; bodyR.style.transform = ''; }
+      const open = Math.max(o, S.finale === 'tilt' ? fin : 0, S.finale !== 'split' ? fin : 0);
+      mouth.style.opacity = clamp(open * 1.4, 0, 1).toFixed(3);
+      fill.style.opacity = clamp(Q1 * 0.55 + Q2 * 0.35, 0, 0.9).toFixed(3);
+      fill.style.background = `radial-gradient(70% 90% at 50% 60%, ${S.fill}, color-mix(in srgb, ${S.fill} 55%, #000))`;
+      // card reveal
+      const cr = S.finale === 'split' ? fin : seg(fin, 0.2, 1);
+      card.style.opacity = clamp(cr * 1.6, 0, 1).toFixed(3);
+      const cardRise = S.finale === 'split' ? -0.12 : S.finale === 'tilt' ? -0.85 : -0.78;
+      const cardX = S.finale === 'tilt' ? 0.26 : 0;
+      card.style.transform = `translate(-50%,-50%) translate3d(${(ow * cardX * cr).toFixed(1)}px,${(oh * cardRise * eo3(cr)).toFixed(1)}px,0) rotate(${(S.finale === 'tilt' ? 24 * cr : 0).toFixed(2)}deg) scale(${(0.55 + 0.55 * eo3(cr)).toFixed(3)})`;
+      card.style.zIndex = cr > 0.35 || S.finale === 'split' ? 6 : 2;
+      beams.style.opacity = (S.finale === 'lift' || S.finale === 'hinge' ? seg(fin, 0.1, 0.6) : S.finale === 'split' ? seg(fin, 0.2, 0.8) * 0.7 : seg(fin, 0.2, 0.8) * 0.6).toFixed(3);
+      beams.style.transform = `translate3d(${(ocx).toFixed(1)}px,${(ocy - oh * 0.2).toFixed(1)}px,0) translate(-50%,-50%) rotate(${(now / 80 % 360).toFixed(1)}deg)`;
+      if (fin > 0.25 && !finaleFx) { finaleFx = true; const r2 = device.getBoundingClientRect(); Fx.burst(ocx, ocy - oh * 0.2); Music.chimeOnce(); }
+      if (fin < 0.05) finaleFx = false;
+      // platter & floor shadow
+      const pw = ow * 1.5, ph = pw * 0.3;
+      platter.style.width = pw + 'px'; platter.style.height = ph + 'px';
+      platter.style.transform = `translate3d(${(px - pw / 2).toFixed(1)}px,${(lerp(H + ph, py + oh * 0.9 * 0.42, m) - ph / 2).toFixed(1)}px,0)`;
+      platter.style.opacity = seg(P4, 0.15, 0.3).toFixed(3);
+      shadow.style.width = ow * 1.1 + 'px'; shadow.style.height = ow * 0.22 + 'px';
+      shadow.style.transform = `translate3d(${(ocx - ow * 0.55).toFixed(1)}px,${(ocy + oh * 0.43).toFixed(1)}px,0)`;
+      shadow.style.opacity = (1 - m).toFixed(3);
+      // ingredients canvas follows the object
+      cv.style.width = ow * 2.2 + 'px'; cv.style.height = oh * 3.6 + 'px';
+      cv.style.left = -ow * 0.6 + 'px'; cv.style.top = -oh * 2.6 + 'px';
+      drawParts(dt, ow, oh);
+      $('#ssChat').classList.toggle('light', root.dataset.tone === 'c2' || root.dataset.tone === 'dark');
+      $('#ssSwipe').classList.toggle('show', introDone && s < 10 && state === 3);
+    }
+
+    function restart() {
+      state = 3; Q1 = 0; Q2 = 0; P3 = 0; P4 = 0; anim = null; introT = 0; introDone = false; lidO = 0; parts = []; finaleFx = false; streamA = 0;
+      if (lenis) { lenis.scrollTo(0, { immediate: true, force: true }); lenis.stop(); } else scroller.scrollTop = 0;
+      scroller.classList.add('locked');
+    }
+    function start() {
+      setup();
+      root.hidden = false; active = true; document.body.classList.add('ss-on');
+      measure(); renderText();
+      if (!lenis && window.Lenis) {
+        lenis = new window.Lenis({ wrapper: scroller, content: spacer, duration: 1.25, easing: (t2) => Math.min(1, 1.001 - Math.pow(2, -10 * t2)), smoothWheel: true, wheelMultiplier: 1, autoRaf: false });
+      }
+      restart();
+      last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      active = false; cancelAnimationFrame(raf); raf = 0; root.hidden = true; document.body.classList.remove('ss-on');
+      closeSheet(true); closeMenu();
+      if (lenis) { lenis.destroy(); lenis = null; }
+    }
+    new ResizeObserver(() => { if (active) measure(); }).observe(device);
+    return { start, stop, renderText, restart, get active() { return active; }, get key() { return key; } };
+  })();
+
+  function syncStory() {
+    if (isStory()) {
+      opened = true; document.body.classList.add('opened'); intro.hidden = true;
+      if (!SS.active || SS.key !== cfg.template) SS.start(); else SS.renderText();
+      $('[data-ss-act="designs"]').hidden = isGuest;
+      $('#ssCustomize span').textContent = isGuest ? 'Use This Design' : 'Customize';
+    } else if (SS.active) SS.stop();
   }
 
   // ---------------------------------------------------------

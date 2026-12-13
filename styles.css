@@ -1539,3 +1539,341 @@ body[data-template="riad"] .rsvp .form { padding: 22px 18px 26px; background: ur
 /* fixes */
 #cd .u b span { font-size: inherit; letter-spacing: 0; text-transform: none; color: inherit; margin: 0; font-family: inherit; }
 #bookCount { direction: ltr; unicode-bidi: isolate; }
+
+/* =========================================================
+   Persian (فارسی) — Nastaliq for headings & names, Vazirmatn for UI text
+   ========================================================= */
+html[lang="fa"] {
+  --font-display: "Noto Nastaliq Urdu", "Vazirmatn", serif;
+  --font-script: "Noto Nastaliq Urdu", "Vazirmatn", serif;
+  --font-body: "Vazirmatn", "Noto Nastaliq Urdu", system-ui, sans-serif;
+}
+html[lang="fa"] body, html[lang="fa"] .btn, html[lang="fa"] .f input, html[lang="fa"] .f textarea, html[lang="fa"] .f select { font-family: var(--font-body); }
+html[lang="fa"] :is(.display, .name, .rh-name, .ah-name, .lt-names, .lt-blessing, .lt-welcome, .env-names, .env-letter-names, .intro-names, .foot-names,
+  .fc-names, .fc-secret, .dress-style, .dress-card h3, .dress-tabs button, .venue-name, .tl-arch-date, .tl-body h3, .tl-day, .sc-secret, .welcome,
+  .together, .parent, .cd-done, .rh-date, .ah-date, .ss-h1, .ss-card-names) {
+  font-family: "Noto Nastaliq Urdu", serif !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+html[lang="fa"] :is(.kicker, .ah-kicker, .fc-k, .tl-time, .ah-venue, .lt-venue, .lt-when, .hero-meta, .u span, .f > span, legend, .env-to, .env-hint, .fc-day, .fc-time, .ss-kicker, .ss-nav a) {
+  font-family: "Vazirmatn", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+html[lang="fa"] .page { line-height: 1.9; }
+html[lang="fa"] .display { line-height: 1.9; font-size: clamp(1.7rem, 9cqw, 2.3rem); }
+html[lang="fa"] .name, html[lang="fa"] .rh-name, html[lang="fa"] .ah-name { line-height: 2; font-size: clamp(2rem, 11cqw, 3rem); }
+html[lang="fa"] .lt-names, html[lang="fa"] .foot-names { line-height: 2.1; font-size: 2rem; }
+html[lang="fa"] .tl-body h3 { line-height: 1.9; font-size: 1.15rem; }
+html[lang="fa"] .welcome, html[lang="fa"] .lt-welcome { line-height: 2.2; font-size: 1.05rem; }
+html[lang="fa"] .u b { font-family: "Vazirmatn", sans-serif !important; font-weight: 300; }
+
+/* =========================================================
+   KEEPSAKE STORIES — Solène · Vespera · Verbena · Cedar
+   ========================================================= */
+body.ss-on .topbar, body.ss-on .progress, body.ss-on .story, body.ss-on .intro, body.ss-on .side-dots, body.ss-on .book-nav { display: none !important; }
+body.ss-on .fab { display: none; }
+.ss { position: absolute; inset: 0; z-index: 3; overflow: hidden; font-family: var(--ssb); color: var(--t1);
+  --ssd: "Cormorant Garamond", Georgia, serif; --ssb: "Plus Jakarta Sans", "Jost", system-ui, sans-serif; }
+.ss[data-tpl="solene"] {
+  --b1: radial-gradient(70% 70% at 42% 48%, #FBF6EF 0%, #F4ECE1 55%, #E7D9C6 100%);
+  --b2: radial-gradient(70% 70% at 42% 52%, #9B4333 0%, #8B3A2B 55%, #732E21 100%);
+  --b3: radial-gradient(70% 70% at 42% 48%, #FDF9F3 0%, #F9F4EC 55%, #ECE1D0 100%);
+  --b4: radial-gradient(75% 75% at 40% 55%, #261613 0%, #150C0A 60%, #0C0605 100%);
+  --t1: #1D1512; --t2: #F7EFE5; --t3: #1D1512; --t4: #F7EFE5; --fillbg: #8B3A2B; --filltx: #F9F2EA;
+  --n1: #F4ECE1; --n3: #F9F4EC; --nd: #150C0A; --nt: #1D1512; --ntd: #F7EFE5; --gold: #d8b36a;
+}
+.ss[data-tpl="vespera"] {
+  --ssd: "Bodoni Moda", "Didot", Georgia, serif; --ssb: "Manrope", "Jost", system-ui, sans-serif;
+  --b1: linear-gradient(rgba(10, 8, 7, .5), rgba(10, 8, 7, .72)), url("assets/story/marble-black.webp") center / cover;
+  --b2: linear-gradient(rgba(10, 22, 52, .3), rgba(10, 22, 52, .62)), url("assets/story/ink-cobalt.webp") center / cover;
+  --b3: radial-gradient(70% 70% at 45% 45%, #fbf8f1 0%, #f3ede1 60%, #e3d9c5 100%);
+  --b4: radial-gradient(75% 75% at 45% 50%, #1d1913 0%, #0b0907 60%, #040302 100%);
+  --t1: #f1e6cf; --t2: #f4ecdb; --t3: #15120f; --t4: #f3e6c8; --fillbg: #b48a3c; --filltx: #0b0907;
+  --n1: #0e0c0a; --n3: #f6f1e7; --nd: #0b0907; --nt: #f1e6cf; --ntd: #f1e6cf; --nt3: #15120f; --gold: #e2c27a;
+}
+.ss[data-tpl="verbena"] {
+  --ssd: "Fraunces", Georgia, serif; --ssb: "DM Sans", "Jost", system-ui, sans-serif;
+  --b1: linear-gradient(rgba(250, 240, 222, .35), rgba(240, 226, 200, .5)), url("assets/story/stone-cream.webp") center / cover;
+  --b2: radial-gradient(70% 70% at 45% 50%, #f6db7d 0%, #e9bf4a 55%, #cf9a2a 100%);
+  --b3: radial-gradient(70% 70% at 45% 45%, #f2f3e6 0%, #e4e7d0 60%, #cdd2b0 100%);
+  --b4: radial-gradient(75% 75% at 45% 55%, #8a4126 0%, #5a2717 60%, #34150b 100%);
+  --t1: #3b2a1f; --t2: #3a2a12; --t3: #2f3a22; --t4: #fbe9d6; --fillbg: #b4572e; --filltx: #fff5e6;
+  --n1: #f1e6d0; --n3: #eef0e2; --nd: #4a1f12; --nt: #3b2a1f; --ntd: #fbe9d6; --gold: #f2cf63;
+}
+.ss[data-tpl="cedar"] {
+  --ssd: "DM Serif Display", Georgia, serif; --ssb: "Work Sans", "Jost", system-ui, sans-serif;
+  --b1: radial-gradient(70% 70% at 45% 48%, #f4ecdd 0%, #e9dcc5 60%, #d6c3a2 100%);
+  --b2: radial-gradient(70% 70% at 45% 50%, #4d6a45 0%, #344d30 60%, #22341f 100%);
+  --b3: radial-gradient(70% 70% at 45% 45%, #f8f2e6 0%, #efe4d0 60%, #dfceb1 100%);
+  --b4: radial-gradient(75% 75% at 45% 55%, #45301d 0%, #22160c 60%, #110a05 100%);
+  --t1: #2e2117; --t2: #f2ead8; --t3: #2e2117; --t4: #f2e3c8; --fillbg: #7a4a22; --filltx: #fbf3e4;
+  --n1: #efe5d4; --n3: #f6efe2; --nd: #1a110a; --nt: #2e2117; --ntd: #f2e3c8; --gold: #e0b878;
+}
+
+.ss-bgs, .ss-texts, .ss-stage { position: absolute; inset: 0; pointer-events: none; }
+.ss-bg, .ss-t { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+#ssB1 { background: var(--b1); } #ssB2 { background: var(--b2); } #ssB3 { background: var(--b3); } #ssB4 { background: var(--b4); }
+.ss-scroller { position: absolute; inset: 0; z-index: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.ss-scroller::-webkit-scrollbar { display: none; }
+.ss-scroller.locked { overflow: hidden; }
+.ss-spacer { width: 1px; }
+.ss-scroller.lenis.lenis-stopped { overflow: hidden; }
+.ss-scroller.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.ss-stage { z-index: 2; }
+.ss-texts { z-index: 3; }
+
+/* object */
+.ss-obj { position: absolute; left: 0; top: 0; transform-origin: 50% 60%; will-change: transform; }
+.ss-part { position: absolute; inset: 0; will-change: transform; }
+.ss-part img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.ss-mouth { position: absolute; inset: 0; z-index: 1; opacity: 0;
+  background: radial-gradient(70% 120% at 50% 0%, #4a3527 0%, #1d130d 45%, #070403 100%); }
+.ss-fill { position: absolute; inset: 0; opacity: 0; mix-blend-mode: normal; }
+.ss-mouth::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 55%); }
+.ss-card { position: absolute; z-index: 2; left: 50%; top: var(--card-y, 40%); width: 76%; aspect-ratio: 3 / 2; opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6% 8%; text-align: center;
+  background: url("assets/tpl/paper-cream.webp") center / 300px, #fbf7ef; color: #2b211a; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(150, 120, 70, .35) inset, 0 0 0 5px #fbf7ef inset, 0 0 0 6px rgba(180, 140, 70, .45) inset, 0 18px 40px -12px rgba(0, 0, 0, .55), 0 0 60px 10px color-mix(in srgb, var(--gold) 45%, transparent); }
+.ss-card p { margin: 0; }
+.ss-card-k { font-size: 7px; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
+.ss-card-names { font-family: var(--ssd); font-size: 21px; line-height: 1.15; }
+.ss-card-date { font-size: 8px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.ss-fx { position: absolute; z-index: 3; pointer-events: none; }
+.ss-body { z-index: 4; }
+.ss-lid { z-index: 5; transform-origin: 50% 0; }
+.ss-platter { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; will-change: transform;
+  background-size: cover; background-position: center;
+  box-shadow: 0 26px 40px -18px rgba(0, 0, 0, .55), inset 0 -8px 16px rgba(0, 0, 0, .3), inset 0 6px 10px rgba(255, 255, 255, .25); }
+.ss-platter::after { content: ""; position: absolute; inset: 9% 7%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, .22), rgba(0, 0, 0, .12)); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .25); }
+.ss-shadow { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 15, 5, .34), rgba(30, 15, 5, 0)); filter: blur(4px); }
+.ss-beams { position: absolute; left: 0; top: 0; width: 170%; aspect-ratio: 1; opacity: 0; mix-blend-mode: screen; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--gold) 70%, transparent) 0 2.5deg, transparent 2.5deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 20%, transparent 52%); mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 20%, transparent 52%); }
+
+/* text panels */
+#ssT1 { color: var(--t1); } #ssT2 { color: var(--t2); } #ssT3 { color: var(--t3); } #ssT4 { color: var(--t4); }
+.ss-h1 { position: absolute; top: max(84px, 11.5%); inset-inline: 22px; margin: 0;
+  font-family: var(--ssd); font-weight: 400; font-size: clamp(36px, 11.2cqw, 60px); line-height: 1.06; letter-spacing: -.008em; text-transform: uppercase; }
+.ss[data-tpl="vespera"] .ss-h1 { letter-spacing: .02em; font-weight: 400; }
+.ss[data-tpl="verbena"] .ss-h1 { text-transform: none; font-style: italic; font-size: clamp(40px, 12.5cqw, 66px); line-height: 1; }
+.ss[data-tpl="cedar"] .ss-h1 { text-transform: none; font-size: clamp(40px, 12.4cqw, 64px); line-height: 1; }
+.ss-h1.is-arabic { text-transform: none; font-family: "Amiri", "Aref Ruqaa", serif; line-height: 1.5; font-style: normal; }
+html[lang="ur"] .ss-h1 { font-family: "Noto Nastaliq Urdu", serif; line-height: 1.9; }
+.ss-g { position: absolute; inset: 0; }
+.ss-h5 { transition: none; }
+.ss-copy { position: absolute; inset-inline: 22px; padding-inline-end: 58px; bottom: 9.5%; pointer-events: auto; }
+.ss-copy p { margin: 0; font-size: 14.5px; line-height: 1.62; white-space: pre-line; max-width: 34ch; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.ss-btn { margin-top: 22px; height: 48px; padding: 0 28px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit;
+  font: 600 12.5px/1 var(--ssb); letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+.ss-btn:active { transform: scale(.97); }
+#ssT1 .ss-btn:hover { background: var(--t1); color: var(--n1); }
+#ssT2 .ss-btn:hover { background: var(--t2); color: #000; }
+#ssT4 .ss-btn:hover { background: var(--t4); color: var(--nd); }
+.ss-btn.fill { background: var(--fillbg); border-color: var(--fillbg); color: var(--filltx); }
+.ss-btn.fill:hover { background: color-mix(in srgb, var(--fillbg) 82%, #000); }
+html[lang="fa"] .ss-btn, html[lang="ar"] .ss-btn, html[lang="ur"] .ss-btn { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.ss-dash { position: absolute; left: 50%; bottom: 4.2%; transform: translateX(-50%); display: flex; gap: 12px; }
+.ss-dash i { width: 24px; height: 2px; background: currentColor; opacity: .25; transition: opacity .3s; }
+.ss-dash[data-on="1"] i:nth-child(1), .ss-dash[data-on="2"] i:nth-child(2), .ss-dash[data-on="3"] i:nth-child(3),
+.ss-dash[data-on="4"] i:nth-child(4), .ss-dash[data-on="5"] i:nth-child(5) { opacity: 1; }
+
+/* nav */
+.ss-nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+  background: var(--n1); color: var(--nt); font-family: var(--ssb); }
+.ss-nav[data-tone="c3"] { background: var(--n3); color: var(--nt3, var(--nt)); }
+.ss-nav[data-tone="dark"] { background: var(--nd); color: var(--ntd); }
+.ss-ico { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+.ss-ico svg { width: 20px; height: 20px; }
+.ss-icons { display: flex; }
+.ss-brand { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; white-space: nowrap; }
+.ss-brand-n { font-family: var(--ssd); font-size: clamp(18px, 5.4cqw, 24px); line-height: 1; letter-spacing: -.005em; text-transform: uppercase; }
+.ss-brand-n.is-arabic { text-transform: none; font-family: "Amiri", serif; }
+html[lang="fa"] .ss-brand-n, html[lang="ur"] .ss-brand-n { font-family: "Noto Nastaliq Urdu", serif; line-height: 1.5; font-size: 17px; }
+.ss-brand-s { margin-top: 6px; font-size: 8.5px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; opacity: .9; }
+html[lang="fa"] .ss-brand-s, html[lang="ar"] .ss-brand-s, html[lang="ur"] .ss-brand-s { letter-spacing: 0; font-size: 10px; margin-top: 2px; }
+.ss-rule { position: absolute; left: 12px; right: 12px; top: 62px; height: 1px; background: currentColor; opacity: .28; }
+
+.ss-chev { position: absolute; z-index: 4; inset-inline-end: 10px; top: calc(50% - 24px); width: 32px; height: 48px; border: 0; background: none; color: var(--t1); display: grid; place-items: center; cursor: pointer; }
+.ss-chev svg { width: 13px; height: 28px; transform: rotate(90deg); }
+.ss[data-tone="c2"] .ss-chev { color: var(--t2); } .ss[data-tone="c3"] .ss-chev { color: var(--t3); } .ss[data-tone="dark"] .ss-chev { color: var(--t4); }
+.ss-chat { position: absolute; z-index: 4; inset-inline-end: 14px; bottom: 3.4%; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--t1); color: var(--n1); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45); transition: background .4s, color .4s, transform .25s; }
+.ss-chat:active { transform: scale(.93); }
+.ss-chat svg { width: 22px; height: 22px; }
+.ss-chat .dots { fill: currentColor; }
+.ss-chat.light { background: var(--t4); color: var(--nd); }
+.ss-swipe { position: absolute; z-index: 4; left: 50%; bottom: calc(4.2% + 18px); transform: translate(-50%, 8px); margin: 0; opacity: 0; transition: opacity .6s, transform .6s; pointer-events: none;
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--t1); }
+.ss-swipe.show { opacity: .6; transform: translate(-50%, 0); animation: hintBob 2.4s ease-in-out infinite 1s; }
+html[lang="fa"] .ss-swipe, html[lang="ar"] .ss-swipe, html[lang="ur"] .ss-swipe { letter-spacing: 0; font-size: 12px; }
+
+/* menu */
+.ss-menu { position: absolute; z-index: 9; inset: 64px 0 0; background: color-mix(in srgb, var(--nd) 30%, transparent); opacity: 0; transition: opacity .35s ease; }
+.ss-menu.show { opacity: 1; }
+.ss-menu-in { background: var(--n1); color: var(--nt); padding: 10px 22px 24px; transform: translateY(-12px); transition: transform .45s var(--ease); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .5); }
+.ss-menu.show .ss-menu-in { transform: none; }
+.ss[data-tpl="vespera"] .ss-menu-in { background: #12100d; color: #f1e6cf; }
+.ss-links { display: grid; }
+.ss-links button { text-align: start; padding: 12px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); background: none; color: inherit; font: 400 22px/1.2 var(--ssd); cursor: pointer; }
+html[lang="fa"] .ss-links button, html[lang="ur"] .ss-links button { font-family: "Noto Nastaliq Urdu", serif; font-size: 18px; line-height: 2; }
+.ss-menu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.ss-ml { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; margin-inline-end: 4px; }
+.ss-pill { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: transparent; color: inherit; font: 500 13px var(--ssb); cursor: pointer; }
+.ss-pill[aria-pressed="true"] { background: currentColor; }
+.ss-pill[aria-pressed="true"] { color: var(--n1); background: var(--nt); }
+.ss[data-tpl="vespera"] .ss-pill[aria-pressed="true"] { color: #12100d; background: #f1e6cf; }
+
+/* sheets (RSVP, schedule, venue …) */
+.ss-sheet { position: absolute; inset: 0; z-index: 10; }
+.ss-sh-scrim { position: absolute; inset: 0; background: rgba(15, 8, 5, .42); opacity: 0; transition: opacity .38s ease; }
+.ss-sh-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); border-radius: 24px 24px 0 0; transform: translateY(104%); transition: transform .48s cubic-bezier(.2, .8, .2, 1);
+  box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, .55); font-family: var(--font-body); }
+.ss-sheet.show .ss-sh-scrim { opacity: 1; }
+.ss-sheet.show .ss-sh-panel { transform: none; }
+.ss-sh-grab { width: 42px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 20%, transparent); margin: 10px auto 0; flex: none; }
+.ss-sh-close { position: absolute; top: 10px; inset-inline-end: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ss-sh-body { overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
+.ss-sh-body > .page { min-height: 0; padding: 26px 22px 40px; background-color: transparent; scroll-snap-align: none; }
+.ss-sh-body .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+.ss-sh-body .page.letter .lt-bismillah { display: none; }
+.ss-sh-body .page.letter .lt-sprig { display: none; }
+body.ss-on .ss-sh-body .display { font-family: var(--ssd, var(--font-display)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-swipe.show { animation: none; }
+  .ss-sh-panel, .ss-menu-in, .ss-menu { transition-duration: .01s; }
+}
+
+/* =========================================================
+   GOLESTAN — Persian garden · tiled doors · stacking cards
+   ========================================================= */
+body[data-template="golestan"] {
+  --font-display: "Marcellus", "Cormorant Garamond", "Amiri", Georgia, serif;
+  --lapis: #1f3a6b; --turq: #2a9a9e; --saffron: #c9962f; --pom: #a8323a;
+  --ogee: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V52C0 32 14 22 30 16C40 12 47 6 50 0C53 6 60 12 70 16C86 22 100 32 100 52V140Z'/%3E%3C/svg%3E");
+}
+body[data-template="golestan"] .progress { display: none; }
+body[data-template="golestan"] .story { scroll-snap-type: none; }
+/* stacking cards: every section is a card that slides over the one before */
+body[data-template="golestan"] .page {
+  position: sticky; top: 0; scroll-snap-align: none;
+  background: url("assets/tpl/paper-cream.webp") 0 0 / 460px, #f7f1e3;
+  border-radius: 26px 26px 0 0; padding-top: 70px;
+  box-shadow: 0 -18px 40px -16px rgba(18, 30, 60, .45);
+}
+body[data-template="golestan"] .page::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 26px 26px 0 0;
+  background: url("assets/golestan/kashi.webp") center / 120px auto repeat-x; opacity: .95;
+}
+body[data-template="golestan"] .page:first-of-type { border-radius: 0; box-shadow: none; }
+body[data-template="golestan"] .page:first-of-type::before { display: none; }
+body[data-template="golestan"] .page:nth-of-type(even) { background: url("assets/tpl/paper-cream.webp") 0 0 / 460px, #f1e8d4; }
+body[data-template="golestan"] .kicker { color: var(--turq); letter-spacing: .28em; }
+body[data-template="golestan"] .display { font-family: var(--font-display); font-style: normal; color: var(--lapis); letter-spacing: .02em; }
+body[data-template="golestan"] .chip { border-color: rgba(201, 150, 47, .5); }
+body[data-template="golestan"] .langs button[aria-pressed="true"] { background: var(--lapis); color: #f7f1e3; }
+body[data-template="golestan"] .fab { background: linear-gradient(135deg, #1f3a6b, #12264a); border-color: rgba(201, 150, 47, .55); }
+body[data-template="golestan"] .btn:not(.ghost) { background: var(--lapis); border-color: var(--lapis); color: #f7e7bd; }
+/* reveals: calligraphic sweep from the right */
+body[data-template="golestan"] .rv { transform: none; }
+body[data-template="golestan"] .rv:not(.orn):not(.scratch) { opacity: 0; -webkit-mask: linear-gradient(270deg, #000 45%, transparent 55%) 0 0 / 260% 100% no-repeat; mask: linear-gradient(270deg, #000 45%, transparent 55%) 0 0 / 260% 100% no-repeat;
+  transition: opacity .5s ease, -webkit-mask-position 1.6s cubic-bezier(.3, .7, .2, 1), mask-position 1.6s cubic-bezier(.3, .7, .2, 1); transition-delay: calc(var(--d, 0) * 130ms); }
+body[data-template="golestan"].opened .page.in .rv:not(.orn):not(.scratch) { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+
+/* intro: two tiled doors swing open onto light */
+.intro[data-style="doors"] { background: radial-gradient(circle at 50% 45%, #fff6dc 0, #f3d79a 35%, #b9842c 75%, #6d4a17 100%); perspective: 1400px; transition: opacity .8s ease 1.35s; }
+.intro[data-style="doors"] .env { display: none; }
+.intro[data-style="doors"] .curtain {
+  width: 50.2%; background: url("assets/golestan/tilework.webp") center / 300% auto, #1f3a6b; box-shadow: inset 0 0 0 10px #1a2f55, inset 0 0 0 12px #c9962f, inset 0 0 60px rgba(0, 0, 0, .45);
+  transition: transform 1.6s cubic-bezier(.65, 0, .25, 1) .15s; backface-visibility: hidden;
+}
+.intro[data-style="doors"] .curtain.l { transform-origin: 0 50%; border-radius: 0; }
+.intro[data-style="doors"] .curtain.r { transform-origin: 100% 50%; }
+.intro[data-style="doors"] .curtain::after { content: ""; position: absolute; top: 50%; width: 10px; height: 46px; margin-top: -23px; border-radius: 6px; background: linear-gradient(#f6dd95, #a77a22); box-shadow: 0 2px 4px rgba(0, 0, 0, .5); }
+.intro[data-style="doors"] .curtain.l::after { right: 14px; } .intro[data-style="doors"] .curtain.r::after { left: 14px; }
+.intro[data-style="doors"].opening .curtain.l { transform: rotateY(-105deg); }
+.intro[data-style="doors"].opening .curtain.r { transform: rotateY(105deg); }
+.intro[data-style="doors"] .crest { background: url("assets/tpl/paper-cream.webp") center / 400px, #f7f1e3; border-radius: 0; padding: 40px 22px 26px; width: min(76%, 300px);
+  -webkit-mask: var(--ogee) center / 100% 100%; mask: var(--ogee) center / 100% 100%; box-shadow: none; }
+.intro[data-style="doors"] .seal { position: relative; inset: auto; transform: none; margin: 0 auto 6px; animation: none; width: 120px; height: 74px; background: url("assets/golestan/pomegranate.webp") center / contain no-repeat; }
+.intro[data-style="doors"] .seal svg { display: none; }
+.intro[data-style="doors"] .intro-names { font-family: var(--font-display); color: #1f3a6b; font-size: 1.9rem; }
+.intro[data-style="doors"] .open-btn { background: #1f3a6b; border-color: #1f3a6b; color: #f7e7bd; }
+.intro[data-style="doors"] .crest { animation: crestIn 1.1s var(--ease) both .2s; }
+.intro[data-style="doors"].opening .crest { opacity: 0; transform: scale(.94); }
+
+/* hero: garden pool inside a tiled ogee arch */
+.golestan-hero { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
+.golestan-hero p { margin: 0; }
+.gh-poem { font-family: "Noto Nastaliq Urdu", "Amiri", serif; font-size: 1.02rem; line-height: 2.3; color: var(--lapis); }
+.gh-poet { font-family: "Noto Nastaliq Urdu", serif; font-size: .8rem; color: var(--saffron); margin-bottom: 10px !important; }
+.gh-arch { position: relative; width: min(66%, 270px); aspect-ratio: 100 / 140; margin: 4px 0 16px; }
+.gh-frame { position: absolute; inset: 0; background: url("assets/golestan/kashi.webp") center / 140px auto; -webkit-mask: var(--ogee) center / 100% 100%; mask: var(--ogee) center / 100% 100%; }
+.gh-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(201, 150, 47, .2), rgba(31, 58, 107, .25)); }
+.gh-photo { position: absolute; inset: 11px; -webkit-mask: var(--ogee) center / 100% 100%; mask: var(--ogee) center / 100% 100%; background: #1f3a6b; box-shadow: inset 0 0 0 2px #c9962f; }
+.gh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform: scale(1.15); transition: transform 7s cubic-bezier(.2, .7, .2, 1); }
+body.opened .page.in .gh-photo img { transform: scale(1); }
+.gh-pom { position: absolute; width: 58%; right: -26%; bottom: -6%; transform: rotate(-12deg); filter: drop-shadow(0 8px 10px rgba(80, 20, 20, .3)); }
+#device[dir="rtl"] .gh-pom { right: auto; left: -26%; transform: scaleX(-1) rotate(-12deg); }
+.gh-together { font-family: var(--font-display); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--turq); }
+.gh-names { display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); font-size: clamp(2.1rem, 11cqw, 2.9rem); line-height: 1.15; color: var(--lapis); margin: 4px 0 !important; }
+.gh-names .is-arabic { font-family: "Noto Nastaliq Urdu", "Amiri", serif; line-height: 1.9; }
+.gh-amp { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: .6em; color: var(--saffron); }
+.gh-date { font-size: .9rem; color: var(--ink); }
+.gh-venue { margin-top: 4px !important; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+body[data-template="golestan"] #s-hero.page { padding: 64px 22px 50px; justify-content: flex-start; }
+
+/* letter: tile medallion header */
+body[data-template="golestan"] .lt-arch { padding: 26px 18px 30px; border: 1px solid rgba(201, 150, 47, .55); outline: 6px solid rgba(31, 58, 107, .08); outline-offset: 4px; background: rgba(255, 252, 244, .6); }
+body[data-template="golestan"] .lt-sprig { display: none; }
+body[data-template="golestan"] .lt-bismillah { color: var(--lapis); font-family: "Noto Nastaliq Urdu", "Aref Ruqaa", serif; line-height: 2.2; }
+body[data-template="golestan"] .lt-names { color: var(--lapis); font-family: var(--font-display); }
+
+/* save the date: scratch foil inside an ogee */
+body[data-template="golestan"] .scratch { border-radius: 0; aspect-ratio: 100 / 120; max-width: 280px; -webkit-mask: var(--ogee) center / 100% 100%; mask: var(--ogee) center / 100% 100%; box-shadow: none; border: 0; }
+body[data-template="golestan"] .scratch-under { padding-top: 60px; background: radial-gradient(circle at 50% 60%, #fffaf0, #f2e6cb); }
+
+/* countdown: numbers set in eight-point stars */
+body[data-template="golestan"] .cd { grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 280px; }
+body[data-template="golestan"] .u { aspect-ratio: 1; border: 0; border-radius: 0; padding: 0; justify-content: center; position: relative; background: none; }
+body[data-template="golestan"] .u::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(50% 0, 63% 19%, 85% 15%, 81% 37%, 100% 50%, 81% 63%, 85% 85%, 63% 81%, 50% 100%, 37% 81%, 15% 85%, 19% 63%, 0 50%, 19% 37%, 15% 15%, 37% 19%);
+  background: url("assets/golestan/ceiling.webp") center / 260% auto; box-shadow: inset 0 0 0 3px #c9962f; }
+body[data-template="golestan"] .u::after { content: ""; position: absolute; inset: 18%; z-index: -1; border-radius: 50%; background: rgba(247, 241, 227, .93); box-shadow: 0 0 0 2px #c9962f; }
+body[data-template="golestan"] .u b { color: var(--lapis); font-size: 1.9rem; }
+body[data-template="golestan"] .u span { color: var(--turq); font-size: .55rem; }
+body[data-template="golestan"].opened .page.in .u::before { animation: starSpin 40s linear infinite; }
+@keyframes starSpin { to { transform: rotate(360deg); } }
+
+/* schedule: tile diamonds along a turquoise line */
+body[data-template="golestan"] .tl::before { background: linear-gradient(var(--turq), var(--saffron)); width: 2px; }
+body[data-template="golestan"] .tl-dot { width: 14px; height: 14px; border-radius: 2px; transform: rotate(45deg); background: url("assets/golestan/kashi.webp") center / 60px; border: 1.5px solid #c9962f; box-shadow: 0 0 0 4px var(--paper2); }
+body[data-template="golestan"] .tl-time { color: var(--lapis); }
+body[data-template="golestan"] .tl-body h3 { color: var(--lapis); }
+body[data-template="golestan"] .tl-day { color: var(--turq); }
+
+/* venue & dress: arches and tile swatches */
+body[data-template="golestan"] .venue-photo { border-radius: 0; aspect-ratio: 100 / 120; width: 74%; -webkit-mask: var(--ogee) center / 100% 100%; mask: var(--ogee) center / 100% 100%; box-shadow: none; }
+body[data-template="golestan"] .map { border-radius: 18px; box-shadow: 0 0 0 3px #f7f1e3, 0 0 0 5px #c9962f; }
+body[data-template="golestan"] .venue-name { color: var(--lapis); }
+body[data-template="golestan"] .dress-card { border-radius: 120px 120px 14px 14px; border-color: rgba(201, 150, 47, .5); }
+body[data-template="golestan"] .sw-dot { border-radius: 4px; transform: rotate(45deg) scale(.3); width: 40px; height: 40px; margin: 6px; box-shadow: 0 0 0 2px #f7f1e3, 0 0 0 3.5px #c9962f, 0 8px 14px -8px rgba(0, 0, 0, .5); }
+body[data-template="golestan"].opened .page.in .sw-dot { transform: rotate(45deg); }
+body[data-template="golestan"] .rsvp .form { padding: 22px 18px; background: rgba(255, 252, 244, .7); border: 1px solid rgba(201, 150, 47, .5); position: relative; }
+body[data-template="golestan"] .rsvp .form::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: url("assets/golestan/kashi.webp") center / 90px auto repeat-x; }
+html[lang="fa"] body[data-template="golestan"] .gh-names { font-family: "Noto Nastaliq Urdu", serif; line-height: 2; }
+html[lang="fa"] body[data-template="golestan"] .gh-together, html[lang="fa"] body[data-template="golestan"] .gh-venue { letter-spacing: 0; text-transform: none; font-family: "Vazirmatn", sans-serif; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-template="golestan"] .rv:not(.orn):not(.scratch) { -webkit-mask: none; mask: none; transition: opacity .4s; }
+  .intro[data-style="doors"] .curtain { transition-duration: .3s; }
+  body[data-template="golestan"] .u::before { animation: none !important; }
+}
+
+/* design chooser: a smooth horizontal carousel now that there are more designs */
+.ds-cards { display: grid; grid-auto-flow: column; grid-auto-columns: 34%; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ds-cards::-webkit-scrollbar { display: none; }
+.ds-card { scroll-snap-align: start; }
+.tpl-pick { grid-template-columns: repeat(4, 1fr); }
+.intro[data-style="doors"] .seal::before, .intro[data-style="doors"] .seal::after { display: none; }
+html:is([lang="fa"], [lang="ar"], [lang="ur"]) .gh-amp { font-size: 0; }
+html:is([lang="fa"], [lang="ar"], [lang="ur"]) .gh-amp::after { content: "و"; font-size: 1.5rem; font-style: normal; font-family: "Noto Nastaliq Urdu", "Amiri", serif; }
+html[lang="fa"] body[data-template="golestan"] .gh-names { line-height: 1.55; }
