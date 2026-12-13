@@ -383,6 +383,9 @@
     c.lang = LANGS.includes(raw.lang) ? raw.lang : 'en';
     c.rtl = typeof raw.rtl === 'boolean' ? raw.rtl : RTL_LANGS.includes(c.lang);
     if (Array.isArray(raw.langs)) c.langs = LANGS.filter((l) => raw.langs.includes(l));
+    // invitations saved before Persian existed kept the old EN/FR/AR list — add Persian to them
+    if (Array.isArray(raw.langs) && !raw.faAdded && raw.langs.length === 3 && ['en', 'fr', 'ar'].every((l) => raw.langs.includes(l))) c.langs = LANGS.filter((l) => l !== 'ur' && (l === 'fa' || c.langs.includes(l)));
+    c.faAdded = true;
     if (!c.langs.includes(c.lang)) c.langs = LANGS.filter((l) => l === c.lang || c.langs.includes(l));
     for (const k of ['music', 'showArt', 'meal', 'showDress']) if (typeof raw[k] === 'boolean') c[k] = raw[k];
     // Older links (v1) used the curtain by default — upgrade them to the envelope.
