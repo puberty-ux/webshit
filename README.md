@@ -7,10 +7,12 @@ Interactive digital wedding invitations that feel like a luxury mobile story —
 Tap **Designs** (top right) to switch between them with a smooth animated transition:
 
 - **Golestan** — Persian garden: carved tile doors swing open onto an Isfahan reflecting pool inside a tiled pointed arch, a Hafez verse in Nastaliq, sections that stack like cards, a countdown set in eight-point stars, santur-style music and falling pomegranate petals.
-- **Solène** — a scroll story: a couture gift box opens, rose petals and silk ribbons pour in, the lid seals and the box splits open to reveal the invitation card.
-- **Vespera** — the same scroll story in black lacquer, gold leaf and cobalt ink: a night unveiled.
-- **Verbena** — a terracotta urn on warm stone, filled with lemons, figs and rosemary.
-- **Cedar** — a carved cedar chest whose hinged lid opens onto the card.
+- **Solène** — a real 3D blush-linen gift box with a champagne satin bow. Swipe and rose petals and silk curls fall inside; it closes, is set on a travertine platter, then its four walls fold open like a flower and the invitation card rises out to meet you.
+- **Vespera** — a black lacquer box with gold edges and an ivory bow, lined in midnight velvet, filled with ivory blossoms and gold leaf; the lid lifts away on black marble.
+- **Verbena** — a hand-painted terracotta urn with an olive garland, filled with lemons, figs and rosemary; the invitation rises out as a rolled scroll and unrolls in front of you.
+- **Cedar** — a carved cedar chest with brass corners and a velvet-lined, hinged lid, filled with wood shavings and herbs.
+
+The four 3D designs are drawn live with WebGL (no photos): every lid, wall, ribbon and petal moves like the real thing, with soft shadows and lighting. One swipe anywhere on the screen (or a mouse-wheel push, an arrow key, the arrow on the right or the dots at the bottom) moves to the next scene, and swiping down plays it backwards. The object always sits in the space between the headline and the text, on any screen size. Slow phones automatically get a lighter version, and phones without WebGL see a simple card instead.
 - **Atelier** — cream cotton-paper envelope with an ivory wax seal, watercolour greenery and a gold chandelier, a long garden table, a framed countdown and the day's schedule in an olive-green arch.
 - **Riad** — blush envelope with embossed flowers and a gold wax seal, curtains, chandelier, palms and a palace in warm sepia, a Moroccan arch with *Bismillah*, and a French-style RSVP.
 - **Classic** — linen envelope, arched photo with painted greenery and four colour themes.
@@ -52,12 +54,13 @@ Your edits are saved in your browser automatically. Use **Download .json** to ba
 | `index.html` | Page structure: the invitation and the builder |
 | `styles.css` | Themes, layout and animations |
 | `app.js` | Everything interactive: scratch card, countdown, music, RSVP, builder, share links |
+| `assets/story3d.js` | The 3D gift box, lacquer box, urn and cedar chest, their ingredients and the rising card (loaded only for those designs) |
 
 ## Artwork credits
 
-The story objects (gift boxes, urn, cedar chest), fruit, flowers, ribbons, stone and marble textures in `assets/story/`, and the Persian tiles, Isfahan garden and pomegranate in `assets/golestan/`, also come from [Pixabay](https://pixabay.com) under the Pixabay Content License, cut out and colour-matched for VowCraft.
+The 3D boxes, urn and chest are modelled in code, and their linen, lacquer, wood, terracotta and velvet textures are painted in code too. The blossom and rosemary cut-outs and the stone, marble, slate and ink textures in `assets/story/`, and the Persian tiles, Isfahan garden and pomegranate in `assets/golestan/`, come from [Pixabay](https://pixabay.com) under the Pixabay Content License, colour-matched for VowCraft.
 
-Smooth scrolling in the story designs uses [Lenis](https://github.com/darkroomengineering/lenis) 1.1.13 (MIT License), saved in `assets/vendor/`.
+The 3D designs use [three.js](https://threejs.org) r160 (MIT License), saved in `assets/vendor/three/`.
 
 
 The painted artwork in `assets/tpl/` (chandeliers, curtains, palm, eucalyptus and olive branches, gowns, tuxedo, wax seal, palace and table scenes, embossed pattern) comes from [Pixabay](https://pixabay.com) under the free Pixabay Content License, recoloured and given a soft watercolour finish for VowCraft. Paper textures are generated.

@@ -352,54 +352,40 @@
         <div class="ss-bgs" aria-hidden="true">
           <div class="ss-bg" id="ssB1"></div><div class="ss-bg" id="ssB2"></div><div class="ss-bg" id="ssB3"></div><div class="ss-bg" id="ssB4"></div>
         </div>
-        <div class="ss-scroller" id="ssScroller"><div class="ss-spacer" id="ssSpacer"></div></div>
         <div class="ss-stage" aria-hidden="true">
-          <div class="ss-shadow" id="ssShadow"></div>
-          <div class="ss-platter" id="ssPlatter"></div>
           <div class="ss-beams" id="ssBeams"></div>
-          <div class="ss-obj" id="ssObj">
-            <div class="ss-mouth" id="ssMouth"><i class="ss-fill" id="ssFill"></i></div>
-            <div class="ss-card" id="ssCard">
-              <p class="ss-card-k" id="ssCardK"></p>
-              <p class="ss-card-names" id="ssCardNames"></p>
-              <p class="ss-card-date" id="ssCardDate"></p>
-            </div>
-            <canvas class="ss-fx" id="ssFx"></canvas>
-            <div class="ss-part ss-body l" id="ssBodyL"><img alt="" draggable="false"></div>
-            <div class="ss-part ss-body r" id="ssBodyR"><img alt="" draggable="false"></div>
-            <div class="ss-part ss-lid" id="ssLid"><img alt="" draggable="false"></div>
+          <canvas class="ss-3d" id="ss3d"></canvas>
+          <div class="ss-card" id="ssCard">
+            <p class="ss-card-k" id="ssCardK"></p>
+            <p class="ss-card-names" id="ssCardNames"></p>
+            <p class="ss-card-date" id="ssCardDate"></p>
           </div>
+          <div class="ss-load" id="ssLoad"><i></i></div>
         </div>
         <div class="ss-texts">
           <section class="ss-t" id="ssT1">
             <h2 class="ss-h1" id="ssH1"></h2>
             <div class="ss-copy"><p id="ssP1"></p><button class="ss-btn" type="button" data-ss-act="rsvp"><span data-i18n="ssRsvp"></span></button></div>
-            <div class="ss-dash" data-on="1"><i></i><i></i><i></i><i></i><i></i></div>
           </section>
           <section class="ss-t" id="ssT2">
             <h2 class="ss-h1" id="ssH2"></h2>
             <div class="ss-copy"><p id="ssP2"></p><button class="ss-btn" type="button" data-ss-act="program"><span data-i18n="ssSchedule"></span></button></div>
-            <div class="ss-dash" data-on="2"><i></i><i></i><i></i><i></i><i></i></div>
           </section>
           <section class="ss-t" id="ssT3">
             <h2 class="ss-h1" id="ssH3"></h2>
             <div class="ss-copy"><p id="ssP3"></p><button class="ss-btn fill" type="button" data-ss-act="dress"><span data-i18n="ssDress"></span></button></div>
-            <div class="ss-dash" data-on="3"><i></i><i></i><i></i><i></i><i></i></div>
           </section>
           <section class="ss-t dark" id="ssT4">
-            <div class="ss-g" id="ssG4">
-              <h2 class="ss-h1" id="ssH4"></h2>
-              <div class="ss-copy"><p id="ssP4"></p><button class="ss-btn" type="button" data-ss-act="ics"><span data-i18n="ssAddCal"></span></button></div>
-              <div class="ss-dash" data-on="4"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="ss-g" id="ssG5">
-              <h2 class="ss-h1 ss-h5" id="ssH5a"></h2>
-              <h2 class="ss-h1 ss-h5" id="ssH5b"></h2>
-              <div class="ss-copy"><p id="ssP5"></p><button class="ss-btn" type="button" data-ss-act="rsvp"><span data-i18n="ssConfirm"></span></button></div>
-              <div class="ss-dash" data-on="5"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
+            <h2 class="ss-h1" id="ssH4"></h2>
+            <div class="ss-copy"><p id="ssP4"></p><button class="ss-btn" type="button" data-ss-act="ics"><span data-i18n="ssAddCal"></span></button></div>
+          </section>
+          <section class="ss-t dark" id="ssT5">
+            <h2 class="ss-h1 ss-h5" id="ssH5a"></h2>
+            <h2 class="ss-h1 ss-h5" id="ssH5b"></h2>
+            <div class="ss-copy"><p id="ssP5"></p><button class="ss-btn" type="button" data-ss-act="rsvp"><span data-i18n="ssConfirm"></span></button></div>
           </section>
         </div>
+        <div class="ss-dash" id="ssDash" data-on="0"><button type="button" data-go="0"></button><button type="button" data-go="1"></button><button type="button" data-go="2"></button><button type="button" data-go="3"></button><button type="button" data-go="4"></button></div>
         <nav class="ss-nav" id="ssNav">
           <button class="ss-ico ss-burger" type="button" id="ssBurger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
           <div class="ss-brand"><span class="ss-brand-n" id="ssBrand"></span><span class="ss-brand-s" id="ssBrandSub"></span></div>
@@ -734,8 +720,6 @@
     </div>
   </aside>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
-
-  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

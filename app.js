@@ -1201,7 +1201,7 @@
       const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
       let clear = 0, total = 0;
       for (let i = 3; i < data.length; i += 4 * 23) { total++; if (data[i] < 40) clear++; }
-      if (total && clear / total > 0.5) reveal();
+      if (total && clear / total > 0.42) reveal();
     }
     cv.addEventListener('pointerdown', (e) => {
       if (done) return;
@@ -2248,102 +2248,100 @@
       ur: ['پیار سے/تراشا', 'جنگل/کی طرف', 'جڑی بوٹیاں/اور انگارے', 'محبت سے/بند', 'ڈھکن/اٹھائیں', 'ہمارے/ساتھ آئیں'] }
   };
 
-  const ellipsePts = (cx, cy, rx, ry, n = 18) => Array.from({ length: n }, (_, i) => [cx + rx * Math.cos(i / n * 2 * Math.PI), cy + ry * Math.sin(i / n * 2 * Math.PI)]);
-  const SP = (n) => `assets/story/${n}.webp`;
   const STORIES = {
-    solene: { img: SP('solene-box'), ratio: 764 / 900, size: 1,
-      cut: [[0, 31.5], [78, 45.5], [100, 27]], mouth: [[2.5, 31.5], [45, 18.5], [97.5, 27.5], [78, 43.5]], splitX: 44,
-      lift: { y: -0.3, x: 0.2, r: 11 }, finale: 'split', fill: '#7a2537', stream: ['#b4485a', '#7a2537'],
-      sets: [['blossom-blush', 'blossom-blush', 'ribbon-rose'], ['ribbon-champagne', 'foil-0', 'foil-2', 'foil-4']], platter: SP('stone-cream'), fx: 'glitter', music: 'piano',
-      fonts: 'family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600' },
-    vespera: { img: SP('vespera-box'), ratio: 637 / 491, size: 1.12,
-      cut: [[0, 55], [34, 82], [95, 60], [100, 58]], mouth: [[3, 56], [60, 41], [95, 60], [34, 80.5]], splitX: 100,
-      lift: { y: -0.46, x: 0.16, r: 9 }, finale: 'lift', fill: '#b48a3c', stream: null,
-      sets: [['blossom-ivory', 'blossom-ivory', 'foil-1'], ['foil-0', 'foil-1', 'foil-2', 'foil-3', 'foil-5', 'ribbon-champagne']], platter: SP('marble-black'), fx: 'glitter', music: 'pad',
+    solene: { fx: 'glitter', music: 'piano', fontD: 'Cormorant Garamond', fontB: 'Plus Jakarta Sans',
+      fonts: 'family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600' },
+    vespera: { fx: 'glitter', music: 'pad', fontD: 'Bodoni Moda', fontB: 'Manrope',
       fonts: 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600' },
-    verbena: { img: SP('verbena-urn'), ratio: 900 / 874, size: 1,
-      cut: [[0, 8.6], [100, 8.6]], mouth: ellipsePts(50, 8.6, 33, 3.6), splitX: 100,
-      lift: { y: -0.3, x: 0.2, r: 14 }, finale: 'tilt', fill: '#d4a93a', stream: ['#f2cf63', '#c98a1e'],
-      sets: [['lemon', 'fig', 'lemon'], ['rosemary', 'rosemary', 'fig']], platter: SP('slate'), fx: 'leaves', music: 'piano',
+    verbena: { fx: 'glitter', music: 'piano', fontD: 'Fraunces', fontB: 'DM Sans',
       fonts: 'family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;600' },
-    cedar: { img: SP('cedar-box'), ratio: 838 / 615, size: 1.14,
-      cut: [[0, 60], [15, 65.5], [97, 43], [100, 42]], mouth: [[2.5, 58.5], [84, 37], [97, 43], [15, 65]], splitX: 100,
-      lift: { hinge: true, y: -0.06, x: 0, r: 0 }, finale: 'hinge', fill: '#7a4a22', stream: null,
-      sets: [['chip-0', 'chip-1', 'chip-2', 'rosemary'], ['chip-3', 'chip-4', 'chip-5', 'blossom-ivory', 'foil-3']], platter: SP('stone-cream'), fx: 'leaves', music: 'oud',
+    cedar: { fx: 'glitter', music: 'oud', fontD: 'DM Serif Display', fontB: 'Work Sans',
       fonts: 'family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600' }
   };
   const isStory = () => !!STORIES[cfg.template];
 
+  // Five scenes. One swipe (or wheel push, arrow key, chevron or dot) = one scene.
+  // Everything on screen is a pure function of P (0 … 4), so going back simply
+  // plays the same motion in reverse and nothing can get out of step.
   const SS = (() => {
-    const root = $('#ss'), scroller = $('#ssScroller'), spacer = $('#ssSpacer');
-    const obj = $('#ssObj'), lid = $('#ssLid'), bodyL = $('#ssBodyL'), bodyR = $('#ssBodyR');
-    const mouth = $('#ssMouth'), fill = $('#ssFill'), card = $('#ssCard'), platter = $('#ssPlatter'), shadow = $('#ssShadow'), beams = $('#ssBeams');
-    const cv = $('#ssFx'), cx2 = cv.getContext('2d');
-    const T = [1, 2, 3, 4].map((i) => $('#ssT' + i)), B = [1, 2, 3, 4].map((i) => $('#ssB' + i));
-    const g4 = $('#ssG4'), g5 = $('#ssG5'), h5a = $('#ssH5a'), h5b = $('#ssH5b'), nav = $('#ssNav');
-    let lenis = null, raf = 0, active = false, S = null, key = '';
-    let W = 0, H = 0, H2 = 0, NAVH = 64, MAXA = 0;
-    let state = 3, Q1 = 0, Q2 = 0, P3 = 0, P4 = 0, anim = null, lastStep = 0, pending = 0, introT = 0, introDone = false, lidO = 0;
-    let bottomSince = 0, last = 0, parts = [], sprites = {}, spawnAcc = 0, finaleFx = false;
+    const root = $('#ss'), cv = $('#ss3d'), beams = $('#ssBeams'), dash = $('#ssDash');
+    const T = [1, 2, 3, 4, 5].map((i) => $('#ssT' + i)), B = [1, 2, 3, 4].map((i) => $('#ssB' + i));
+    const h5a = $('#ssH5a'), h5b = $('#ssH5b'), nav = $('#ssNav');
+    const N = 5, DUR = [0, 2.3, 2.3, 2.1, 3.3];
+    let R = null, R3 = null, ready = false, raf = 0, active = false, S = null, key = '';
+    let W = 0, H = 0, P = 0, target = 0, I = 0, last = 0, moved = false, finaleFx = false, bands = [];
     const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
     const lerp = (a, b, t) => a + (b - a) * t;
-    const ss = (t) => t * t * (3 - 2 * t);
+    const smooth = (t) => t * t * (3 - 2 * t);
     const eo3 = (t) => 1 - Math.pow(1 - t, 3);
     const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-    // polygon helpers (percent coordinates)
-    const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
-    function clipX(pts, sx, keepLeft) {
-      const out = [];
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i], b = pts[(i + 1) % pts.length];
-        const ina = keepLeft ? a[0] <= sx : a[0] >= sx, inb = keepLeft ? b[0] <= sx : b[0] >= sx;
-        if (ina) out.push(a);
-        if (ina !== inb) { const t2 = (sx - a[0]) / (b[0] - a[0]); out.push([sx, a[1] + (b[1] - a[1]) * t2]); }
-      }
-      return out;
-    }
     function setup() {
       S = STORIES[cfg.template];
       if (key === cfg.template) return;
-      parts = [];
       key = cfg.template;
-      [lid, bodyL, bodyR].forEach((p) => { $('img', p).src = S.img; });
-      const lidPts = [[0, -2], [100, -2], ...S.cut.slice().reverse()];
-      const bodyPts = [...S.cut, [100, 102], [0, 102]];
-      lid.style.clipPath = poly(lidPts);
-      bodyL.style.clipPath = poly(clipX(bodyPts, S.splitX + 0.4, true));
-      bodyR.style.clipPath = S.splitX < 100 ? poly(clipX(bodyPts, S.splitX - 0.4, false)) : 'polygon(0 0,0 0,0 0)';
-      mouth.style.clipPath = poly(S.mouth);
-      const mx = S.mouth.map((p) => p[0]), my = S.mouth.map((p) => p[1]);
-      S.mb = { x0: Math.min(...mx), x1: Math.max(...mx), y0: Math.min(...my), y1: Math.max(...my) };
-      root.style.setProperty('--obj-ratio', S.ratio);
       root.dataset.tpl = key;
-      card.style.setProperty('--card-y', ((S.mb.y0 + S.mb.y1) / 2) + '%');
-      platter.style.backgroundImage = `url("${S.platter}")`;
-      // ingredient sprites
-      new Set(S.sets.flat()).forEach((n) => { if (!sprites[n]) { const im = new Image(); im.src = SP(n); sprites[n] = im; } });
-      // design fonts
       if (!document.querySelector(`link[data-ssf="${key}"]`)) document.head.append(el('link', { rel: 'stylesheet', 'data-ssf': key, href: `https://fonts.googleapis.com/css2?${S.fonts}&display=swap` }));
+      if (R) R.setDesign(key);
+    }
+    function load() {
+      if (R3) return R3;
+      root.classList.add('loading');
+      R3 = import('./assets/story3d.js')
+        .then((m) => m.createStory(cv))
+        .catch((e) => { console.warn('VowCraft: 3D unavailable', e); return null; })
+        .then((r) => {
+          R = r; ready = true; root.classList.remove('loading');
+          if (!R) root.classList.add('no3d');
+          else { R.setDesign(key); measure(); sendCard(); }
+          return R;
+        });
+      return R3;
     }
 
     function measure() {
       const r = device.getBoundingClientRect();
-      W = r.width; H = r.height; H2 = H; NAVH = 64; MAXA = H + H2;
-      spacer.style.height = (MAXA + H) + 'px';
-      [T[1], B[1]].forEach((n) => { n.style.height = H2 + 'px'; });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const ow = objW();
-      cv.width = Math.round(ow * 2.2 * dpr); cv.height = Math.round(ow / S.ratio * 3.6 * dpr);
-      cv._dpr = dpr;
+      W = r.width; H = r.height;
+      bands = T.map((sec, j) => {
+        const hs = j === 4 ? [h5a, h5b] : [$('.ss-h1', sec)];
+        const top = Math.max(...hs.map((h) => h.offsetTop + h.offsetHeight)) + 14;
+        const cp = $('.ss-copy', sec), bottom = cp.offsetTop - 12;
+        return { top, bottom: Math.max(top + 140, bottom) };
+      });
+      if (R) R.resize(W, H, window.devicePixelRatio || 1);
     }
-    const objW = () => Math.min(W * 0.56, H * 0.29) * S.size;
+    function bandAt(p) {
+      const a = clamp(Math.floor(p), 0, N - 1), b = clamp(a + 1, 0, N - 1), f = eio(seg(p - a, 0.15, 0.85));
+      const A = bands[a] || { top: H * 0.24, bottom: H * 0.7 }, Z = bands[b] || A;
+      return { top: lerp(A.top, Z.top, f), bottom: lerp(A.bottom, Z.bottom, f) };
+    }
+
+    function sendCard() {
+      if (!R || !S) return;
+      const rtl = RTL_LANGS.includes(cfg.lang), nA = tx(cfg.nameA) || '', nB = tx(cfg.nameB) || '';
+      const nast = cfg.lang === 'fa' || cfg.lang === 'ur';
+      const arab = ARABIC_RE.test(nA + nB);
+      const fontD = arab ? (nast ? '"Noto Nastaliq Urdu", "Amiri", serif' : '"Amiri", serif') : `"${S.fontD}", Georgia, serif`;
+      const fontB = rtl ? (cfg.lang === 'fa' ? '"Vazirmatn", "Amiri", sans-serif' : '"Amiri", sans-serif') : `"${S.fontB}", system-ui, sans-serif`;
+      const a0 = Array.from(nA.trim())[0] || '', b0 = Array.from(nB.trim())[0] || '';
+      const mono = cfg.monogram || (rtl ? `${a0} و ${b0}` : `${a0} & ${b0}`.toUpperCase());
+      R.setCard({
+        rtl, fontD, fontB, mono, nameA: nA, nameB: nB, amp: rtl ? 'و' : '&', kicker: t('invited'),
+        date: fmtWall(cfg.date, cfg.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+        venue: tx(cfg.venueName) || '',
+        time: fmtWall(cfg.date, cfg.time, { hour: 'numeric', minute: '2-digit' })
+      });
+    }
 
     function renderText() {
       const hs = (STORY_H[key][cfg.lang] || STORY_H[key].en);
-      const put = (n, s) => { n.replaceChildren(...s.split('/').flatMap((ln, i) => (i ? [el('br'), ln] : [ln]))); n.classList.toggle('is-arabic', ARABIC_RE.test(s)); };
+      const put = (n, s) => {
+        n.replaceChildren(...s.split('/').map((ln) => el('span', { class: 'ln', text: ln })));
+        n.classList.toggle('is-arabic', ARABIC_RE.test(s));
+      };
       ['#ssH1', '#ssH2', '#ssH3', '#ssH4'].forEach((id, i) => put($(id), hs[i]));
       put(h5a, hs[4]); put(h5b, hs[5]);
+      T.forEach((sec) => { sec._ln = $$('.ln', sec); });
       const main = cfg.events.filter((e) => (e.date || cfg.date) === cfg.date).slice(0, 3);
       const sched = main.map((e) => `${e.time ? fmtWall(e.date || cfg.date, e.time, { hour: 'numeric', minute: '2-digit' }) + ' · ' : ''}${tx(e.title)}`).join('\n');
       setText($('#ssP1'), cfg.welcome);
@@ -2354,83 +2352,66 @@
       $('#ssBrand').textContent = coupleNames();
       $('#ssBrand').classList.toggle('is-arabic', ARABIC_RE.test(coupleNames()));
       $('#ssBrandSub').textContent = [fmtWall(cfg.date, cfg.time, { month: 'long', day: 'numeric' }), tx(cfg.venueName)].filter(Boolean).join(' · ');
+      // fallback card (only shown when the device has no WebGL)
       $('#ssCardK').textContent = t('invited');
       setText($('#ssCardNames'), coupleNames());
       $('#ssCardDate').textContent = fmtWall(cfg.date, cfg.time, { day: 'numeric', month: 'long', year: 'numeric' });
-      // menu languages
       $('#ssLangs').replaceChildren(el('span', { class: 'ss-ml', text: t('ssLang') }), ...cfg.langs.map((l) => el('button', { type: 'button', class: 'ss-pill', 'data-lang': l, 'aria-pressed': String(l === cfg.lang), text: LANG_NAME[l] })));
+      $$('button', dash).forEach((b, i) => b.setAttribute('aria-label', `${i + 1} / ${N}`));
+      measure(); sendCard();
+      if (document.fonts) document.fonts.ready.then(() => { if (active) { measure(); sendCard(); } });
     }
 
-    // ---------- intro & step machine ----------
-    function startAnim(name, to, dur) {
-      const from = name === 'P3' ? P3 : P4;
-      const back = to < from;
-      const d = (REDUCE ? 0.5 : dur * (back ? 0.7 : 1)) * Math.abs(to - from);
-      anim = { name, from, to, t0: performance.now(), d: Math.max(0.05, d) * 1000 };
-    }
-    function remaining() { return anim ? Math.max(0, anim.t0 + anim.d - performance.now()) : 0; }
-    const atBottom = () => !anim && sc() >= MAXA - 2 && Math.abs(lenis ? lenis.velocity : 0) < 0.5;
-    const sc = () => (lenis ? lenis.scroll : scroller.scrollTop);
-    function step(dir) {
-      if (!active || !introDone) return;
-      const now = performance.now();
-      if (state === 3 && dir < 0) return;
-      const wait = Math.max(lastStep + 1100 - now, remaining());
-      if (wait > 0) { pending = dir; clearTimeout(step._t); step._t = setTimeout(() => { const d = pending; pending = 0; if (d) step(d); }, Math.max(wait, 120)); return; }
-      if (state === 3) {
-        if (!(Q2 >= 1 && sc() >= MAXA - 4)) return;
-        state = 4; startAnim('P3', 1, 1.75); if (lenis) lenis.stop(); scroller.classList.add('locked');
-      } else if (state === 4) {
-        if (dir > 0) { state = 5; startAnim('P4', 1, 3.2); }
-        else { state = 3; startAnim('P3', 0, 1.75); }
-      } else if (state === 5) {
-        if (dir < 0) { state = 4; startAnim('P4', 0, 3.2); }
-        else return;
-      }
-      lastStep = now;
-    }
-    function nextSection() {
-      if (state > 3 || sc() >= MAXA - 4) { step(1); return; }
-      const target = sc() < H - 4 ? H : MAXA;
-      if (lenis) lenis.scrollTo(target, { duration: target === H ? 1.3 : 1.1 }); else scroller.scrollTo({ top: target, behavior: 'smooth' });
-    }
-
-    // ---------- input ----------
-    let wheelHist = [], wheelLast = 0, armed = true;
-    scroller.addEventListener('wheel', (e) => {
+    // ---------- navigation ----------
+    function go(dir) {
       if (!active) return;
-      if (state > 3 || !introDone) e.preventDefault();
-      let d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1);
-      const now = performance.now();
-      if (now - wheelLast > 180) { wheelHist = []; armed = true; }
-      wheelLast = now;
-      const m = Math.abs(d), avg = wheelHist.length ? wheelHist.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, wheelHist.length) : 0;
-      const prev = wheelHist[wheelHist.length - 1] || 0;
-      if (m < prev * 0.97) armed = true;
-      const impulse = armed && (!wheelHist.length || m > avg * 1.35 + 2);
-      const sustained = wheelHist.length >= 2 && m >= avg * 0.98 && m >= 8 && now - lastStep >= 1100;
-      wheelHist.push(m); if (wheelHist.length > 8) wheelHist.shift();
-      if (impulse) armed = false;
-      if (state === 3) { if (d > 0 && impulse && bottomSince && now - bottomSince > 250) step(1); }
-      else if (impulse || sustained) step(Math.sign(d));
+      const nt = clamp(target + dir, 0, N - 1);
+      if (nt === target) return;
+      target = nt; moved = true;
+    }
+    function goTo(k) { if (!active) return; target = clamp(k, 0, N - 1); moved = true; }
+    const inUI = (n) => !!(n && n.closest && n.closest('#ssMenu, #ssSheet, .ss-nav, #ssDash'));
+    // wheel / trackpad: one push = one scene, the inertia tail is ignored
+    let wSum = 0, wLast = 0, wFired = 0, wPeak = 0, wStep = 0;
+    root.addEventListener('wheel', (e) => {
+      if (!active || e.target.closest('#ssMenu, #ssSheet')) return;
+      e.preventDefault();
+      const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1), m = Math.abs(d);
+      if (now - wLast > 240) { wSum = 0; wPeak = 0; wFired = 0; }
+      wLast = now;
+      if (wFired && m > wPeak * 1.7 && m > 12 && now - wFired > 420) { wSum = 0; wFired = 0; }
+      wPeak = wFired ? Math.max(wPeak * 0.9, m) : Math.max(wPeak, m);
+      if (wFired || now - wStep < 700) return;
+      wSum += d;
+      if (Math.abs(wSum) > 40) { go(Math.sign(wSum)); wFired = wStep = now; wPeak = m; }
     }, { passive: false });
-    let ty = 0, tx0 = 0;
-    scroller.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; tx0 = e.touches[0].clientX; }, { passive: true });
-    scroller.addEventListener('touchmove', (e) => { if (active && state > 3) e.preventDefault(); }, { passive: false });
-    scroller.addEventListener('touchend', (e) => {
-      if (!active) return;
-      const t2 = e.changedTouches[0], dy = ty - t2.clientY, dx = tx0 - t2.clientX;
-      if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
-      if (state > 3) step(Math.sign(dy));
-      else if (dy > 0 && sc() >= MAXA - 4) step(1);
+    // touch: a swipe anywhere on the page (text included) moves one scene
+    let ty = null, tx0 = 0;
+    root.addEventListener('touchstart', (e) => {
+      if (!active || inUI(e.target) || e.touches.length > 1) { ty = null; return; }
+      ty = e.touches[0].clientY; tx0 = e.touches[0].clientX;
+    }, { passive: true });
+    root.addEventListener('touchmove', (e) => {
+      if (ty === null || !e.cancelable) return;
+      const t2 = e.touches[0];
+      if (Math.abs(t2.clientY - ty) > 6 || Math.abs(t2.clientX - tx0) > 6) e.preventDefault();
+    }, { passive: false });
+    root.addEventListener('touchend', (e) => {
+      if (ty === null) return;
+      const t2 = e.changedTouches[0], dy = ty - t2.clientY, dx = tx0 - t2.clientX; ty = null;
+      if (Math.abs(dy) > 34 && Math.abs(dy) > Math.abs(dx) * 1.15) go(dy > 0 ? 1 : -1);
     });
+    root.addEventListener('touchcancel', () => { ty = null; });
     document.addEventListener('keydown', (e) => {
-      if (!active || !root.contains(document.activeElement) && document.activeElement !== document.body) return;
-      if ($('#ssSheet').hidden === false || !$('#ssMenu').hidden) return;
-      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (state > 3 || sc() >= MAXA - 4) { e.preventDefault(); step(1); } }
-      if (['ArrowUp', 'PageUp'].includes(e.key)) { if (state > 3) { e.preventDefault(); step(-1); } }
+      if (!active || $('#ssSheet').hidden === false || !$('#ssMenu').hidden || drawer.classList.contains('open')) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+      else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+      else if (e.key === 'Home') goTo(0);
+      else if (e.key === 'End') goTo(N - 1);
     });
-    $('#ssChev').addEventListener('click', nextSection);
+    $('#ssChev').addEventListener('click', () => go(1));
+    dash.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) goTo(+b.dataset.go); });
 
     // ---------- sheets & menu ----------
     const SHEETS = { rsvp: '#s-rsvp', program: '#s-program', dress: '#s-dress', venue: '#s-venue', date: '#s-date', countdown: '#s-countdown', letter: '#s-letter' };
@@ -2479,174 +2460,92 @@
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) { if (sheetNode) closeSheet(); else closeMenu(); } });
 
-    // ---------- particles (ingredients falling into the object) ----------
-    function spawn(set) {
-      const names = S.sets[set], n = names[Math.random() * names.length | 0], ow = objW(), oh = ow / S.ratio;
-      const mcx = (S.mb.x0 + S.mb.x1) / 200 * ow, mw = (S.mb.x1 - S.mb.x0) / 100 * ow;
-      const big = /lemon|fig|rosemary/.test(n) ? 0.2 : /ribbon/.test(n) ? 0.24 : /blossom/.test(n) ? 0.15 : 0.08;
-      parts.push({ n, x: mcx + (Math.random() - 0.5) * mw * 0.55, y: -oh * 1.9 - Math.random() * 40, vx: (Math.random() - 0.5) * 30, vy: 60 + Math.random() * 80,
-        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * (/ribbon|foil/.test(n) ? 5 : 2.4), s: ow * big * (0.75 + Math.random() * 0.5), sway: Math.random() * 6, ribbon: /ribbon/.test(n) });
-    }
-    function drawParts(dt, ow, oh) {
-      const dpr = cv._dpr || 1, CW = cv.width / dpr, CH = cv.height / dpr;
-      const ox = ow * 0.6, oy = oh * 2.6; // object origin inside the canvas
-      cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, CW, CH);
-      const my0 = S.mb.y0 / 100 * oh, myMid = (S.mb.y0 + S.mb.y1) / 200 * oh;
-      // stream of nectar / honey while pouring
-      const pouring = S.stream && Q1 > 0.02 && Q1 < 0.995 && Q2 <= 0;
-      if (pouring || (S.stream && streamA > 0.01)) {
-        streamA = lerp(streamA, pouring ? 1 : 0, Math.min(1, dt * 6));
-        const mcx = (S.mb.x0 + S.mb.x1) / 200 * ow + ox, t0 = performance.now() / 1000;
-        const g = cx2.createLinearGradient(0, 0, 0, oy + myMid);
-        g.addColorStop(0, S.stream[0]); g.addColorStop(1, S.stream[1]);
-        cx2.save(); cx2.globalAlpha = 0.85 * streamA; cx2.fillStyle = g; cx2.beginPath();
-        const wid = ow * 0.035;
-        for (let y = 0; y <= oy + myMid; y += 8) { const x = mcx + Math.sin(y * 0.03 + t0 * 6) * wid * 0.35; cx2.lineTo(x - wid * (0.6 + 0.4 * y / (oy + myMid)), y); }
-        for (let y = oy + myMid; y >= 0; y -= 8) { const x = mcx + Math.sin(y * 0.03 + t0 * 6) * wid * 0.35; cx2.lineTo(x + wid * (0.6 + 0.4 * y / (oy + myMid)), y); }
-        cx2.fill();
-        cx2.globalAlpha = 0.35 * streamA; cx2.fillStyle = '#fff'; cx2.fillRect(mcx - wid * 0.15, 0, wid * 0.18, oy + myMid);
-        cx2.restore();
+    // ---------- per-frame ----------
+    function layout(now) {
+      // pages slide up over each other
+      const rB = [1, eio(seg(P, 0, 0.46)), eio(seg(P, 1, 1.46)), eio(seg(P, 2, 2.46))];
+      for (let k = 1; k < 4; k++) {
+        B[k].style.transform = `translate3d(0,${((1 - rB[k]) * H).toFixed(1)}px,0)`;
+        B[k].style.visibility = rB[k] > 0 ? 'visible' : 'hidden';
       }
-      if (!parts.length) return;
-      cx2.save();
-      cx2.beginPath(); cx2.rect(0, 0, CW, oy + my0 + 1);
-      S.mouth.forEach(([x, y], i) => { const px = ox + x / 100 * ow, py = oy + y / 100 * oh; if (i) cx2.lineTo(px, py); else cx2.moveTo(px, py); });
-      cx2.closePath(); cx2.clip();
-      parts = parts.filter((p) => p.y < myMid + oh * 0.04);
-      for (const p of parts) {
-        p.vy += 520 * dt * (p.ribbon ? 0.45 : 1); p.vy = Math.min(p.vy, p.ribbon ? 260 : 700);
-        p.x += (p.vx + Math.sin(performance.now() / 300 + p.sway) * (p.ribbon ? 40 : 14)) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-        const im = sprites[p.n]; if (!im || !im.complete) continue;
-        const s = p.s, k = s / Math.max(im.width, im.height);
-        cx2.save(); cx2.translate(ox + p.x, oy + p.y); cx2.rotate(p.r);
-        cx2.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k);
-        cx2.restore();
+      // scene texts: the old one lifts away, the new one rises line by line
+      for (let j = 0; j < N; j++) {
+        const sec = T[j], d = P - j;
+        let op, y;
+        if (d >= 0) { const e = eio(seg(d, 0, 0.4)); op = 1 - e; y = -e * H * 0.05; }
+        else { const e = seg(d, -0.8, -0.22); op = smooth(e); y = (1 - eo3(e)) * H * 0.04; }
+        const vis = op > 0.003;
+        sec.style.visibility = vis ? 'visible' : 'hidden';
+        if (vis) {
+          sec.style.opacity = op.toFixed(3);
+          sec.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+          (sec._ln || []).forEach((ln, i) => {
+            const lt = d < 0 ? 1 - eo3(seg(d, -0.82 + i * 0.09, -0.3 + i * 0.09)) : 0;
+            ln.style.transform = lt > 0.001 ? `translate3d(0,${(lt * 0.55).toFixed(3)}em,0)` : '';
+            ln.style.opacity = (1 - lt).toFixed(3);
+          });
+        }
+        const cur = Math.round(P) === j;
+        if (sec.inert === cur) sec.inert = !cur;
       }
-      cx2.restore();
+      const yy = smooth(seg(P, 3.86, 4));
+      h5a.style.opacity = (1 - yy).toFixed(3); h5b.style.opacity = yy.toFixed(3);
+      // colours of the bar, dots and buttons follow the page underneath
+      const tone = rB[3] > 0.5 ? 'dark' : rB[2] > 0.5 ? 'c3' : rB[1] > 0.5 ? 'c2' : 'c1';
+      const navTone = rB[3] > 0.93 ? 'dark' : rB[2] > 0.93 ? 'c3' : 'c1';
+      if (root.dataset.tone !== tone) root.dataset.tone = tone;
+      if (nav.dataset.tone !== navTone) nav.dataset.tone = navTone;
+      const on = String(Math.round(P));
+      if (dash.dataset.on !== on) { dash.dataset.on = on; $$('button', dash).forEach((b, i) => b.setAttribute('aria-current', String(i === +on))); }
+      $('#ssChat').classList.toggle('light', tone === 'c2' || tone === 'dark');
+      $('#ssSwipe').classList.toggle('show', ready && I >= 1 && !moved && target === 0);
+      $('#ssChev').classList.toggle('end', target >= N - 1);
+      if (!R) { // no WebGL: a simple card waits in the middle
+        const bd = bandAt(P);
+        $('#ssCard').style.top = ((bd.top + bd.bottom) / 2) + 'px';
+      }
     }
-    let streamA = 0;
-
-    // ---------- per-frame layout ----------
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      if (lenis) lenis.raf(now);
       const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
-      // intro: lid lifts open
-      if (!introDone) {
-        introT += dt;
-        lidO = REDUCE ? 1 : eio(seg(introT, 0.35, 2.1));
-        if (lidO >= 1) { introDone = true; if (lenis) lenis.start(); scroller.classList.remove('locked'); $('#ssSwipe').classList.add('show'); }
+      if (ready && I < 1) I = Math.min(1, I + dt / (REDUCE ? 0.3 : 2.4));
+      if (ready && P !== target) {
+        const dir = Math.sign(target - P), k = dir > 0 ? Math.floor(P + 1e-6) + 1 : Math.ceil(P - 1e-6);
+        let sp = (dir > 0 ? 1 : 1.75) / (REDUCE ? 0.45 : DUR[clamp(k, 1, N - 1)]);
+        if (Math.abs(target - P) > 1.05) sp *= 1.9;
+        P += dir * sp * dt;
+        if ((dir > 0 && P > target) || (dir < 0 && P < target)) P = target;
       }
-      // timed steps
-      if (anim) {
-        const p = clamp((now - anim.t0) / anim.d, 0, 1), v = lerp(anim.from, anim.to, p);
-        if (anim.name === 'P3') P3 = v; else P4 = v;
-        if (p >= 1) { if (anim.name === 'P3' && anim.to === 0) { if (lenis) lenis.start(); scroller.classList.remove('locked'); } anim = null; }
-      }
-      const s = sc(), top2 = H - s, top3 = H + H2 - s;
-      if (state === 3 && s >= MAXA - 2 && Math.abs(lenis ? lenis.velocity : 0) < 0.5) { if (!bottomSince) bottomSince = now; } else bottomSince = 0;
-      // scroll-triggered beats
-      const want1 = top2 < 0.5 * H, want2 = top3 < 0.45 * H;
-      if (introDone) {
-        if (want1 && Q1 < 1 && Q2 <= 0) Q1 += dt / (REDUCE ? 0.3 : 1.9);
-        if (!want1 && Q2 <= 0 && Q1 > 0) Q1 -= dt / (1.9 * 0.6);
-        if (want2 && Q1 >= 1 && Q2 < 1) Q2 += dt / (REDUCE ? 0.3 : 1.0);
-        if (!want2 && Q2 > 0 && P3 <= 0) Q2 -= dt / (1.0 * 0.6);
-        Q1 = clamp(Q1, 0, 1); Q2 = clamp(Q2, 0, 1);
-      }
-      // spawn ingredients while a beat is moving forward
-      const pour1 = want1 && Q1 > 0 && Q1 < 1 && Q2 <= 0, pour2 = want2 && Q2 > 0 && Q2 < 1;
-      if ((pour1 || pour2) && !REDUCE) { spawnAcc += dt * (pour1 ? 9 : 14); while (spawnAcc > 1) { spawnAcc--; spawn(pour1 ? 0 : 1); } }
-      const c = eio(seg(P3, 0, 0.38));
-      // panels
-      const put = (n, y, vis) => { n.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; n.style.visibility = vis ? 'visible' : 'hidden'; };
-      put(B[0], -s, s < H); put(T[0], -s, s < H);
-      put(B[1], top2, top2 < H && top2 > -H2); put(T[1], top2, top2 < H && top2 > -H2);
-      put(B[2], top3 + c * H, top3 < H && c < 1); put(T[2], top3 + c * H, top3 < H && c < 1);
-      put(B[3], -H + c * H, c > 0); put(T[3], -H + c * H, c > 0);
-      // section 4 → 5 text exchange
-      const xo = seg(P4, 0, 0.15), xi = seg(P4, 0.09, 0.2), yy = ss(seg(P4, 0.92, 1));
-      g4.style.opacity = (1 - ss(xo)).toFixed(3); g4.style.transform = `translateY(${(-xo * xo * H * 0.3).toFixed(1)}px)`;
-      g5.style.opacity = ss(xi).toFixed(3); g5.style.transform = `translateY(${((1 - eo3(xi)) * H * 0.06).toFixed(1)}px)`; g5.style.visibility = xi > 0 ? 'visible' : 'hidden';
-      h5a.style.opacity = (1 - yy).toFixed(3); h5b.style.opacity = yy.toFixed(3);
-      // nav colour (instant switch)
-      const navDark = c * H > NAVH * 0.5;
-      nav.dataset.tone = navDark ? 'dark' : (top3 < NAVH ? 'c3' : 'c1');
-      root.dataset.tone = navDark ? 'dark' : (top3 < H * 0.5 ? 'c3' : top2 < H * 0.5 ? 'c2' : 'c1');
-      // object placement
-      const ow = objW(), oh = ow / S.ratio, m = eio(seg(P4, 0.2, 0.58));
-      const ax = W * 0.5, ay = H * 0.525, px = W * 0.5, py = H * 0.555;
-      const ocx = lerp(ax, px, m), ocy = lerp(ay, py, m), osc = lerp(1, 0.9, m);
-      const fin = eio(seg(P4, 0.63, 0.9));
-      let rot = 0;
-      if (S.finale === 'tilt') rot = -24 * fin;
-      obj.style.width = ow + 'px'; obj.style.height = oh + 'px';
-      obj.style.transform = `translate3d(${(ocx - ow / 2).toFixed(1)}px,${(ocy - oh / 2).toFixed(1)}px,0) scale(${osc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-      obj.style.filter = c > 0.001 ? `brightness(${(1 - 0.28 * c).toFixed(3)}) saturate(${(1 - 0.15 * c).toFixed(3)})` : '';
-      // lid: open during intro → closes during P3 (0.38 → 1) → finale
-      const close = eio(seg(P3, 0.38, 1));
-      let o = lidO * (1 - close);
-      const L = S.lift;
-      let ly = L.y * oh * o, lx = L.x * ow * o, lr = L.r * o, lop = 1, lrx = L.hinge ? 62 * o : 0;
-      if (S.finale === 'split' || S.finale === 'lift') { ly += -oh * (S.finale === 'lift' ? 1.05 : 0.6) * fin; lr += (S.finale === 'lift' ? 10 : -14) * fin; lop = 1 - seg(fin, 0.35, 1); }
-      if (S.finale === 'hinge') lrx = Math.max(lrx, 74 * fin);
-      if (S.finale === 'tilt') { ly += -oh * 0.5 * fin; lx += ow * 0.35 * fin; lr += 30 * fin; lop = 1 - seg(fin, 0.5, 1); }
-      lid.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0) ${lrx ? `perspective(${(oh * 3).toFixed(0)}px) rotateX(${lrx.toFixed(2)}deg) ` : ''}rotate(${lr.toFixed(2)}deg)`;
-      lid.style.opacity = lop.toFixed(3);
-      if (S.finale === 'split') {
-        bodyL.style.transform = `translate3d(${(-ow * 0.3 * fin).toFixed(1)}px,${(oh * 0.02 * fin).toFixed(1)}px,0) rotate(${(-16 * fin).toFixed(2)}deg)`;
-        bodyR.style.transform = `translate3d(${(ow * 0.3 * fin).toFixed(1)}px,${(oh * 0.02 * fin).toFixed(1)}px,0) rotate(${(16 * fin).toFixed(2)}deg)`;
-      } else { bodyL.style.transform = ''; bodyR.style.transform = ''; }
-      const open = Math.max(o, S.finale === 'tilt' ? fin : 0, S.finale !== 'split' ? fin : 0);
-      mouth.style.opacity = clamp(open * 1.4, 0, 1).toFixed(3);
-      fill.style.opacity = clamp(Q1 * 0.55 + Q2 * 0.35, 0, 0.9).toFixed(3);
-      fill.style.background = `radial-gradient(70% 90% at 50% 60%, ${S.fill}, color-mix(in srgb, ${S.fill} 55%, #000))`;
-      // card reveal
-      const cr = S.finale === 'split' ? fin : seg(fin, 0.2, 1);
-      card.style.opacity = clamp(cr * 1.6, 0, 1).toFixed(3);
-      const cardRise = S.finale === 'split' ? -0.12 : S.finale === 'tilt' ? -0.85 : -0.78;
-      const cardX = S.finale === 'tilt' ? 0.26 : 0;
-      card.style.transform = `translate(-50%,-50%) translate3d(${(ow * cardX * cr).toFixed(1)}px,${(oh * cardRise * eo3(cr)).toFixed(1)}px,0) rotate(${(S.finale === 'tilt' ? 24 * cr : 0).toFixed(2)}deg) scale(${(0.55 + 0.55 * eo3(cr)).toFixed(3)})`;
-      card.style.zIndex = cr > 0.35 || S.finale === 'split' ? 6 : 2;
-      beams.style.opacity = (S.finale === 'lift' || S.finale === 'hinge' ? seg(fin, 0.1, 0.6) : S.finale === 'split' ? seg(fin, 0.2, 0.8) * 0.7 : seg(fin, 0.2, 0.8) * 0.6).toFixed(3);
-      beams.style.transform = `translate3d(${(ocx).toFixed(1)}px,${(ocy - oh * 0.2).toFixed(1)}px,0) translate(-50%,-50%) rotate(${(now / 80 % 360).toFixed(1)}deg)`;
-      if (fin > 0.25 && !finaleFx) { finaleFx = true; const r2 = device.getBoundingClientRect(); Fx.burst(ocx, ocy - oh * 0.2); Music.chimeOnce(); }
-      if (fin < 0.05) finaleFx = false;
-      // platter & floor shadow
-      const pw = ow * 1.5, ph = pw * 0.3;
-      platter.style.width = pw + 'px'; platter.style.height = ph + 'px';
-      platter.style.transform = `translate3d(${(px - pw / 2).toFixed(1)}px,${(lerp(H + ph, py + oh * 0.9 * 0.42, m) - ph / 2).toFixed(1)}px,0)`;
-      platter.style.opacity = seg(P4, 0.15, 0.3).toFixed(3);
-      shadow.style.width = ow * 1.1 + 'px'; shadow.style.height = ow * 0.22 + 'px';
-      shadow.style.transform = `translate3d(${(ocx - ow * 0.55).toFixed(1)}px,${(ocy + oh * 0.43).toFixed(1)}px,0)`;
-      shadow.style.opacity = (1 - m).toFixed(3);
-      // ingredients canvas follows the object
-      cv.style.width = ow * 2.2 + 'px'; cv.style.height = oh * 3.6 + 'px';
-      cv.style.left = -ow * 0.6 + 'px'; cv.style.top = -oh * 2.6 + 'px';
-      drawParts(dt, ow, oh);
-      $('#ssChat').classList.toggle('light', root.dataset.tone === 'c2' || root.dataset.tone === 'dark');
-      $('#ssSwipe').classList.toggle('show', introDone && s < 10 && state === 3);
+      layout(now);
+      if (!R) return;
+      const info = R.render({ P, I, t: now / 1000, band: bandAt(P), reduce: REDUCE });
+      const c = info && info.card;
+      if (c) {
+        beams.style.width = (c.w * 3.4).toFixed(1) + 'px';
+        beams.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${((now / 90) % 360).toFixed(1)}deg)`;
+        beams.style.opacity = (0.8 * c.p).toFixed(3);
+      } else if (beams.style.opacity !== '0') beams.style.opacity = '0';
+      if (P > 3.62 && target === N - 1 && !finaleFx) { finaleFx = true; if (c) Fx.burst(c.x, c.y); Music.chimeOnce(); }
+      if (P < 3.3) finaleFx = false;
     }
 
     function restart() {
-      state = 3; Q1 = 0; Q2 = 0; P3 = 0; P4 = 0; anim = null; introT = 0; introDone = false; lidO = 0; parts = []; finaleFx = false; streamA = 0;
-      if (lenis) { lenis.scrollTo(0, { immediate: true, force: true }); lenis.stop(); } else scroller.scrollTop = 0;
-      scroller.classList.add('locked');
+      P = 0; target = 0; I = 0; finaleFx = false; moved = false;
+      closeSheet(true);
     }
     function start() {
       setup();
-      root.hidden = false; active = true; document.body.classList.add('ss-on');
-      measure(); renderText();
-      if (!lenis && window.Lenis) {
-        lenis = new window.Lenis({ wrapper: scroller, content: spacer, duration: 1.25, easing: (t2) => Math.min(1, 1.001 - Math.pow(2, -10 * t2)), smoothWheel: true, wheelMultiplier: 1, autoRaf: false });
-      }
+      root.hidden = false; active = true;
+      document.body.classList.add('ss-on'); document.documentElement.classList.add('ss-lock');
+      renderText();
+      load();
       restart();
       last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     }
     function stop() {
-      active = false; cancelAnimationFrame(raf); raf = 0; root.hidden = true; document.body.classList.remove('ss-on');
+      active = false; cancelAnimationFrame(raf); raf = 0; root.hidden = true;
+      document.body.classList.remove('ss-on'); document.documentElement.classList.remove('ss-lock');
       closeSheet(true); closeMenu();
-      if (lenis) { lenis.destroy(); lenis = null; }
     }
     new ResizeObserver(() => { if (active) measure(); }).observe(device);
     return { start, stop, renderText, restart, get active() { return active; }, get key() { return key; } };
