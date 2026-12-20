@@ -1805,7 +1805,10 @@
         el('span', { class: 'ds-name', text: t(key) }),
         el('span', { class: 'ds-desc', text: t(key + 'D') }));
       return b;
-    }));
+    }), el('a', { class: 'ds-card', href: 'walima/' },
+      el('span', { class: 'ds-thumb' }, el('img', { src: 'assets/tpl/thumb-walima.webp', alt: '', loading: 'lazy' })),
+      el('span', { class: 'ds-name', text: 'Winter Walima' }),
+      el('span', { class: 'ds-desc', text: 'Embossed lace envelope & a snowy lodge at sunset — opens as its own page' })));
   }
   function openDesigns() {
     buildDesignCards();

@@ -17,6 +17,22 @@ The four 3D designs are drawn live with WebGL (no photos): every lid, wall, ribb
 - **Riad** — blush envelope with embossed flowers and a gold wax seal, curtains, chandelier, palms and a palace in warm sepia, a Moroccan arch with *Bismillah*, and a French-style RSVP.
 - **Classic** — linen envelope, arched photo with painted greenery and four colour themes.
 
+## Winter Walima page
+
+A separate, ready-made invitation lives at **`/walima/`** (also linked as the last card in **Designs**). It's for Zainab & Hamza's Walima, Saturday 23 January 2027 at Snowpine Lodge, Paghman.
+
+- **Envelope:** a full-screen, four-flap white envelope with embossed lace reliefs and a white-and-gold wax seal (Z&H). Tap the seal: the creases shimmer gold, the top flap folds up with the seal, the other flaps part, and warm golden light blooms into the invitation.
+- **Hero:** a golden scalloped Moorish arch framing a snowy lodge glowing at a pink-and-lavender sunset, with white winter roses, frosted foliage and hanging lights. The scene has gentle parallax as you scroll.
+- **Sections:**
+  - "The Date", with day and month cards and a live countdown
+  - the formal invitation in a double-lined scalloped arch, with Bismillah
+  - the "Wedding Program" timeline, with gold line drawings that draw themselves as you scroll
+  - the venue, with an Open in Maps button
+  - an RSVP form (name, yes/no, number of guests), saved in the guest's browser
+- **Extras:** falling snow and golden dust, and a soft music-box lullaby. The music starts quietly when the seal is tapped and has an on/off button.
+
+All the artwork (scene, flowers, envelope relief, line drawings) is painted in code, so it stays sharp on every screen and needs no image files. Content is plain text in `walima/index.html`, easy to change. Add `#open` to the link to skip the envelope.
+
 ## What's inside
 
 - **Wax-seal envelope opening** — a textured linen envelope with an embossed wax seal. Tap the seal or drag it to crack it open; the flap lifts with a warm golden glow. (Curtain and crest openings are still available.)

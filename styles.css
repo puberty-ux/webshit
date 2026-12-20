@@ -996,7 +996,7 @@ body[data-theme="midnight"][data-template="classic"] .dc-img.gowns { mix-blend-m
 .ds-grab { width: 42px; height: 4px; border-radius: 4px; background: #d9d3c7; margin: 0 auto 10px; }
 .ds-title { margin: 0 0 14px; text-align: center; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.5rem; }
 .ds-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.ds-card { border: 0; background: none; padding: 0; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.ds-card { text-decoration: none; border: 0; background: none; padding: 0; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
 .ds-thumb {
   width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #eee;
   box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .55); outline: 2px solid transparent; outline-offset: 3px;
