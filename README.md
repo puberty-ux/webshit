@@ -10,7 +10,7 @@ The design is a white Moroccan riad, with:
 - ivory silk curtains, a champagne chandelier, palms and a white palace
 - white flowers and soft daylight
 
-The pages turn sideways like a book. In Persian they read right-to-left.
+The sections sit one under another and scroll down like a normal web page. In Persian the text reads right-to-left.
 
 ## For a new customer: edit one file
 

@@ -108,11 +108,6 @@
             <button class="btn ghost" id="revealBtn" type="button" data-i18n="reveal"></button>
           </div>
           <div class="actions cal" id="calActions" hidden>
-            <button class="btn" id="icsBtn" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <span data-i18n="addToCal"></span>
-            </button>
-            <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener"><span data-i18n="gcal"></span></a>
             <p class="sc-local" id="scLocal" hidden></p>
           </div>
           <p class="sr-only" aria-live="polite" id="scLive"></p>
@@ -157,10 +152,6 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <span data-i18n="getDirections"></span>
               </a>
-              <button class="btn ghost" id="venueIcsBtn" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span data-i18n="addCal"></span>
-              </button>
             </div>
           </div>
         </section>
@@ -290,13 +281,6 @@
           </button>
           <p class="env-hint" aria-hidden="true"><span data-i18n="sealHint"></span></p>
         </div>
-      </div>
-
-      <!-- Page turning controls -->
-      <div class="book-nav" id="bookNav">
-        <button type="button" id="bookPrev" data-ui-label="prevPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span id="bookCount"></span>
-        <button type="button" id="bookNext" data-ui-label="nextPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
 
       <canvas class="fx" id="fx" aria-hidden="true"></canvas>

@@ -16,8 +16,8 @@
      8. Scratch-to-reveal card
      9. Music
     10. Envelope & wax seal
-    11. Book navigation & progress
-    12. Calendar (.ics / Google)
+    11. Scrolling & progress
+    12. File download helper
     13. Venue map, dress tabs, gallery viewer
     14. RSVP
     15. Language switcher & start-up
@@ -66,14 +66,14 @@
      ------------------------------------------------------------------- */
   const UI = {
     fa: {
-      swipe: 'ورق بزنید', saveTheDate: 'این روز را به خاطر بسپارید', scratchTitle: 'بخراشید تا آشکار شود',
+      swipe: 'به پایین بکشید', saveTheDate: 'این روز را به خاطر بسپارید', scratchTitle: 'بخراشید تا آشکار شود',
       scratchHint: 'اینجا را بخراشید', reveal: 'نمایش تاریخ', revealed: 'تاریخ آشکار شد',
-      addToCal: 'افزودن به تقویم', gcal: 'تقویم گوگل', yourTime: 'به وقت شما: {t}',
+      yourTime: 'به وقت شما: {t}',
       countdownKicker: 'شمارش معکوس', celebrationBegins: 'تا آغاز جشن',
       days: 'روز', hours: 'ساعت', minutes: 'دقیقه', seconds: 'ثانیه', married: 'جشن آغاز شده است',
       programKicker: 'برنامهٔ جشن', programTitle: 'برنامهٔ روز',
       venueKicker: 'محل برگزاری', venueTitle: 'جای دیدار ما', showMap: 'نمایش نقشه', hideMap: 'پنهان کردن نقشه',
-      getDirections: 'مسیریابی', addCal: 'افزودن به تقویم', mapTitle: 'نقشهٔ محل برگزاری',
+      getDirections: 'مسیریابی', mapTitle: 'نقشهٔ محل برگزاری',
       galleryKicker: 'لحظه‌ها', galleryTitle: 'گالری',
       dressKicker: 'پوشش', dressTitle: 'شیوهٔ پوشش', ladies: 'بانوان', gentlemen: 'آقایان', palette: 'رنگ‌های پیشنهادی',
       rsvpKicker: 'پاسخ شما', rsvpTitle: 'لطفاً حضورتان را تأیید کنید', rsvpBy: 'لطفاً تا {date} پاسخ دهید',
@@ -88,21 +88,21 @@
       exportCsv: 'دریافت فایل CSV', clear: 'پاک کردن', confirmClear: 'همهٔ پاسخ‌های ذخیره‌شده روی این دستگاه پاک شوند؟',
       needName: 'لطفاً نام خود را بنویسید', needAttend: 'لطفاً بفرمایید که تشریف می‌آورید یا نه',
       saveFailed: 'ذخیره روی این دستگاه ممکن نشد؛ باز هم می‌توانید پاسخ را بفرستید.',
-      reply: 'پاسخ', rsvpHead: 'تأیید حضور — جشن عروسی {couple}', weddingOf: 'جشن عروسی {couple}',
+      reply: 'پاسخ', rsvpHead: 'تأیید حضور — جشن عروسی {couple}',
       sealHint: 'مُهر را لمس کنید یا بکشید', envFor: 'تقدیم به {name}', fromTime: 'از ساعت {t}',
-      pageCount: '{i} از {n}', sep: '، ', rotate: 'برای دیدن دعوت‌نامه، گوشی را عمودی نگه دارید',
-      aria_language: 'زبان', aria_music: 'موسیقی', aria_prevPage: 'صفحهٔ قبل', aria_nextPage: 'صفحهٔ بعد',
+      sep: '، ', rotate: 'برای دیدن دعوت‌نامه، گوشی را عمودی نگه دارید',
+      aria_language: 'زبان', aria_music: 'موسیقی',
       aria_close: 'بستن', aria_fewer: 'کمتر', aria_more: 'بیشتر', aria_open: 'باز کردن دعوت‌نامه'
     },
     en: {
-      swipe: 'Swipe', saveTheDate: 'Save the date', scratchTitle: 'Scratch to reveal',
+      swipe: 'Scroll down', saveTheDate: 'Save the date', scratchTitle: 'Scratch to reveal',
       scratchHint: 'Scratch here', reveal: 'Reveal the date', revealed: 'The date is revealed',
-      addToCal: 'Add to calendar', gcal: 'Google Calendar', yourTime: 'In your time zone: {t}',
+      yourTime: 'In your time zone: {t}',
       countdownKicker: 'Counting down', celebrationBegins: 'The celebration begins',
       days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', married: 'The celebration has begun',
       programKicker: 'The celebration', programTitle: 'Order of the day',
       venueKicker: 'Where', venueTitle: 'The venue', showMap: 'Show the map', hideMap: 'Hide the map',
-      getDirections: 'Directions', addCal: 'Add to calendar', mapTitle: 'Map of the venue',
+      getDirections: 'Directions', mapTitle: 'Map of the venue',
       galleryKicker: 'Moments', galleryTitle: 'Gallery',
       dressKicker: 'Attire', dressTitle: 'Dress code', ladies: 'Ladies', gentlemen: 'Gentlemen', palette: 'Colour palette',
       rsvpKicker: 'Kindly reply', rsvpTitle: 'Kindly confirm your presence', rsvpBy: 'Please reply by {date}',
@@ -117,10 +117,10 @@
       exportCsv: 'Download CSV', clear: 'Clear', confirmClear: 'Delete all replies saved on this device?',
       needName: 'Please enter your name', needAttend: 'Please let us know if you can come',
       saveFailed: 'Could not save on this device — you can still send your reply.',
-      reply: 'Reply', rsvpHead: "RSVP — {couple}'s wedding", weddingOf: "{couple}'s wedding",
+      reply: 'Reply', rsvpHead: "RSVP — {couple}'s wedding",
       sealHint: 'Tap or drag the seal', envFor: 'For {name}', fromTime: 'from {t}',
-      pageCount: '{i} / {n}', sep: ', ', rotate: 'Please turn your phone upright to view the invitation',
-      aria_language: 'Language', aria_music: 'Music', aria_prevPage: 'Previous page', aria_nextPage: 'Next page',
+      sep: ', ', rotate: 'Please turn your phone upright to view the invitation',
+      aria_language: 'Language', aria_music: 'Music',
       aria_close: 'Close', aria_fewer: 'Fewer guests', aria_more: 'More guests', aria_open: 'Open the invitation'
     }
   };
@@ -356,7 +356,6 @@
         local.hidden = false;
       }
     } catch (e) { /* unknown time zone: skip the hint */ }
-    $('#gcalBtn').href = gcalUrl();
   }
 
   function renderSchedule() {
@@ -664,7 +663,7 @@
       done = true;
       wrap.classList.add('done');
       $('#revealRow').hidden = true;
-      $('#calActions').hidden = false;
+      $('#calActions').hidden = $('#scLocal').hidden; // only the "your time zone" hint lives here
       $('#scLive').textContent = `${t('revealed')}: ${$('#scDate').textContent}${t('sep')}${$('#scTime').textContent}`;
       const r = wrap.getBoundingClientRect();
       const [x, y] = Fx.local(r.left + r.width / 2, r.top + r.height / 2);
@@ -864,12 +863,19 @@
   intro.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } openInvite(); });
 
   /* -------------------------------------------------------------------
-     11. Book navigation & progress
-     The pages sit side by side and snap like the pages of a book.
+     11. Scrolling & progress
+     The sections sit one under another and scroll like a normal web page.
+     The thin bar at the top fills up as the guest scrolls down.
      ------------------------------------------------------------------- */
   let segs = [], bars = [], progRaf = 0;
   const visiblePages = () => $$('.page', story).filter((p) => !p.hidden);
-  const bookIndex = () => Math.round(Math.abs(story.scrollLeft) / Math.max(1, story.clientWidth));
+  /** Index of the section that covers the middle of the screen. */
+  function currentIndex() {
+    const pages = visiblePages(), mid = story.scrollTop + story.clientHeight * 0.5;
+    let i = 0;
+    pages.forEach((p, k) => { if (p.offsetTop <= mid) i = k; });
+    return i;
+  }
   function pagesChanged() {
     const next = $$('[data-seg]', story).filter((s) => !s.hidden);
     if (next.length !== segs.length || !next.every((s, i) => s === segs[i])) {
@@ -879,69 +885,31 @@
     }
     requestAnimationFrame(updateProgress);
   }
-  /** The page-turn effect: while swiping, the leaving and arriving pages
-      hinge on their shared edge like the leaves of a book (works in LTR and RTL). */
-  function curlPages(pages) {
-    const pos = Math.abs(story.scrollLeft) / Math.max(1, story.clientWidth);
-    const rtl = isFa() ? -1 : 1;
-    pages.forEach((p, i) => {
-      const d = i - pos, k = Math.abs(d);
-      if (REDUCE || k >= 1 || k < 0.002) {
-        if (p.classList.contains('turning')) { p.classList.remove('turning'); p.style.transform = p.style.opacity = p.style.transformOrigin = ''; }
-        return;
-      }
-      p.classList.add('turning');
-      p.style.transformOrigin = (d > 0) === (rtl > 0) ? '0% 50%' : '100% 50%';
-      p.style.transform = `perspective(1400px) rotateY(${((d > 0 ? -1 : 1) * rtl * 28 * k).toFixed(2)}deg) scale(${(1 - 0.1 * k).toFixed(3)})`;
-      p.style.opacity = (1 - 0.75 * k).toFixed(3);
-    });
-  }
   function updateProgress() {
     progRaf = 0;
-    const pages = visiblePages(), i = clamp(bookIndex(), 0, pages.length - 1), cur = pages[i];
-    curlPages(pages);
-    const si = segs.indexOf(cur), lastSeg = si >= 0 ? si : segs.length - 1;
+    const pages = visiblePages(), cur = pages[currentIndex()];
+    const atEnd = story.scrollTop + story.clientHeight >= story.scrollHeight - 4;
+    const si = segs.indexOf(cur), lastSeg = atEnd ? segs.length - 1 : (si >= 0 ? si : -1);
     segs.forEach((s, k) => bars[k] && bars[k].style.setProperty('--p', k <= lastSeg ? '1' : '0'));
-    $('#bookCount').textContent = t('pageCount', { i: fmtNum(i + 1, 1), n: fmtNum(pages.length, 1) });
-    $('#bookPrev').disabled = i === 0;
-    $('#bookNext').disabled = i === pages.length - 1;
   }
-  function turnPage(dir) {
-    const pages = visiblePages(), i = clamp(bookIndex() + dir, 0, pages.length - 1);
-    pages[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
-  }
-  $('#bookPrev').addEventListener('click', () => turnPage(-1));
-  $('#bookNext').addEventListener('click', () => turnPage(1));
   story.addEventListener('scroll', () => { if (!progRaf) progRaf = requestAnimationFrame(updateProgress); }, { passive: true });
+  window.addEventListener('resize', () => { if (!progRaf) progRaf = requestAnimationFrame(updateProgress); });
+  // Keyboard scrolling on computers (arrow keys, Page Up/Down, space, Home/End).
   document.addEventListener('keydown', (e) => {
-    if (!opened || !$('#lightbox').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-    const fwd = isFa() ? 'ArrowLeft' : 'ArrowRight', back = isFa() ? 'ArrowRight' : 'ArrowLeft';
-    if (e.key === fwd) turnPage(1); else if (e.key === back) turnPage(-1);
+    if (!opened || !$('#lightbox').hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    const a = document.activeElement;
+    if (a && a !== document.body && (story.contains(a) || /INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName))) return;
+    const h = story.clientHeight * 0.85, step = { ArrowDown: 60, ArrowUp: -60, PageDown: h, PageUp: -h, ' ': e.shiftKey ? -h : h }[e.key];
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); story.scrollTo({ top: e.key === 'Home' ? 0 : story.scrollHeight, behavior: REDUCE ? 'auto' : 'smooth' }); }
+    else if (step) { e.preventDefault(); story.scrollBy({ top: step, behavior: REDUCE ? 'auto' : 'smooth' }); }
   });
-  // Each page plays its entrance animation the first time it comes into view.
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('in'); }), { root: story, threshold: 0.18 });
+  // Each section plays its entrance animation the first time it comes into view.
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('in'); }), { root: story, threshold: 0, rootMargin: '0px 0px -14% 0px' });
   $$('.page', story).forEach((p) => io.observe(p));
 
   /* -------------------------------------------------------------------
-     12. Calendar (.ics file + Google Calendar link)
+     12. File download helper (used by the RSVP list export)
      ------------------------------------------------------------------- */
-  const icsDate = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const icsEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-  function icsFold(line) {
-    const out = []; let cur = '';
-    for (const ch of line) { if (new TextEncoder().encode(cur + ch).length > 74) { out.push(cur); cur = ' ' + ch; } else cur += ch; }
-    out.push(cur);
-    return out.join('\r\n');
-  }
-  function eventInfo() {
-    const start = weddingTs();
-    return {
-      start, end: start + W.duration * 3600000,
-      title: t('weddingOf', { couple: coupleNames() }),
-      loc: [L(W.venueName), L(W.venueAddress)].filter(Boolean).join(', '),
-      details: [content('message'), directionsUrl()].filter(Boolean).join('\n\n')
-    };
-  }
   function download(data, name, type) {
     const url = URL.createObjectURL(new Blob([data], { type }));
     const a = el('a', { href: url, download: name });
@@ -949,22 +917,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
   const fileSlug = () => ([W.bride.en, W.groom.en].filter(Boolean).join('-').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') || 'wedding').slice(0, 40);
-  function downloadIcs() {
-    const e = eventInfo();
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BS CARD//Invitation//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      `UID:${invitationId()}-${e.start}@bscard`, `DTSTAMP:${icsDate(Date.now())}`, `DTSTART:${icsDate(e.start)}`, `DTEND:${icsDate(e.end)}`,
-      `SUMMARY:${icsEsc(e.title)}`, e.loc ? `LOCATION:${icsEsc(e.loc)}` : '', e.details ? `DESCRIPTION:${icsEsc(e.details)}` : '',
-      hasCoords() ? `GEO:${W.lat};${W.lng}` : '',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(e.title)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'
-    ].filter(Boolean).map(icsFold);
-    download(lines.join('\r\n') + '\r\n', `${fileSlug()}-wedding.ics`, 'text/calendar;charset=utf-8');
-  }
-  function gcalUrl() {
-    const e = eventInfo();
-    return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates: `${icsDate(e.start)}/${icsDate(e.end)}`, details: e.details, location: e.loc })}`;
-  }
-  $('#icsBtn').addEventListener('click', downloadIcs);
-  $('#venueIcsBtn').addEventListener('click', downloadIcs);
   $('#revealBtn').addEventListener('click', () => Scratch.reveal());
 
   /* -------------------------------------------------------------------
@@ -1128,16 +1080,16 @@
   }
   function setLanguage(l) {
     if (!W.languages.includes(l) || l === lang) return;
-    const keep = bookIndex();
+    const keep = story.scrollTop;
     lang = l;
     try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private mode */ }
     document.body.classList.add('lang-swap');
     renderAll();
     Scratch.repaint();
-    // keep the guest on the same page after the reading direction flips
+    // keep the guest at the same place on the page
     requestAnimationFrame(() => {
-      const p = visiblePages()[keep];
-      if (p) p.scrollIntoView({ behavior: 'auto', inline: 'start', block: 'nearest' });
+      story.scrollTop = keep;
+      updateProgress();
       requestAnimationFrame(() => document.body.classList.remove('lang-swap'));
     });
   }

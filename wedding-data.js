@@ -58,7 +58,7 @@ window.WEDDING_DATA = {
   event: {
     date: '2027-05-21',          // Gregorian date of the wedding (YYYY-MM-DD)
     time: '18:00',               // start time, 24-hour clock (HH:MM)
-    durationHours: 6,            // used for calendar invites
+    durationHours: 6,            // how long the party lasts (hours); not shown on the page right now
     timeZone: 'Asia/Kabul',      // time zone of the venue, e.g. 'Asia/Tehran', 'Europe/Istanbul'
 
     // How dates are written in Persian:
